@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="兔子島建模實驗室：從費波那契到真實兔子" />
   <title>兔子島建模實驗室：從費波那契到真實兔子</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
        設計系統與變數 (數學藍圖 × 生態草地)
@@ -128,6 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: inherit;
     }
 
     .btn-summary:hover {
@@ -162,6 +167,7 @@
       align-items: center;
       gap: 10px;
       box-shadow: var(--shadow-sm);
+      font-family: inherit;
     }
 
     .step-btn:hover {
@@ -274,6 +280,34 @@
       margin-bottom: 4px;
     }
 
+    /* 統一時間步進控制列 */
+    .time-control-box {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .time-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .time-horizon-badge {
+      background: var(--teal-100);
+      color: #0f766e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
     /* 數據小卡 */
     .stats-grid {
       display: grid;
@@ -294,9 +328,10 @@
     }
 
     .stat-value {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--navy-900);
+      word-break: break-word;
     }
 
     .stat-card.highlight {
@@ -307,21 +342,21 @@
 
     .stat-card.highlight .stat-value {
       color: #92400e;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
     }
 
     /* 按鈕群組 */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn {
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -329,6 +364,12 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      font-family: inherit;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
     }
 
     .btn-primary {
@@ -356,6 +397,15 @@
     .btn-outline:hover:not(:disabled) {
       background: var(--slate-100);
       border-color: var(--slate-500);
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--red-600);
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--red-100);
     }
 
     .btn:disabled {
@@ -387,6 +437,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
+      font-family: inherit;
     }
 
     .poe-choice-btn:hover {
@@ -402,7 +453,7 @@
 
     .poe-feedback {
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       background: #fff;
@@ -655,7 +706,7 @@
     }
 
     /* =========================================
-       右側畫布容器 (兔子島 & 折線圖)
+       右側畫布容器 (兔子島、折線圖、黃金比例收斂條)
        ========================================= */
     .canvas-header {
       display: flex;
@@ -664,6 +715,13 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 10px;
+    }
+
+    .canvas-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .canvas-box {
@@ -678,13 +736,20 @@
     #islandCanvas {
       display: block;
       width: 100%;
-      height: 240px;
+      height: 230px;
     }
 
     #chartCanvas {
       display: block;
       width: 100%;
       height: 310px;
+      cursor: crosshair;
+    }
+
+    #phiCanvas {
+      display: block;
+      width: 100%;
+      height: 135px;
       cursor: crosshair;
     }
 
@@ -703,6 +768,56 @@
       flex: 1;
     }
 
+    /* 鎖定參考線 Chips 列 */
+    .pinned-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pinned-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 4px 10px 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .chip-dash {
+      width: 16px;
+      height: 0;
+      border-top: 3px dashed currentColor;
+      display: inline-block;
+    }
+
+    .chip-remove {
+      background: transparent;
+      border: none;
+      color: var(--slate-500);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 50%;
+    }
+
+    .chip-remove:hover {
+      color: var(--red-600);
+      background: var(--red-100);
+    }
+
+    .pin-notice {
+      font-size: 0.78rem;
+      color: var(--amber-500);
+      font-weight: 600;
+    }
+
     .chart-tooltip {
       position: absolute;
       pointer-events: none;
@@ -715,6 +830,150 @@
       display: none;
       z-index: 10;
       white-space: nowrap;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       第 1 關專屬：黃金比例 φ 收斂條面板
+       ========================================= */
+    .phi-panel {
+      border-top: 4px solid var(--amber-500);
+    }
+
+    .phi-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .phi-metric-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .phi-metric-box.gold {
+      background: var(--amber-100);
+      border-color: #fcd34d;
+    }
+
+    .phi-metric-label {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .phi-metric-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      font-family: "Consolas", "Noto Sans TC", monospace;
+    }
+
+    .phi-metric-sub {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .phi-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .phi-badge.idle { background: #e2e8f0; color: #475569; }
+    .phi-badge.osc { background: #fef3c7; color: #b45309; }
+    .phi-badge.locked { background: #dcfce7; color: #15803d; }
+
+    /* 水平收斂條 Gauge */
+    .phi-gauge-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 26px;
+      margin-bottom: 14px;
+    }
+
+    .phi-gauge-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e2e8f0 0%, #fef3c7 55%, #fde68a 61.8%, #fef3c7 69%, #e2e8f0 100%);
+      border: 1px solid #cbd5e1;
+      margin: 14px 0 8px;
+    }
+
+    .phi-target-line {
+      position: absolute;
+      left: 61.8034%;
+      top: -10px;
+      bottom: -10px;
+      width: 3px;
+      background: var(--amber-500);
+      transform: translateX(-50%);
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .phi-target-label {
+      position: absolute;
+      left: 61.8034%;
+      top: -26px;
+      transform: translateX(-50%);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #b45309;
+      white-space: nowrap;
+      background: #fffbeb;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #fcd34d;
+    }
+
+    .phi-trail-dot {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(217, 119, 6, 0.35);
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      transition: left 0.25s ease;
+    }
+
+    .phi-current-marker {
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #d97706);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35), 0 3px 8px rgba(0,0,0,0.25);
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      transition: left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .phi-ticks {
+      position: relative;
+      height: 16px;
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      margin-top: 6px;
+    }
+
+    .phi-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      top: 0;
     }
 
     /* =========================================
@@ -822,6 +1081,12 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .phi-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 560px) {
       .stepper {
         grid-template-columns: 1fr;
@@ -834,14 +1099,6 @@
       }
     }
   </style>
-  <meta property="og:title" content="兔子島建模實驗室：從費布那契到真實兔子" />
-<meta property="og:image" content="https://donotlikecode.github.io/<你的儲存庫名稱>/cover.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  body, button, input, select { font-family: 'Noto Sans TC', sans-serif !important; }
-</style>
 </head>
 <body>
 
@@ -915,20 +1172,76 @@
         </div>
         <div class="month-scrubber" id="scrubberWrap">
           <span>檢視月份：</span>
-          <input type="range" id="monthScrubber" min="1" max="12" value="1" />
-          <strong id="scrubberLabel" style="min-width:68px; text-align:right;">第 1 月</strong>
+          <input type="range" id="monthScrubber" min="1" max="1" value="1" />
+          <strong id="scrubberLabel" style="min-width:64px; text-align:right;">第 1 月</strong>
+          <button class="btn btn-primary btn-sm" id="scrubberPlusBtn" title="檢視下一個月（若已在末端則自動延長模擬 1 個月）">+1 月</button>
         </div>
       </div>
 
-      <!-- 互動折線圖 -->
+      <!-- 互動折線圖（含鎖定參考線） -->
       <div class="panel">
         <div class="canvas-header">
           <div class="section-title" style="margin-bottom:0;">📈 族群數量變化曲線圖</div>
-          <span style="font-size:0.78rem; color:var(--slate-500);">移動滑鼠或點擊圖表可查看各月精確數值</span>
+          <div class="canvas-actions">
+            <span id="pinNotice" class="pin-notice" style="display:none;"></span>
+            <button class="btn btn-outline btn-sm" id="pinRefBtn">📌 鎖定參考線</button>
+            <button class="btn btn-danger-outline btn-sm" id="clearPinsBtn" style="display:none;">清除全部</button>
+          </div>
         </div>
+        <div class="pinned-chips-row" id="pinnedChipsRow" style="display:none;"></div>
         <div class="canvas-box">
           <canvas id="chartCanvas"></canvas>
           <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
+      </div>
+
+      <!-- 第 1 關專屬：黃金比例 φ 收斂條面板 -->
+      <div class="panel phi-panel" id="phiPanel">
+        <div class="canvas-header">
+          <div class="section-title" style="margin-bottom:0;">✨ 數學彩蛋：黃金比例 φ 收斂條（相鄰項比值 R(n) = F(n) ÷ F(n-1)）</div>
+        </div>
+
+        <!-- 1. 即時數值列 -->
+        <div class="phi-metrics">
+          <div class="phi-metric-box">
+            <div class="phi-metric-label">目前比值 R(n) = F(n) ÷ F(n-1)</div>
+            <div class="phi-metric-val" id="phiCurrentVal">—</div>
+            <div class="phi-metric-sub" id="phiFractionText">請先推進至第 2 個月</div>
+          </div>
+          <div class="phi-metric-box gold">
+            <div class="phi-metric-label">黃金比例目標 φ = (1 + √5) ÷ 2</div>
+            <div class="phi-metric-val" style="color:#92400e;">1.618034</div>
+            <div class="phi-metric-sub" style="color:#b45309;">無理數常數（每月約 +61.8%）</div>
+          </div>
+          <div class="phi-metric-box">
+            <div class="phi-metric-label">目前誤差 |R(n) − φ|</div>
+            <div class="phi-metric-val" id="phiErrorVal">—</div>
+            <div id="phiStatusBadge" class="phi-badge idle">尚未計算</div>
+          </div>
+        </div>
+
+        <!-- 2. 水平收斂條 Gauge -->
+        <div class="phi-gauge-wrap">
+          <div class="phi-gauge-track" id="phiGaugeTrack">
+            <div class="phi-target-label">φ ≈ 1.618</div>
+            <div class="phi-target-line"></div>
+            <div id="phiTrailLayer"></div>
+            <div class="phi-current-marker" id="phiCurrentMarker" style="left:61.8034%; display:none;"></div>
+          </div>
+          <div class="phi-ticks">
+            <span class="phi-tick" style="left:0%;">1.0</span>
+            <span class="phi-tick" style="left:20%;">1.2</span>
+            <span class="phi-tick" style="left:40%;">1.4</span>
+            <span class="phi-tick" style="left:61.8%; color:#b45309; font-weight:700;">φ</span>
+            <span class="phi-tick" style="left:80%;">1.8</span>
+            <span class="phi-tick" style="left:100%;">2.0</span>
+          </div>
+        </div>
+
+        <!-- 3. 迷你收斂軌跡折線圖 -->
+        <div class="canvas-box">
+          <canvas id="phiCanvas"></canvas>
+          <div class="chart-tooltip" id="phiTooltip"></div>
         </div>
       </div>
     </section>
@@ -960,7 +1273,7 @@
       <div class="summary-grid">
         <div class="summary-item">
           <h4>第 1 關：基準與隱藏假設</h4>
-          <p>費波那契數列算出 24 個月有 185 噸兔子，讓我們看見公式背後隱藏了「長生不老、資源無限」等極端假設。</p>
+          <p>費波那契數列算出 24 個月有 185 噸兔子，且相鄰項比值迅速鎖定黃金比例 φ ≈ 1.618，讓我們看見公式背後隱藏了「長生不老、資源無限」等極端假設。</p>
         </div>
         <div class="summary-item">
           <h4>第 2 關：量變型假設（壽命）</h4>
@@ -983,27 +1296,34 @@
 
   <script>
     /* =========================================================================
-       全域狀態管理 (State)
+       常數與全域狀態管理 (State)
        ========================================================================= */
+    const MAX_HORIZON = 60;
+    const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
+    const PIN_COLORS = ["#7c3aed", "#2563eb", "#e11d48"]; // 紫、藍、玫紅
+
     const state = {
       stage: 1,
 
-      // Stage 1: 費波那契
+      // Stage 1: 費波那契 (1..60)
       s1Predicted: false,
       s1Choice: null,
-      s1Month: 1, // 1..24
+      s1MaxMonth: 1,
+      s1ViewMonth: 1,
 
-      // Stage 2: 會死的兔子 (壽命 m)
+      // Stage 2: 會死的兔子 (1..60, 預設 12 月)
       s2LifespanIndex: 1, // 0->2, 1->3, 2->4, 3->6, 4->Infinity
       s2LifespanOptions: [2, 3, 4, 6, Infinity],
+      s2MaxMonth: 12,
       s2ViewMonth: 12,
 
-      // Stage 3: 羅吉斯成長模型
+      // Stage 3: 羅吉斯成長模型 (0..60, 預設 24 月)
       s3K: 100,
       s3R: 0.5,
+      s3MaxMonth: 24,
       s3ViewMonth: 24,
 
-      // Stage 4: 複雜的兔子 (麻煩卡)
+      // Stage 4: 複雜的兔子 (0..60, 預設 24 月)
       s4K: 100,
       s4R: 0.6,
       s4FoxEnabled: false,
@@ -1012,14 +1332,126 @@
       s4WinterEnabled: false,
       s4RandomEnabled: false,
       s4RandomSeed: 1,
+      s4MaxMonth: 24,
       s4ViewMonth: 24,
 
+      // 各關卡鎖定參考線 (每關最多 3 條)
+      pinnedRefs: { 1: [], 2: [], 3: [], 4: [] },
+      pinNoticeTimer: null,
+
       // 當前模擬數據快取
-      series: [],          // 主曲線陣列 [{month, total, juv, adult, grassRatio, isWinter, isPlague}]
-      baselineSeries: [],  // 對照組曲線 (Stage 2 用)
+      series: [],
+      baselineSeries: [],
       unitLabel: "對",
       carryingK: null
     };
+
+    /* =========================================================================
+       數值格式化工具（處理至 F(60) = 1.548 兆的超大數值）
+       ========================================================================= */
+    function formatAxisNumber(val) {
+      if (val >= 1e12) return `${(val / 1e12).toFixed(1)}兆`;
+      if (val >= 1e8) return `${(val / 1e8).toFixed(1)}億`;
+      if (val >= 1e4) return `${(val / 1e4).toFixed(1)}萬`;
+      return Math.round(val).toString();
+    }
+
+    function formatCompactCount(val) {
+      if (val >= 1e12) return `${(val / 1e12).toFixed(2)} 兆`;
+      if (val >= 1e8) return `${(val / 1e8).toFixed(2)} 億`;
+      if (val >= 1e6) return `${(val / 1e4).toFixed(1)} 萬`;
+      return val.toLocaleString();
+    }
+
+    function formatWeightDisplay(pairs) {
+      const totalKg = pairs * 4; // 1 對 = 2 隻 = 4 公斤
+      const totalTons = totalKg / 1000;
+      const boeingCount = totalTons / 185; // 1 架波音 747 約 185 公噸
+
+      if (totalTons < 1) {
+        return `${totalKg.toLocaleString()} 公斤`;
+      }
+      let tonStr = "";
+      if (totalTons >= 1e8) {
+        tonStr = `${(totalTons / 1e8).toFixed(2)} 億公噸`;
+      } else if (totalTons >= 1e4) {
+        tonStr = `${(totalTons / 1e4).toFixed(2)} 萬公噸`;
+      } else {
+        tonStr = `${totalTons.toFixed(1)} 公噸`;
+      }
+
+      let boeingStr = "";
+      if (boeingCount >= 1e8) {
+        boeingStr = `${(boeingCount / 1e8).toFixed(2)} 億架`;
+      } else if (boeingCount >= 1e4) {
+        boeingStr = `${(boeingCount / 1e4).toFixed(1)} 萬架`;
+      } else {
+        boeingStr = `${boeingCount.toFixed(2)} 架`;
+      }
+      return `${tonStr}（約 ${boeingStr}波音 747 客機！）`;
+    }
+
+    /* =========================================================================
+       各關卡時間範圍輔助函式
+       ========================================================================= */
+    function getStageMinMonth(stage = state.stage) {
+      return (stage === 1 || stage === 2) ? 1 : 0;
+    }
+
+    function getStageMaxMonth(stage = state.stage) {
+      if (stage === 1) return state.s1MaxMonth;
+      if (stage === 2) return state.s2MaxMonth;
+      if (stage === 3) return state.s3MaxMonth;
+      return state.s4MaxMonth;
+    }
+
+    function setStageMaxMonth(val, stage = state.stage) {
+      const clamped = Math.max(getStageMinMonth(stage), Math.min(MAX_HORIZON, val));
+      if (stage === 1) state.s1MaxMonth = clamped;
+      else if (stage === 2) state.s2MaxMonth = clamped;
+      else if (stage === 3) state.s3MaxMonth = clamped;
+      else state.s4MaxMonth = clamped;
+    }
+
+    function getStageViewMonth(stage = state.stage) {
+      if (stage === 1) return state.s1ViewMonth;
+      if (stage === 2) return state.s2ViewMonth;
+      if (stage === 3) return state.s3ViewMonth;
+      return state.s4ViewMonth;
+    }
+
+    function setStageViewMonth(val, stage = state.stage) {
+      const clamped = Math.max(getStageMinMonth(stage), Math.min(getStageMaxMonth(stage), val));
+      if (stage === 1) state.s1ViewMonth = clamped;
+      else if (stage === 2) state.s2ViewMonth = clamped;
+      else if (stage === 3) state.s3ViewMonth = clamped;
+      else state.s4ViewMonth = clamped;
+    }
+
+    function advanceOneMonth(stage = state.stage) {
+      if (stage === 1 && !state.s1Predicted) return;
+      const curMax = getStageMaxMonth(stage);
+      if (curMax < MAX_HORIZON) {
+        setStageMaxMonth(curMax + 1, stage);
+        setStageViewMonth(curMax + 1, stage);
+        recomputeAndRender();
+      }
+    }
+
+    function jumpToMonth(target, stage = state.stage) {
+      if (stage === 1 && !state.s1Predicted) return;
+      setStageMaxMonth(target, stage);
+      setStageViewMonth(target, stage);
+      recomputeAndRender();
+    }
+
+    function resetStageTime(stage = state.stage) {
+      if (stage === 1 && !state.s1Predicted) return;
+      const minM = getStageMinMonth(stage);
+      setStageMaxMonth(minM, stage);
+      setStageViewMonth(minM, stage);
+      recomputeAndRender();
+    }
 
     /* =========================================================================
        數學模型運算引擎
@@ -1048,13 +1480,12 @@
       return data;
     }
 
-    // 2. 會死的費波那契模型 (年齡層模擬: 年齡1為幼兔，年齡2..m為可繁殖成兔，滿m個月後死亡)
-    function computeMortalFibonacci(lifespan, maxMonth = 12) {
+    // 2. 會死的費波那契模型 (年齡層模擬: 1..maxMonth)
+    function computeMortalFibonacci(lifespan, maxMonth) {
       if (!isFinite(lifespan)) {
         return computeFibonacci(maxMonth);
       }
       const data = [];
-      // cohorts[0] = 1個月大(幼兔), cohorts[1] = 2個月大(成兔)... cohorts[lifespan-1] = m個月大
       let cohorts = new Array(lifespan).fill(0);
       cohorts[0] = 1;
 
@@ -1072,7 +1503,6 @@
           isPlague: false
         });
 
-        // 下一月：成兔(索引 1..lifespan-1)各生 1 對新幼兔；年齡往右移一格，最後一格死亡
         const nextCohorts = new Array(lifespan).fill(0);
         nextCohorts[0] = adult;
         for (let i = 1; i < lifespan; i++) {
@@ -1083,8 +1513,8 @@
       return data;
     }
 
-    // 3. 羅吉斯成長模型 (月份 0..24，單位：隻)
-    function computeLogistic(r, K, maxMonth = 24) {
+    // 3. 羅吉斯成長模型 (0..maxMonth，單位：隻)
+    function computeLogistic(r, K, maxMonth) {
       const data = [];
       let N = 2;
       for (let t = 0; t <= maxMonth; t++) {
@@ -1115,17 +1545,16 @@
       };
     }
 
-    // 4. 複雜的兔子模型 (Stage 4，月份 0..24)
-    function computeComplexModel() {
+    // 4. 複雜的兔子模型 (Stage 4，0..maxMonth，寒冬每 12 個月週期出現)
+    function computeComplexModel(maxMonth) {
       const data = [];
       let N = 2;
       const baseK = state.s4K;
       const baseR = state.s4R;
       const rand = mulberry32(state.s4RandomSeed * 9973 + 17);
-      const winterMonths = [1, 11, 12, 23, 24];
 
-      for (let t = 0; t <= 24; t++) {
-        const isWinter = state.s4WinterEnabled && winterMonths.includes(t);
+      for (let t = 0; t <= maxMonth; t++) {
+        const isWinter = state.s4WinterEnabled && t > 0 && (t % 12 === 1 || t % 12 === 11 || t % 12 === 0);
         const currentK = isWinter ? baseK * 0.5 : baseK;
         const isPlague = state.s4PlagueEnabled && t === 10;
         const grassRatio = 1 - N / currentK;
@@ -1141,27 +1570,22 @@
           currentK: currentK
         });
 
-        // 計算下個月數量
         let effR = baseR;
         if (state.s4RandomEnabled) {
-          // 隨機性別與運氣：讓成長率在 0.45 倍到 1.65 倍間隨機波動
           const factor = 0.45 + rand() * 1.2;
           effR = baseR * factor;
         }
 
         let nextN = N + effR * N * (1 - N / currentK);
 
-        // 天敵狐狸捕食
         if (state.s4FoxEnabled) {
           nextN = nextN * (1 - state.s4FoxRate);
         }
 
-        // 第 10 個月突發兔瘟 (第 9 -> 10 月時驟降 50%)
         if (state.s4PlagueEnabled && t === 9) {
           nextN = nextN * 0.5;
         }
 
-        // 隨機微小環境雜訊
         if (state.s4RandomEnabled && nextN > 0) {
           nextN += (rand() - 0.5) * 8;
         }
@@ -1173,64 +1597,204 @@
     }
 
     /* =========================================================================
+       鎖定參考線管理 (Pin Reference Lines)
+       ========================================================================= */
+    function buildPinLabel() {
+      if (state.stage === 1) {
+        return `費波那契 (1~${state.s1MaxMonth}月)`;
+      }
+      if (state.stage === 2) {
+        const m = state.s2LifespanOptions[state.s2LifespanIndex];
+        const mLabel = isFinite(m) ? `${m}個月` : "無限";
+        return `壽命 ${mLabel} (${state.s2MaxMonth}月)`;
+      }
+      if (state.stage === 3) {
+        return `r=${state.s3R.toFixed(1)}, K=${state.s3K}`;
+      }
+      // Stage 4
+      const parts = [];
+      if (state.s4FoxEnabled) parts.push(`狐狸${Math.round(state.s4FoxRate * 100)}%`);
+      if (state.s4PlagueEnabled) parts.push("兔瘟");
+      if (state.s4WinterEnabled) parts.push("寒冬");
+      if (state.s4RandomEnabled) parts.push(`運氣#${state.s4RandomSeed}`);
+      if (parts.length === 0) return `基準(0卡)`;
+      if (parts.length === 4) return `4卡全開 #${state.s4RandomSeed}`;
+      return parts.join("+");
+    }
+
+    function showPinNotice(msg) {
+      const el = document.getElementById("pinNotice");
+      el.textContent = msg;
+      el.style.display = "inline";
+      clearTimeout(state.pinNoticeTimer);
+      state.pinNoticeTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2600);
+    }
+
+    function pinCurrentCurve() {
+      const list = state.pinnedRefs[state.stage];
+      const label = buildPinLabel();
+      const snapshot = state.series.map(d => ({ month: d.month, total: d.total }));
+
+      if (list.length >= 3) {
+        list.shift(); // 移除最舊的一條，維持最多 3 條
+        showPinNotice("已達 3 條上限，自動替換最舊參考線");
+      }
+
+      // 挑一個目前未被使用的顏色
+      const usedColors = new Set(list.map(r => r.color));
+      const color = PIN_COLORS.find(c => !usedColors.has(c)) || PIN_COLORS[list.length % PIN_COLORS.length];
+
+      list.push({
+        id: Date.now() + Math.random(),
+        label,
+        color,
+        data: snapshot
+      });
+
+      renderPinnedChips();
+      drawChart();
+    }
+
+    function removePinnedRef(id) {
+      state.pinnedRefs[state.stage] = state.pinnedRefs[state.stage].filter(r => r.id !== id);
+      renderPinnedChips();
+      drawChart();
+    }
+
+    function clearAllPinnedRefs() {
+      state.pinnedRefs[state.stage] = [];
+      renderPinnedChips();
+      drawChart();
+    }
+
+    function renderPinnedChips() {
+      const list = state.pinnedRefs[state.stage];
+      const row = document.getElementById("pinnedChipsRow");
+      const clearBtn = document.getElementById("clearPinsBtn");
+
+      if (list.length === 0) {
+        row.style.display = "none";
+        row.innerHTML = "";
+        clearBtn.style.display = "none";
+        return;
+      }
+
+      clearBtn.style.display = "inline-flex";
+      row.style.display = "flex";
+      row.innerHTML = list.map(ref => `
+        <span class="pinned-chip" style="border-color:${ref.color}40;">
+          <span class="chip-dash" style="color:${ref.color};"></span>
+          <span>${ref.label}</span>
+          <button class="chip-remove" data-pin-id="${ref.id}" aria-label="移除參考線">&times;</button>
+        </span>
+      `).join("");
+
+      row.querySelectorAll("[data-pin-id]").forEach(btn => {
+        btn.addEventListener("click", () => removePinnedRef(Number(btn.dataset.pinId)));
+      });
+    }
+
+    /* =========================================================================
        核心更新與畫面渲染
        ========================================================================= */
     function recomputeAndRender() {
       const scrubber = document.getElementById("monthScrubber");
       const scrubberLabel = document.getElementById("scrubberLabel");
+      const scrubberPlusBtn = document.getElementById("scrubberPlusBtn");
+      const phiPanel = document.getElementById("phiPanel");
 
       if (state.stage === 1) {
-        state.series = computeFibonacci(state.s1Month);
+        state.series = computeFibonacci(state.s1MaxMonth);
         state.baselineSeries = [];
         state.unitLabel = "對";
         state.carryingK = null;
-        scrubber.min = 1;
-        scrubber.max = state.s1Month;
-        scrubber.value = state.s1Month;
-        scrubberLabel.textContent = `第 ${state.s1Month} 月`;
+        phiPanel.style.display = "block";
       } else if (state.stage === 2) {
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
-        state.series = computeMortalFibonacci(m, 12);
-        state.baselineSeries = computeFibonacci(12);
+        state.series = computeMortalFibonacci(m, state.s2MaxMonth);
+        state.baselineSeries = computeFibonacci(state.s2MaxMonth);
         state.unitLabel = "對";
         state.carryingK = null;
-        scrubber.min = 1;
-        scrubber.max = 12;
-        scrubber.value = state.s2ViewMonth;
-        scrubberLabel.textContent = `第 ${state.s2ViewMonth} 月`;
+        phiPanel.style.display = "none";
       } else if (state.stage === 3) {
-        state.series = computeLogistic(state.s3R, state.s3K, 24);
+        state.series = computeLogistic(state.s3R, state.s3K, state.s3MaxMonth);
         state.baselineSeries = [];
         state.unitLabel = "隻";
         state.carryingK = state.s3K;
-        scrubber.min = 0;
-        scrubber.max = 24;
-        scrubber.value = state.s3ViewMonth;
-        scrubberLabel.textContent = `第 ${state.s3ViewMonth} 月`;
+        phiPanel.style.display = "none";
       } else if (state.stage === 4) {
-        state.series = computeComplexModel();
+        state.series = computeComplexModel(state.s4MaxMonth);
         state.baselineSeries = [];
         state.unitLabel = "隻";
         state.carryingK = state.s4K;
-        scrubber.min = 0;
-        scrubber.max = 24;
-        scrubber.value = state.s4ViewMonth;
-        scrubberLabel.textContent = `第 ${state.s4ViewMonth} 月`;
+        phiPanel.style.display = "none";
       }
 
+      const minM = getStageMinMonth();
+      const maxM = getStageMaxMonth();
+      const viewM = Math.min(getStageViewMonth(), maxM);
+      setStageViewMonth(viewM);
+
+      scrubber.min = minM;
+      scrubber.max = maxM;
+      scrubber.value = viewM;
+      scrubberLabel.textContent = `第 ${viewM} 月`;
+
+      const stage1Locked = state.stage === 1 && !state.s1Predicted;
+      scrubberPlusBtn.disabled = stage1Locked || (viewM >= MAX_HORIZON && maxM >= MAX_HORIZON);
+
       renderLeftPanel();
+      renderPinnedChips();
       drawChart();
       updateIslandTarget();
+
+      if (state.stage === 1) {
+        resizeSingleCanvas(phiCanvas);
+        updateGoldenRatioPanel();
+      }
     }
 
     function getCurrentViewedPoint() {
-      let targetM = 1;
-      if (state.stage === 1) targetM = state.s1Month;
-      else if (state.stage === 2) targetM = state.s2ViewMonth;
-      else if (state.stage === 3) targetM = state.s3ViewMonth;
-      else targetM = state.s4ViewMonth;
-
+      const targetM = getStageViewMonth();
       return state.series.find(d => d.month === targetM) || state.series[state.series.length - 1];
+    }
+
+    /* =========================================================================
+       統一時間步進控制列 HTML 生成與事件綁定
+       ========================================================================= */
+    function renderTimeControlHTML(disabled = false) {
+      const curMax = getStageMaxMonth();
+      const atLimit = curMax >= MAX_HORIZON;
+      return `
+        <div class="time-control-box">
+          <div class="time-control-header">
+            <span>⏱️ 模擬時間推進（上限 ${MAX_HORIZON} 個月）</span>
+            <span class="time-horizon-badge">目前模擬至第 ${curMax} 月</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnStepPlus1" ${disabled || atLimit ? 'disabled' : ''}>推進 1 個月 (+1)</button>
+            <button class="btn btn-secondary btn-sm" data-jump="12" ${disabled ? 'disabled' : ''}>12 月</button>
+            <button class="btn btn-secondary btn-sm" data-jump="24" ${disabled ? 'disabled' : ''}>24 月</button>
+            <button class="btn btn-secondary btn-sm" data-jump="48" ${disabled ? 'disabled' : ''}>48 月</button>
+            <button class="btn btn-secondary btn-sm" data-jump="60" ${disabled ? 'disabled' : ''}>60 月</button>
+            <button class="btn btn-outline btn-sm" id="btnStepReset" ${disabled ? 'disabled' : ''}>重置</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTimeControlEvents(container) {
+      const btnPlus = container.querySelector("#btnStepPlus1");
+      if (btnPlus) btnPlus.addEventListener("click", () => advanceOneMonth());
+
+      container.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToMonth(Number(btn.dataset.jump)));
+      });
+
+      const btnReset = container.querySelector("#btnStepReset");
+      if (btnReset) btnReset.addEventListener("click", () => resetStageTime());
     }
 
     /* =========================================================================
@@ -1240,15 +1804,8 @@
       const container = document.getElementById("leftPanel");
 
       if (state.stage === 1) {
-        const cur = state.series[state.series.length - 1];
-        const totalKg = cur.total * 4; // 1 對 = 2 隻 = 4 公斤
-        const totalTons = totalKg / 1000;
-        const boeingCount = totalTons / 185; // 1 架波音 747 約 185 公噸
-
-        let weightText = `${totalKg.toLocaleString()} 公斤`;
-        if (totalTons >= 1) {
-          weightText = `${totalTons.toFixed(1)} 公噸（約 ${boeingCount.toFixed(2)} 架波音 747 客機！）`;
-        }
+        const cur = getCurrentViewedPoint();
+        const weightText = formatWeightDisplay(cur.total);
 
         const poeChoices = [
           { val: 12, label: "12 對" },
@@ -1282,7 +1839,7 @@
             </div>
             ${state.s1Predicted ? `
               <div class="poe-feedback">
-                你預測了 <strong>${state.s1Choice} 對</strong>！下方模擬控制已解鎖，快點按「模擬至 12 個月」與「模擬至 24 個月」驗證看看！
+                你預測了 <strong>${state.s1Choice} 對</strong>！下方模擬控制已解鎖，快點按「推進 1 個月 (+1)」觀察黃金比例收斂，或直接跳至 12 / 24 / 60 月！
               </div>
             ` : `
               <div style="font-size:0.78rem; color:var(--teal-600); margin-top:8px;">
@@ -1291,29 +1848,24 @@
             `}
           </div>
 
-          <div class="btn-row">
-            <button class="btn btn-primary" id="s1Plus1" ${!state.s1Predicted ? 'disabled' : ''}>推進 1 個月 (+1)</button>
-            <button class="btn btn-secondary" id="s1To12" ${!state.s1Predicted ? 'disabled' : ''}>模擬至 12 個月</button>
-            <button class="btn btn-secondary" id="s1To24" ${!state.s1Predicted ? 'disabled' : ''}>模擬至 24 個月</button>
-            <button class="btn btn-outline" id="s1Reset" ${!state.s1Predicted ? 'disabled' : ''}>重置</button>
-          </div>
+          ${renderTimeControlHTML(!state.s1Predicted)}
 
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-label">目前月份</div>
+              <div class="stat-label">檢視月份</div>
               <div class="stat-value">第 ${cur.month} 個月</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">兔子總對數</div>
-              <div class="stat-value">${cur.total.toLocaleString()} 對</div>
+              <div class="stat-value">${formatCompactCount(cur.total)} 對</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">幼兔對數</div>
-              <div class="stat-value">${cur.juv.toLocaleString()} 對</div>
+              <div class="stat-value">${formatCompactCount(cur.juv)} 對</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">成兔對數</div>
-              <div class="stat-value">${cur.adult.toLocaleString()} 對</div>
+              <div class="stat-value">${formatCompactCount(cur.adult)} 對</div>
             </div>
             <div class="stat-card highlight">
               <div class="stat-label">估計總重量（每隻 2 公斤，1 對 = 4 公斤）</div>
@@ -1335,7 +1887,6 @@
           </div>
         `;
 
-        // 綁定 Stage 1 事件
         container.querySelectorAll("[data-poe]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.s1Choice = Number(btn.dataset.poe);
@@ -1343,35 +1894,14 @@
             recomputeAndRender();
           });
         });
-
-        const btnPlus = document.getElementById("s1Plus1");
-        if (btnPlus) btnPlus.addEventListener("click", () => {
-          if (state.s1Month < 24) {
-            state.s1Month++;
-            recomputeAndRender();
-          }
-        });
-        const btn12 = document.getElementById("s1To12");
-        if (btn12) btn12.addEventListener("click", () => {
-          state.s1Month = 12;
-          recomputeAndRender();
-        });
-        const btn24 = document.getElementById("s1To24");
-        if (btn24) btn24.addEventListener("click", () => {
-          state.s1Month = 24;
-          recomputeAndRender();
-        });
-        const btnReset = document.getElementById("s1Reset");
-        if (btnReset) btnReset.addEventListener("click", () => {
-          state.s1Month = 1;
-          recomputeAndRender();
-        });
+        bindTimeControlEvents(container);
       }
 
       else if (state.stage === 2) {
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
         const mLabel = isFinite(m) ? `${m} 個月` : "無限 (原版)";
-        const m12Val = state.series[state.series.length - 1].total;
+        const lastPt = state.series[state.series.length - 1];
+        const baseLastPt = state.baselineSeries[state.baselineSeries.length - 1];
         const cur = getCurrentViewedPoint();
 
         let insightClass = "insight-card";
@@ -1383,14 +1913,14 @@
         } else if (m === 3) {
           insightClass = "insight-card warn";
           insightTitle = "⚡ 震撼發現：會死竟然擋不住爆炸！";
-          insightBody = "即使每對兔子活滿 3 個月就死，第 12 個月依然暴增到 21 對！只要每對兔子死前平均生超過 1 對後代，族群照樣指數成長。";
+          insightBody = `即使每對兔子活滿 3 個月就死，第 ${lastPt.month} 個月依然達到 ${formatCompactCount(lastPt.total)} 對！只要每對兔子死前平均生超過 1 對後代，族群照樣指數成長。`;
         } else if (isFinite(m)) {
           insightClass = "insight-card warn";
-          insightTitle = `📈 壽命 ${m} 個月：第 12 月達 ${m12Val} 對`;
+          insightTitle = `📈 壽命 ${m} 個月：第 ${lastPt.month} 月達 ${formatCompactCount(lastPt.total)} 對`;
           insightBody = "打破「長生不老」只會讓成長變慢（量變），並不會改變族群無限暴衝的曲線結構。";
         } else {
           insightTitle = "🐇 無限壽命：回到原版費波那契基準";
-          insightBody = "實線與灰色虛線完全重合，第 12 個月達到 144 對。試著向左拉動滑桿，看看兔子會老死後發生什麼事！";
+          insightBody = `實線與灰色虛線完全重合，第 ${lastPt.month} 個月達到 ${formatCompactCount(lastPt.total)} 對。試著向左拉動滑桿，看看兔子會老死後發生什麼事！`;
         }
 
         container.innerHTML = `
@@ -1401,6 +1931,8 @@
               本月幼兔 = 上月所有成兔(2..m歲)總和；滿 m 個月後自然死亡
             </div>
           </div>
+
+          ${renderTimeControlHTML(false)}
 
           <div class="control-group">
             <div class="control-header">
@@ -1415,20 +1947,20 @@
 
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-label">第 12 月總對數 (本模型)</div>
-              <div class="stat-value" style="color:var(--teal-600);">${m12Val.toLocaleString()} 對</div>
+              <div class="stat-label">第 ${lastPt.month} 月總對數 (本模型)</div>
+              <div class="stat-value" style="color:var(--teal-600);">${formatCompactCount(lastPt.total)} 對</div>
             </div>
             <div class="stat-card">
-              <div class="stat-label">第 12 月基準 (原版費波那契)</div>
-              <div class="stat-value" style="color:var(--slate-500);">144 對</div>
+              <div class="stat-label">第 ${baseLastPt.month} 月基準 (原版費波那契)</div>
+              <div class="stat-value" style="color:var(--slate-500);">${formatCompactCount(baseLastPt.total)} 對</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">檢視第 ${cur.month} 月幼兔</div>
-              <div class="stat-value">${cur.juv} 對</div>
+              <div class="stat-value">${formatCompactCount(cur.juv)} 對</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">檢視第 ${cur.month} 月成兔</div>
-              <div class="stat-value">${cur.adult} 對</div>
+              <div class="stat-value">${formatCompactCount(cur.adult)} 對</div>
             </div>
           </div>
 
@@ -1438,6 +1970,7 @@
           </div>
         `;
 
+        bindTimeControlEvents(container);
         document.getElementById("s2LifespanSlider").addEventListener("input", (e) => {
           state.s2LifespanIndex = Number(e.target.value);
           recomputeAndRender();
@@ -1475,10 +2008,12 @@
             </div>
           </div>
 
+          ${renderTimeControlHTML(false)}
+
           <div class="btn-row">
-            <button class="btn btn-outline" id="presetS">平穩 S 型 (r=0.5, K=100)</button>
-            <button class="btn btn-outline" id="presetOsc">劇烈震盪 (r=2.2, K=100)</button>
-            <button class="btn btn-outline" id="presetHalf">資源減半 (r=0.5, K=50)</button>
+            <button class="btn btn-outline btn-sm" id="presetS">平穩 S 型 (r=0.5, K=100)</button>
+            <button class="btn btn-outline btn-sm" id="presetOsc">劇烈震盪 (r=2.2, K=100)</button>
+            <button class="btn btn-outline btn-sm" id="presetHalf">資源減半 (r=0.5, K=50)</button>
           </div>
 
           <div class="control-group">
@@ -1518,6 +2053,7 @@
           </div>
         `;
 
+        bindTimeControlEvents(container);
         document.getElementById("s3KSlider").addEventListener("input", (e) => {
           state.s3K = Number(e.target.value);
           recomputeAndRender();
@@ -1561,10 +2097,12 @@
         container.innerHTML = `
           <div>
             <div class="section-title">🌪️ 第 4 關：複雜的兔子（太真實的災難）</div>
-            <div style="font-size:0.83rem; color:var(--slate-600); margin-bottom:6px;">
+            <div style="font-size:0.83rem; color:var(--slate-500); margin-bottom:4px;">
               以第 3 關模型 (K=100, r=0.6) 為底，試著先開 1 張卡，再把 4 張「真實世界麻煩卡」全打開！
             </div>
           </div>
+
+          ${renderTimeControlHTML(false)}
 
           <div class="complexity-meter ${meterClass}">
             <div class="meter-header">
@@ -1612,7 +2150,7 @@
                   <span class="slider-round"></span>
                 </label>
               </div>
-              <div class="trouble-desc">第 1, 11, 12, 23, 24 月寒冬，環境容納量 K 減半 (100 → 50)</div>
+              <div class="trouble-desc">每年第 1, 11, 12 月寒冬，環境容納量 K 減半 (100 → 50)</div>
             </div>
 
             <!-- 卡 4: 隨機 -->
@@ -1634,6 +2172,7 @@
           </div>
         `;
 
+        bindTimeControlEvents(container);
         document.getElementById("chkFox").addEventListener("change", (e) => {
           state.s4FoxEnabled = e.target.checked; recomputeAndRender();
         });
@@ -1662,21 +2201,29 @@
        ========================================================================= */
     const islandCanvas = document.getElementById("islandCanvas");
     const islandCtx = islandCanvas.getContext("2d");
+    const chartCanvas = document.getElementById("chartCanvas");
+    const chartCtx = chartCanvas.getContext("2d");
+    const phiCanvas = document.getElementById("phiCanvas");
+    const phiCtx = phiCanvas.getContext("2d");
+
     let islandEntities = [];
     let snowflakes = [];
     let islandAnimFrame = null;
 
-    function resizeCanvases() {
+    function resizeSingleCanvas(cv) {
       const dpr = window.devicePixelRatio || 1;
-      [islandCanvas, chartCanvas].forEach(cv => {
-        const rect = cv.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          cv.width = Math.round(rect.width * dpr);
-          cv.height = Math.round(rect.height * dpr);
-          cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-      });
+      const rect = cv.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        cv.width = Math.round(rect.width * dpr);
+        cv.height = Math.round(rect.height * dpr);
+        cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function resizeCanvases() {
+      [islandCanvas, chartCanvas, phiCanvas].forEach(resizeSingleCanvas);
       drawChart();
+      if (state.stage === 1) drawPhiChart();
     }
 
     function updateIslandTarget() {
@@ -1684,13 +2231,11 @@
       if (!pt) return;
 
       const badge = document.getElementById("islandStatusBadge");
-      badge.textContent = `第 ${pt.month} 個月｜總計 ${pt.total.toLocaleString()} ${state.unitLabel}`;
+      badge.textContent = `第 ${pt.month} 個月｜總計 ${formatCompactCount(pt.total)} ${state.unitLabel}`;
 
-      // 視覺呈現上限：最多畫 70 隻代表兔子，避免過度擁擠影響效能
       const visualTotal = Math.min(70, Math.max(0, Math.round(pt.total)));
       const visualJuv = pt.total > 0 ? Math.round((pt.juv / pt.total) * visualTotal) : 0;
 
-      // 調整實體數量
       while (islandEntities.length < visualTotal) {
         const angle = Math.random() * Math.PI * 2;
         const rad = Math.sqrt(Math.random()) * 0.78;
@@ -1706,12 +2251,10 @@
       if (islandEntities.length > visualTotal) {
         islandEntities.length = visualTotal;
       }
-      // 更新幼兔/成兔比例
       islandEntities.forEach((ent, idx) => {
         ent.isJuv = idx < visualJuv;
       });
 
-      // 雪花初始化
       if (snowflakes.length === 0) {
         for (let i = 0; i < 36; i++) {
           snowflakes.push({
@@ -1746,29 +2289,22 @@
       islandCtx.fillStyle = seaGrad;
       islandCtx.fillRect(0, 0, w, h);
 
-      // 2. 島嶼橢圓（草地顏色隨剩餘草量變化）
+      // 2. 島嶼橢圓
       const cx = w / 2;
       const cy = h / 2 + 8;
       const rx = Math.min(w * 0.43, 280);
-      const ry = Math.min(h * 0.38, 86);
+      const ry = Math.min(h * 0.38, 84);
 
-      // 沙灘外框
       islandCtx.beginPath();
       islandCtx.ellipse(cx, cy + 4, rx + 10, ry + 8, 0, 0, Math.PI * 2);
       islandCtx.fillStyle = "#fde68a";
       islandCtx.fill();
 
-      // 草地顏色內插 (綠 -> 黃褐 -> 乾枯土色)
       let meadowColor = "#4ade80";
-      if (isWinter) {
-        meadowColor = "#e2e8f0";
-      } else if (grassRatio <= 0.05) {
-        meadowColor = "#b45309";
-      } else if (grassRatio < 0.4) {
-        meadowColor = "#ca8a04";
-      } else if (grassRatio < 0.75) {
-        meadowColor = "#84cc16";
-      }
+      if (isWinter) meadowColor = "#e2e8f0";
+      else if (grassRatio <= 0.05) meadowColor = "#b45309";
+      else if (grassRatio < 0.4) meadowColor = "#ca8a04";
+      else if (grassRatio < 0.75) meadowColor = "#84cc16";
 
       islandCtx.beginPath();
       islandCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
@@ -1797,7 +2333,7 @@
         islandCtx.fillText(ent.isJuv ? "🐰" : "🐇", px, py);
       });
 
-      // 4. 若開啟狐狸，顯示狐狸巡邏
+      // 4. 狐狸巡邏
       if (hasFox) {
         const t = Date.now() * 0.0012;
         const fx = cx + Math.cos(t) * (rx * 0.65);
@@ -1806,7 +2342,7 @@
         islandCtx.fillText("🦊", fx, fy);
       }
 
-      // 5. 若兔瘟爆發，顯示警示文字
+      // 5. 兔瘟警示
       if (isPlague) {
         islandCtx.fillStyle = "rgba(220, 38, 38, 0.88)";
         islandCtx.fillRect(12, 12, 178, 28);
@@ -1831,22 +2367,20 @@
       // 7. 左下角圖例提示
       islandCtx.textAlign = "left";
       islandCtx.font = "12px sans-serif";
-      islandCtx.fillStyle = "rgba(15, 41, 66, 0.8)";
-      const overflowNote = pt && pt.total > 70 ? `（畫面僅顯示 70 隻代表，實際 ${pt.total.toLocaleString()} ${state.unitLabel}）` : "";
+      islandCtx.fillStyle = "rgba(15, 41, 66, 0.85)";
+      const overflowNote = pt && pt.total > 70 ? `（畫面僅顯示 70 隻代表，實際 ${formatCompactCount(pt.total)} ${state.unitLabel}）` : "";
       islandCtx.fillText(`🐇 成兔  🐰 幼兔 ${overflowNote}`, 12, h - 12);
 
       islandAnimFrame = requestAnimationFrame(animateIsland);
     }
 
     /* =========================================================================
-       右側 2：原生 HTML5 Canvas 互動折線圖
+       右側 2：原生 HTML5 Canvas 互動折線圖（支援鎖定參考線疊圖）
        ========================================================================= */
-    const chartCanvas = document.getElementById("chartCanvas");
-    const chartCtx = chartCanvas.getContext("2d");
     const chartTooltip = document.getElementById("chartTooltip");
-    let chartMeta = { padL: 58, padR: 22, padT: 28, padB: 38, points: [] };
+    let chartMeta = { padL: 64, padR: 22, padT: 28, padB: 38, points: [] };
 
-    function drawChart(hoverIndex = -1) {
+    function drawChart(hoverMonth = null) {
       const rect = chartCanvas.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
@@ -1862,22 +2396,31 @@
 
       const data = state.series;
       const base = state.baselineSeries;
+      const pins = state.pinnedRefs[state.stage] || [];
       if (!data.length) return;
 
-      // 計算 Y 軸最大值
+      // 自動縮放 X 與 Y 軸（含主曲線、基準線、K、以及所有鎖定參考線）
       let maxY = 10;
+      let minX = data[0].month;
+      let maxX = data[data.length - 1].month;
+
       data.forEach(d => { if (d.total > maxY) maxY = d.total; });
       base.forEach(d => { if (d.total > maxY) maxY = d.total; });
+      pins.forEach(ref => {
+        ref.data.forEach(d => {
+          if (d.total > maxY) maxY = d.total;
+          if (d.month < minX) minX = d.month;
+          if (d.month > maxX) maxX = d.month;
+        });
+      });
       if (state.carryingK && state.carryingK > maxY) maxY = state.carryingK;
       maxY = maxY * 1.12;
-
-      const minX = data[0].month;
-      const maxX = Math.max(data[data.length - 1].month, minX + 1);
+      maxX = Math.max(maxX, minX + 1);
 
       const toX = (m) => padL + ((m - minX) / (maxX - minX)) * plotW;
       const toY = (v) => padT + plotH - (v / maxY) * plotH;
 
-      // 繪製水平格線與 Y 軸刻度
+      // 水平格線與 Y 軸刻度
       chartCtx.strokeStyle = "#e2e8f0";
       chartCtx.lineWidth = 1;
       chartCtx.fillStyle = "#64748b";
@@ -1893,21 +2436,20 @@
         chartCtx.moveTo(padL, y);
         chartCtx.lineTo(w - padR, y);
         chartCtx.stroke();
-
-        const label = val >= 1000 ? `${(val / 1000).toFixed(1)}k` : Math.round(val).toString();
-        chartCtx.fillText(label, padL - 8, y);
+        chartCtx.fillText(formatAxisNumber(val), padL - 8, y);
       }
 
-      // 繪製 X 軸刻度
+      // X 軸刻度
       chartCtx.textAlign = "center";
       chartCtx.textBaseline = "top";
-      const xStep = maxX - minX > 14 ? 4 : (maxX - minX > 8 ? 2 : 1);
+      const spanX = maxX - minX;
+      const xStep = spanX > 40 ? 10 : (spanX > 24 ? 6 : (spanX > 14 ? 4 : (spanX > 8 ? 2 : 1)));
       for (let m = minX; m <= maxX; m += xStep) {
         const x = toX(m);
         chartCtx.fillText(`${m}月`, x, h - padB + 8);
       }
 
-      // 繪製座標軸外框
+      // 座標軸
       chartCtx.strokeStyle = "#94a3b8";
       chartCtx.beginPath();
       chartCtx.moveTo(padL, padT);
@@ -1915,7 +2457,7 @@
       chartCtx.lineTo(w - padR, h - padB);
       chartCtx.stroke();
 
-      // 若有環境容納量 K，畫水平虛線
+      // 環境容納量 K 虛線
       if (state.carryingK) {
         const ky = toY(state.carryingK);
         chartCtx.save();
@@ -1935,7 +2477,7 @@
         chartCtx.fillText(`環境容納量 K = ${state.carryingK}`, w - padR - 4, ky - 4);
       }
 
-      // 繪製 Stage 2 對照組 (原版費波那契灰色虛線)
+      // Stage 2 原版費波那契基準虛線
       if (base.length > 0) {
         chartCtx.save();
         chartCtx.setLineDash([5, 5]);
@@ -1952,8 +2494,42 @@
         chartCtx.restore();
       }
 
+      // 繪製所有鎖定參考線（虛線 + 空心圓點）
+      const showPointDots = spanX <= 32;
+      pins.forEach(ref => {
+        chartCtx.save();
+        chartCtx.setLineDash([6, 4]);
+        chartCtx.strokeStyle = ref.color;
+        chartCtx.lineWidth = 2.2;
+        chartCtx.beginPath();
+        ref.data.forEach((d, idx) => {
+          const x = toX(d.month);
+          const y = toY(d.total);
+          if (idx === 0) chartCtx.moveTo(x, y);
+          else chartCtx.lineTo(x, y);
+        });
+        chartCtx.stroke();
+        chartCtx.restore();
+
+        // 空心圓點
+        ref.data.forEach(d => {
+          const isHov = hoverMonth !== null && d.month === hoverMonth;
+          if (!showPointDots && !isHov) return;
+          const x = toX(d.month);
+          const y = toY(d.total);
+          chartCtx.beginPath();
+          chartCtx.arc(x, y, isHov ? 5 : 3, 0, Math.PI * 2);
+          chartCtx.fillStyle = "#ffffff";
+          chartCtx.fill();
+          chartCtx.strokeStyle = ref.color;
+          chartCtx.lineWidth = 2;
+          chartCtx.stroke();
+        });
+      });
+
       // 繪製主曲線
-      chartCtx.strokeStyle = state.stage === 2 ? "#ea580c" : "#0d9488";
+      const mainColor = state.stage === 2 ? "#ea580c" : "#0d9488";
+      chartCtx.strokeStyle = mainColor;
       chartCtx.lineWidth = 3;
       chartCtx.beginPath();
       chartMeta.points = [];
@@ -1966,14 +2542,17 @@
       });
       chartCtx.stroke();
 
-      // 繪製資料點
-      chartMeta.points.forEach((pt, idx) => {
-        const isHovered = idx === hoverIndex;
+      // 主曲線資料點
+      const viewMonth = getStageViewMonth();
+      chartMeta.points.forEach((pt) => {
+        const isHovered = hoverMonth !== null && pt.data.month === hoverMonth;
+        const isViewed = pt.data.month === viewMonth;
+        if (!showPointDots && !isHovered && !isViewed) return;
         chartCtx.beginPath();
-        chartCtx.arc(pt.x, pt.y, isHovered ? 6 : 3.5, 0, Math.PI * 2);
-        chartCtx.fillStyle = isHovered ? "#0f2942" : (state.stage === 2 ? "#ea580c" : "#0d9488");
+        chartCtx.arc(pt.x, pt.y, isHovered ? 6 : (isViewed ? 5 : 3.2), 0, Math.PI * 2);
+        chartCtx.fillStyle = isHovered ? "#0f2942" : mainColor;
         chartCtx.fill();
-        if (isHovered) {
+        if (isHovered || isViewed) {
           chartCtx.strokeStyle = "#fff";
           chartCtx.lineWidth = 2;
           chartCtx.stroke();
@@ -1984,58 +2563,64 @@
       chartCtx.textAlign = "left";
       chartCtx.textBaseline = "middle";
       chartCtx.font = "bold 12px sans-serif";
-      chartCtx.fillStyle = state.stage === 2 ? "#ea580c" : "#0d9488";
-      chartCtx.fillText(`● 當前模型 (${state.unitLabel})`, padL + 10, 14);
+      chartCtx.fillStyle = mainColor;
+      chartCtx.fillText(`● 當前模型 (${state.unitLabel})`, padL + 8, 14);
 
       if (base.length > 0) {
         chartCtx.fillStyle = "#64748b";
-        chartCtx.fillText("--- 原版費波那契基準", padL + 145, 14);
+        chartCtx.fillText("--- 原版費波那契基準", padL + 140, 14);
       }
     }
 
-    // 圖表滑鼠互動 Tooltip 與點擊切換檢視月份
     function handleChartPointer(clientX, clientY, isClick = false) {
       const rect = chartCanvas.getBoundingClientRect();
       const mx = clientX - rect.left;
       const my = clientY - rect.top;
 
-      let closestIdx = -1;
-      let minDist = 28;
-      chartMeta.points.forEach((pt, idx) => {
+      let closestPt = null;
+      let minDist = 30;
+      chartMeta.points.forEach((pt) => {
         const dist = Math.hypot(pt.x - mx, pt.y - my);
         if (dist < minDist) {
           minDist = dist;
-          closestIdx = idx;
+          closestPt = pt;
         }
       });
 
-      if (closestIdx !== -1) {
-        const pt = chartMeta.points[closestIdx];
-        drawChart(closestIdx);
-        let html = `<strong>第 ${pt.data.month} 個月</strong><br/>數量：${pt.data.total.toLocaleString()} ${state.unitLabel}`;
-        if (pt.baseData) {
-          html += `<br/>原版基準：${pt.baseData.total.toLocaleString()} 對`;
+      if (closestPt) {
+        const m = closestPt.data.month;
+        drawChart(m);
+
+        let html = `<strong>第 ${m} 個月</strong><br/>當前模型：${formatCompactCount(closestPt.data.total)} ${state.unitLabel}`;
+        if (closestPt.baseData) {
+          html += `<br/>原版基準：${formatCompactCount(closestPt.baseData.total)} 對`;
         }
-        if (pt.data.isWinter) html += `<br/>❄️ 寒冬 (K 減半)`;
-        if (pt.data.isPlague) html += `<br/>🦠 兔瘟爆發！`;
+
+        const pins = state.pinnedRefs[state.stage] || [];
+        pins.forEach(ref => {
+          const found = ref.data.find(d => d.month === m);
+          if (found) {
+            html += `<br/><span style="color:#e2e8f0;">● ${ref.label}：${formatCompactCount(found.total)} ${state.unitLabel}</span>`;
+          }
+        });
+
+        if (closestPt.data.isWinter) html += `<br/>❄️ 寒冬 (K 減半)`;
+        if (closestPt.data.isPlague) html += `<br/>🦠 兔瘟爆發！`;
 
         chartTooltip.innerHTML = html;
         chartTooltip.style.display = "block";
-        const tipX = Math.min(rect.width - 155, Math.max(10, pt.x + 12));
-        const tipY = Math.max(10, pt.y - 54);
+        const tipX = Math.min(rect.width - 185, Math.max(10, closestPt.x + 12));
+        const tipY = Math.max(10, closestPt.y - 60);
         chartTooltip.style.left = `${tipX}px`;
         chartTooltip.style.top = `${tipY}px`;
 
         if (isClick) {
-          const m = pt.data.month;
-          if (state.stage === 2) state.s2ViewMonth = m;
-          else if (state.stage === 3) state.s3ViewMonth = m;
-          else if (state.stage === 4) state.s4ViewMonth = m;
+          setStageViewMonth(m);
           recomputeAndRender();
         }
       } else {
         chartTooltip.style.display = "none";
-        drawChart(-1);
+        drawChart(null);
       }
     }
 
@@ -2043,11 +2628,229 @@
     chartCanvas.addEventListener("click", (e) => handleChartPointer(e.clientX, e.clientY, true));
     chartCanvas.addEventListener("mouseleave", () => {
       chartTooltip.style.display = "none";
-      drawChart(-1);
+      drawChart(null);
     });
 
     /* =========================================================================
-       全域事件綁定 (關卡切換、月份滑桿、Modal)
+       右側 3：第 1 關專屬 — 黃金比例 φ 收斂條與迷你軌跡圖
+       ========================================================================= */
+    const phiTooltip = document.getElementById("phiTooltip");
+    let phiChartPoints = [];
+
+    function updateGoldenRatioPanel() {
+      const viewM = state.s1ViewMonth;
+      const valEl = document.getElementById("phiCurrentVal");
+      const fracEl = document.getElementById("phiFractionText");
+      const errEl = document.getElementById("phiErrorVal");
+      const badgeEl = document.getElementById("phiStatusBadge");
+      const markerEl = document.getElementById("phiCurrentMarker");
+      const trailLayer = document.getElementById("phiTrailLayer");
+
+      trailLayer.innerHTML = "";
+
+      if (viewM < 2 || state.series.length < 2) {
+        valEl.textContent = "—";
+        fracEl.textContent = "第 1 個月尚無前項，請推進至第 2 個月";
+        errEl.textContent = "—";
+        badgeEl.className = "phi-badge idle";
+        badgeEl.textContent = "尚未計算";
+        markerEl.style.display = "none";
+        drawPhiChart();
+        return;
+      }
+
+      const cur = state.series[viewM - 1];
+      const prev = state.series[viewM - 2];
+      const ratio = cur.total / prev.total;
+      const err = Math.abs(ratio - GOLDEN_RATIO);
+
+      valEl.textContent = ratio.toFixed(6);
+      fracEl.textContent = `${formatCompactCount(cur.total)} ÷ ${formatCompactCount(prev.total)}`;
+      errEl.textContent = err < 0.000001 ? "< 0.000001" : err.toFixed(6);
+
+      if (err < 0.0005) {
+        badgeEl.className = "phi-badge locked";
+        badgeEl.textContent = "🎯 已精準鎖定 1.6180！";
+      } else {
+        badgeEl.className = "phi-badge osc";
+        badgeEl.textContent = "震盪收斂中";
+      }
+
+      // 水平收斂條位置 (範圍 1.00 ~ 2.00)
+      const ratioToPct = (r) => Math.max(0, Math.min(100, (r - 1.0) * 100));
+      markerEl.style.display = "block";
+      markerEl.style.left = `${ratioToPct(ratio)}%`;
+
+      // 繪製最近 3 個月的淡色殘影點 (n-3, n-2, n-1)
+      for (let offset = 3; offset >= 1; offset--) {
+        const m = viewM - offset;
+        if (m >= 2) {
+          const rPrev = state.series[m - 1].total / state.series[m - 2].total;
+          const dot = document.createElement("div");
+          dot.className = "phi-trail-dot";
+          dot.style.left = `${ratioToPct(rPrev)}%`;
+          dot.style.opacity = String(0.25 + (3 - offset) * 0.18);
+          trailLayer.appendChild(dot);
+        }
+      }
+
+      drawPhiChart();
+    }
+
+    function drawPhiChart(hoverIdx = -1) {
+      const rect = phiCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w === 0 || h === 0) return;
+
+      phiCtx.clearRect(0, 0, w, h);
+      phiCtx.fillStyle = "#ffffff";
+      phiCtx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 18, padT = 16, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const minY = 0.95, maxY = 2.05;
+
+      const toY = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+      // Y 軸刻度 (1.0, 1.5, 2.0)
+      phiCtx.strokeStyle = "#e2e8f0";
+      phiCtx.fillStyle = "#64748b";
+      phiCtx.font = "10px sans-serif";
+      phiCtx.textAlign = "right";
+      phiCtx.textBaseline = "middle";
+
+      [1.0, 1.5, 2.0].forEach(val => {
+        const y = toY(val);
+        phiCtx.beginPath();
+        phiCtx.moveTo(padL, y);
+        phiCtx.lineTo(w - padR, y);
+        phiCtx.stroke();
+        phiCtx.fillText(val.toFixed(1), padL - 6, y);
+      });
+
+      // 黃金比例水平虛線 y = 1.618034
+      const phiY = toY(GOLDEN_RATIO);
+      phiCtx.save();
+      phiCtx.setLineDash([5, 4]);
+      phiCtx.strokeStyle = "#d97706";
+      phiCtx.lineWidth = 1.6;
+      phiCtx.beginPath();
+      phiCtx.moveTo(padL, phiY);
+      phiCtx.lineTo(w - padR, phiY);
+      phiCtx.stroke();
+      phiCtx.restore();
+
+      phiCtx.fillStyle = "#b45309";
+      phiCtx.textAlign = "right";
+      phiCtx.textBaseline = "bottom";
+      phiCtx.font = "bold 10px sans-serif";
+      phiCtx.fillText("φ = 1.618034", w - padR - 2, phiY - 2);
+
+      // 座標軸
+      phiCtx.strokeStyle = "#94a3b8";
+      phiCtx.beginPath();
+      phiCtx.moveTo(padL, padT);
+      phiCtx.lineTo(padL, h - padB);
+      phiCtx.lineTo(w - padR, h - padB);
+      phiCtx.stroke();
+
+      phiChartPoints = [];
+      const viewM = state.s1ViewMonth;
+      if (viewM < 2 || state.series.length < 2) {
+        phiCtx.fillStyle = "#94a3b8";
+        phiCtx.textAlign = "center";
+        phiCtx.textBaseline = "middle";
+        phiCtx.font = "12px sans-serif";
+        phiCtx.fillText("推進至第 2 個月以上即可觀察 R(n) 收斂軌跡", padL + plotW / 2, padT + plotH / 2);
+        return;
+      }
+
+      const maxX = Math.max(viewM, 3);
+      const toX = (m) => padL + ((m - 2) / (maxX - 2)) * plotW;
+
+      // 繪製 R(2)..R(viewM)
+      phiCtx.strokeStyle = "#0d9488";
+      phiCtx.lineWidth = 2.2;
+      phiCtx.beginPath();
+      for (let m = 2; m <= viewM; m++) {
+        const fCur = state.series[m - 1].total;
+        const fPrev = state.series[m - 2].total;
+        const r = fCur / fPrev;
+        const x = toX(m);
+        const y = toY(r);
+        phiChartPoints.push({ month: m, fCur, fPrev, ratio: r, err: Math.abs(r - GOLDEN_RATIO), x, y });
+        if (m === 2) phiCtx.moveTo(x, y);
+        else phiCtx.lineTo(x, y);
+      }
+      phiCtx.stroke();
+
+      // X 軸刻度
+      phiCtx.fillStyle = "#64748b";
+      phiCtx.textAlign = "center";
+      phiCtx.textBaseline = "top";
+      phiCtx.font = "10px sans-serif";
+      const xStep = viewM > 36 ? 10 : (viewM > 16 ? 4 : (viewM > 8 ? 2 : 1));
+      for (let m = 2; m <= viewM; m += xStep) {
+        phiCtx.fillText(`${m}月`, toX(m), h - padB + 5);
+      }
+
+      // 資料點
+      const showAllDots = viewM <= 28;
+      phiChartPoints.forEach((pt, idx) => {
+        const isHov = idx === hoverIdx;
+        const isLast = idx === phiChartPoints.length - 1;
+        if (!showAllDots && !isHov && !isLast) return;
+        phiCtx.beginPath();
+        phiCtx.arc(pt.x, pt.y, isHov ? 5 : (isLast ? 4.5 : 2.8), 0, Math.PI * 2);
+        phiCtx.fillStyle = isHov ? "#0f2942" : (isLast ? "#d97706" : "#0d9488");
+        phiCtx.fill();
+        if (isHov || isLast) {
+          phiCtx.strokeStyle = "#fff";
+          phiCtx.lineWidth = 1.5;
+          phiCtx.stroke();
+        }
+      });
+    }
+
+    phiCanvas.addEventListener("mousemove", (e) => {
+      const rect = phiCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      let closestIdx = -1;
+      let minDist = 24;
+      phiChartPoints.forEach((pt, idx) => {
+        const d = Math.hypot(pt.x - mx, pt.y - my);
+        if (d < minDist) {
+          minDist = d;
+          closestIdx = idx;
+        }
+      });
+
+      if (closestIdx !== -1) {
+        const pt = phiChartPoints[closestIdx];
+        drawPhiChart(closestIdx);
+        phiTooltip.innerHTML = `<strong>第 ${pt.month} 月</strong>：${formatCompactCount(pt.fCur)} ÷ ${formatCompactCount(pt.fPrev)} = <strong>${pt.ratio.toFixed(6)}</strong><br/>誤差：${pt.err.toFixed(6)}`;
+        phiTooltip.style.display = "block";
+        const tipX = Math.min(rect.width - 210, Math.max(8, pt.x + 10));
+        const tipY = Math.max(6, pt.y - 46);
+        phiTooltip.style.left = `${tipX}px`;
+        phiTooltip.style.top = `${tipY}px`;
+      } else {
+        phiTooltip.style.display = "none";
+        drawPhiChart(-1);
+      }
+    });
+
+    phiCanvas.addEventListener("mouseleave", () => {
+      phiTooltip.style.display = "none";
+      drawPhiChart(-1);
+    });
+
+    /* =========================================================================
+       全域事件綁定 (關卡切換、月份滑桿、+1 月按鈕、參考線、Modal)
        ========================================================================= */
     document.querySelectorAll(".step-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2059,13 +2862,24 @@
     });
 
     document.getElementById("monthScrubber").addEventListener("input", (e) => {
-      const m = Number(e.target.value);
-      if (state.stage === 1) state.s1Month = m;
-      else if (state.stage === 2) state.s2ViewMonth = m;
-      else if (state.stage === 3) state.s3ViewMonth = m;
-      else if (state.stage === 4) state.s4ViewMonth = m;
+      setStageViewMonth(Number(e.target.value));
       recomputeAndRender();
     });
+
+    document.getElementById("scrubberPlusBtn").addEventListener("click", () => {
+      if (state.stage === 1 && !state.s1Predicted) return;
+      const viewM = getStageViewMonth();
+      const maxM = getStageMaxMonth();
+      if (viewM < maxM) {
+        setStageViewMonth(viewM + 1);
+        recomputeAndRender();
+      } else if (maxM < MAX_HORIZON) {
+        advanceOneMonth();
+      }
+    });
+
+    document.getElementById("pinRefBtn").addEventListener("click", pinCurrentCurve);
+    document.getElementById("clearPinsBtn").addEventListener("click", clearAllPinnedRefs);
 
     // Modal 開關
     const modal = document.getElementById("summaryModal");
