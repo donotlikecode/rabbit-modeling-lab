@@ -341,6 +341,7 @@
     .v-n { color: #7dd3fc; font-weight: 700; }        /* N_t 族群量 (亮藍) */
     .v-r { color: #2dd4bf; font-weight: 700; }        /* r 成長率 (青綠) */
     .v-k { color: #fbbf24; font-weight: 700; }        /* K 容納量 (琥珀) */
+    .v-s { color: #c084fc; font-weight: 700; }        /* αM 種間競爭 (紫羅蘭) */
     .v-p { color: #f87171; font-weight: 700; }        /* 捕食/移除/退化 (警戒紅) */
     .v-res { color: #4ade80; font-weight: 800; }      /* 計算結果 (草地綠) */
     .v-note {
@@ -722,6 +723,80 @@
       font-size: 0.76rem;
       color: var(--slate-500);
       margin-top: 2px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-top: 8px;
+      background: var(--slate-100);
+      padding: 3px;
+      border-radius: 6px;
+    }
+
+    .mode-pill {
+      border: none;
+      background: transparent;
+      padding: 5px 6px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .mode-pill.active {
+      background: var(--navy-900);
+      color: #fff;
+    }
+
+    .card-sub-controls {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--slate-200);
+    }
+
+    .mini-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.76rem;
+      color: var(--slate-700);
+    }
+
+    .mini-slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .live-pill-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--navy-900);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .live-pill-badge.warn {
+      background: var(--red-100);
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .live-pill-badge.violet {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border-color: #d8b4fe;
     }
 
     /* 開關 Switch */
@@ -1457,21 +1532,21 @@
       // Stage 2: 會死的兔子 (1..60)
       s2LifespanIndex: 1,
       s2LifespanOptions: [2, 3, 4, 6, Infinity],
-      s2MaxStep: 12,
-      s2ViewStep: 12,
-
-      // Stage 3: 羅吉斯 (0..60)
-      s3K: 100,
-      s3R: 0.5,
-      s3MaxStep: 24,
-      s3ViewStep: 24,
-
-      // Stage 4: 複雜的兔子 (0..60)
+      // Stage 4: 複雜的兔子 (麻煩卡)
+      s4N0: 2,
       s4K: 100,
       s4R: 0.6,
       s4FoxEnabled: false,
+      s4FoxMode: "holling", // "holling" | "linear"
+      s4FoxA: 0.35,
+      s4FoxB: 0.020,
       s4FoxRate: 0.12,
+      s4SheepEnabled: false,
+      s4SheepM: 10,
+      s4SheepAlpha: 3.0,
       s4PlagueEnabled: false,
+      s4PlagueMode: "density", // "density" | "single"
+      s4PlagueD: 0.25,
       s4WinterEnabled: false,
       s4RandomEnabled: false,
       s4RandomSeed: 1,
@@ -1726,7 +1801,7 @@
 
     function computeComplexModel(maxStep) {
       const data = [];
-      let N = 2;
+      let N = state.s4N0;
       const baseK = state.s4K;
       const baseR = state.s4R;
       const rand = mulberry32(state.s4RandomSeed * 9973 + 17);
@@ -1734,29 +1809,69 @@
       for (let t = 0; t <= maxStep; t++) {
         const isWinter = state.s4WinterEnabled && t > 0 && (t % 12 === 1 || t % 12 === 11 || t % 12 === 0);
         const currentK = isWinter ? baseK * 0.5 : baseK;
-        const isPlague = state.s4PlagueEnabled && t === 10;
 
         let effR = baseR;
         if (state.s4RandomEnabled) {
-          effR = Number((baseR * (0.45 + rand() * 1.2)).toFixed(2));
+          effR = Number((baseR * (0.5 + rand() * 1.0)).toFixed(2));
         }
 
-        const growthTerm = effR * N * (1 - N / currentK);
-        let nextN = N + growthTerm;
-        const foxLoss = state.s4FoxEnabled ? nextN * state.s4FoxRate : 0;
-        if (state.s4FoxEnabled) nextN -= foxLoss;
-        const plagueNext = state.s4PlagueEnabled && t === 9;
-        if (plagueNext) nextN *= 0.5;
+        // 1. 種間競爭：綿羊佔用草量 αM
+        const sheepLoad = state.s4SheepEnabled ? Number((state.s4SheepAlpha * state.s4SheepM).toFixed(1)) : 0;
+        const brake = 1 - (N + sheepLoad) / currentK;
+        const growthTerm = effR * N * brake;
+
+        // 2. 天敵狐狸：飽食效應 Holling Type II vs 線性固定比例
+        let foxLoss = 0;
+        if (state.s4FoxEnabled) {
+          if (state.s4FoxMode === "holling") {
+            foxLoss = (state.s4FoxA * N) / (1 + state.s4FoxB * N);
+          } else {
+            foxLoss = state.s4FoxRate * N;
+          }
+        }
+
+        // 3. 兔瘟疫病：擁擠才爆發（密度相依）vs 第 10 個月突發（單次天災）
+        let plagueLoss = 0;
+        let crowdingRate = 0;
+        const isSinglePlagueStep = state.s4PlagueEnabled && state.s4PlagueMode === "single" && t === 9;
+        const isSinglePlagueBanner = state.s4PlagueEnabled && state.s4PlagueMode === "single" && t === 10;
+
+        if (state.s4PlagueEnabled && state.s4PlagueMode === "density") {
+          crowdingRate = state.s4PlagueD * Math.pow(N / currentK, 2);
+          plagueLoss = crowdingRate * N;
+        }
+
+        let nextN = N + growthTerm - foxLoss - plagueLoss;
+        if (isSinglePlagueStep) {
+          const beforeHalve = Math.max(0, nextN);
+          plagueLoss = beforeHalve * 0.5;
+          nextN = beforeHalve * 0.5;
+        }
+        if (state.s4RandomEnabled && nextN > 0) {
+          nextN += (rand() - 0.5) * 4;
+        }
         if (nextN < 0) nextN = 0;
 
+        const plagueAlert = (state.s4PlagueEnabled && state.s4PlagueMode === "density" && crowdingRate > 0.05) || isSinglePlagueBanner;
+
         data.push({
-          step: t, total: Number(N.toFixed(1)),
+          step: t,
+          total: Number(N.toFixed(1)),
           juv: Math.round(N * 0.35),
           adult: Math.max(0, Math.round(N) - Math.round(N * 0.35)),
-          grassRatio: 1 - N / currentK,
-          isWinter, isPlague, currentK, effR,
+          grassRatio: brake,
+          isWinter,
+          isPlague: isSinglePlagueBanner,
+          plagueAlert,
+          crowdingRate,
+          currentK,
+          effR,
+          sheepLoad,
+          growthTerm: Number(growthTerm.toFixed(1)),
           foxLoss: Number(foxLoss.toFixed(1)),
-          plagueNext, nextVal: Number(nextN.toFixed(1))
+          plagueLoss: Number(plagueLoss.toFixed(1)),
+          plagueNext: isSinglePlagueStep,
+          nextVal: Number(nextN.toFixed(1))
         });
 
         N = nextN;
@@ -1967,27 +2082,52 @@
       if (state.stage === 4) {
         const rSym = state.s4RandomEnabled ? `<span class="v-r">r<sub>t</sub></span>` : `<span class="v-r">r</span>`;
         const kSym = state.s4WinterEnabled ? `<span class="v-k">K<sub>t</sub></span>` : `<span class="v-k">K</span>`;
-        const foxTerm = state.s4FoxEnabled ? ` − <span class="v-p">p</span>·<span class="v-n">N'</span>` : "";
-        const plagueNote = state.s4PlagueEnabled ? `<span class="v-note" style="color:#fca5a5;">t=10 時 ×0.5 (兔瘟)</span>` : "";
+        const numSym = state.s4SheepEnabled
+          ? `<span class="v-n">N<sub>t</sub></span> + <span class="v-s">αM</span>`
+          : `<span class="v-n">N<sub>t</sub></span>`;
+
+        let foxTerm = "";
+        if (state.s4FoxEnabled) {
+          foxTerm = state.s4FoxMode === "holling"
+            ? ` − ${fracHTML('<span class="v-p">a</span>·<span class="v-n">N<sub>t</sub></span>', '1 + <span class="v-p">b</span>·<span class="v-n">N<sub>t</sub></span>')}`
+            : ` − <span class="v-p">c</span>·<span class="v-n">N<sub>t</sub></span>`;
+        }
+
+        let plagueTerm = "";
+        if (state.s4PlagueEnabled) {
+          plagueTerm = state.s4PlagueMode === "density"
+            ? ` − <span class="v-p">d</span><span class="math-paren">(</span>${fracHTML('<span class="v-n">N<sub>t</sub></span>', kSym)}<span class="math-paren">)</span><sup>2</sup><span class="v-n">N<sub>t</sub></span>`
+            : `<span class="v-note" style="color:#fca5a5;">t=10 時 ×0.5 (單次兔瘟)</span>`;
+        }
 
         const N = cur.total;
-        const rVal = cur.effR ?? state.s4R;
-        const kVal = cur.currentK ?? state.s4K;
-        const foxSub = state.s4FoxEnabled ? ` − <span class="v-p">${cur.foxLoss}</span>` : "";
-        const plagueSub = cur.plagueNext ? ` <span class="v-p">× 0.5</span>` : "";
+        const gSign = cur.growthTerm >= 0 ? "+" : "−";
+        const gAbs = Math.abs(cur.growthTerm);
+        const foxSub = state.s4FoxEnabled ? ` − <span class="v-p">${cur.foxLoss}</span>(狐狸)` : "";
+        const plagueSub = state.s4PlagueEnabled
+          ? (state.s4PlagueMode === "density"
+              ? ` − <span class="v-p">${cur.plagueLoss}</span>(疫病)`
+              : (cur.plagueNext ? ` − <span class="v-p">${cur.plagueLoss}</span>(兔瘟×0.5)` : ""))
+          : "";
 
         return `
           <div class="live-eq-panel">
             <div class="eq-layer">
               <div class="eq-label"><span>📐 動態組合方程式（隨麻煩卡即時增減）</span></div>
               <div class="math-line">
-                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + ${rSym}·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', kSym)}<span class="math-paren">)</span>${foxTerm}${plagueNote}
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + ${rSym}·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML(numSym, kSym)}<span class="math-paren">)</span>${foxTerm}${plagueTerm}
+              </div>
+              <div class="eq-legend">
+                <span><span class="v-n">● N<sub>t</sub></span> 兔子</span>
+                <span><span class="v-k">● K</span> 容納量</span>
+                ${state.s4SheepEnabled ? `<span><span class="v-s">● αM</span> 綿羊競爭</span>` : ""}
+                ${(state.s4FoxEnabled || state.s4PlagueEnabled) ? `<span><span class="v-p">● 紅項</span> 捕食/疫病</span>` : ""}
               </div>
             </div>
             <div class="eq-layer">
-              <div class="eq-label"><span>🔢 單步數值代入（第 ${t} 月 → 第 ${t+1} 月）</span></div>
+              <div class="eq-label"><span>🧮 單步代入驗算（第 ${t} 月 → 第 ${t+1} 月）</span></div>
               <div class="math-line sub-calc">
-                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${rVal}</span>×<span class="v-n">${N}</span>×(1 − ${fracHTML(`<span class="v-n">${N}</span>`, `<span class="v-k">${kVal}</span>`)})${foxSub}${plagueSub} = <span class="v-res">${cur.nextVal} 隻</span>
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span>(原有) ${gSign} <span class="v-r">${gAbs}</span>(自然成長)${foxSub}${plagueSub} = <span class="v-res">${cur.nextVal} 隻</span>
               </div>
             </div>
           </div>
@@ -2105,11 +2245,12 @@
       if (state.stage === 3) return `r=${state.s3R.toFixed(1)}, K=${state.s3K}`;
       if (state.stage === 4) {
         const p = [];
-        if (state.s4FoxEnabled) p.push(`狐狸${Math.round(state.s4FoxRate * 100)}%`);
-        if (state.s4PlagueEnabled) p.push("兔瘟");
+        if (state.s4FoxEnabled) p.push(state.s4FoxMode === "holling" ? `狐狸II(a=${state.s4FoxA})` : `狐狸${Math.round(state.s4FoxRate * 100)}%`);
+        if (state.s4SheepEnabled) p.push(`羊${state.s4SheepM}隻`);
+        if (state.s4PlagueEnabled) p.push(state.s4PlagueMode === "density" ? `密瘟d=${state.s4PlagueD}` : "10月兔瘟");
         if (state.s4WinterEnabled) p.push("寒冬");
         if (state.s4RandomEnabled) p.push(`運氣#${state.s4RandomSeed}`);
-        return p.length ? p.join("+") : "基準(0卡)";
+        return p.length ? p.join("+") : `基準(N0=${state.s4N0})`;
       }
       if (state.s5Case === "A") return `r=${state.s5aR.toFixed(2)}, K0=${state.s5aK0}${state.s5aDecayEnabled ? ", δ=" + state.s5aDelta.toFixed(2) : ""}`;
       if (state.s5Case === "B") return `${state.s5bModel === "exp" ? "指數" : "羅吉斯"} r=${state.s5bR.toFixed(2)}`;
@@ -2437,52 +2578,198 @@
       }
 
       else if (state.stage === 4) {
-        const activeCount = [state.s4FoxEnabled, state.s4PlagueEnabled, state.s4WinterEnabled, state.s4RandomEnabled].filter(Boolean).length;
+        const cur = getCurrentViewedPoint();
+        const activeCount = [
+          state.s4FoxEnabled,
+          state.s4SheepEnabled,
+          state.s4PlagueEnabled,
+          state.s4WinterEnabled,
+          state.s4RandomEnabled
+        ].filter(Boolean).length;
+
+        // 計算總啟用參數個數 (基礎 r, K 共 2 個)
+        let paramCount = 2;
+        if (state.s4FoxEnabled) paramCount += (state.s4FoxMode === "holling" ? 2 : 1);
+        if (state.s4SheepEnabled) paramCount += 2;
+        if (state.s4PlagueEnabled) paramCount += 1;
+        if (state.s4WinterEnabled) paramCount += 1;
+        if (state.s4RandomEnabled) paramCount += 2;
+
         const mClass = activeCount <= 1 ? "green" : (activeCount <= 3 ? "yellow" : "red");
-        const mTitle = activeCount <= 1 ? "🟢 簡潔清楚：單一因果好解釋" : (activeCount <= 3 ? "🟡 中等複雜：多因素交織" : "🔴 過度複雜：黑盒子警報！");
+        const mTitle = activeCount <= 1
+          ? "🟢 簡潔清楚：單一因果好解釋"
+          : (activeCount <= 3 ? "🟡 中等複雜：多組參數交織" : "🔴 過度複雜：黑盒子警報！");
+
+        const maxAppetite = (state.s4FoxA / state.s4FoxB).toFixed(1);
+        const sheepLoadVal = (state.s4SheepAlpha * state.s4SheepM).toFixed(0);
+        const remainKForRabbit = Math.max(0, state.s4K - state.s4SheepAlpha * state.s4SheepM).toFixed(0);
+        const isCompetitiveExclusion = state.s4SheepAlpha * state.s4SheepM >= state.s4K;
+        const crowdingPct = ((cur.crowdingRate || 0) * 100).toFixed(1);
 
         container.innerHTML = `
-          <div class="section-title" style="margin-bottom:0;">🌪️ 第 4 關：複雜的兔子（動態方程式）</div>
+          <div class="section-title" style="margin-bottom:0;">🌪️ 第 4 關：複雜的兔子（進階真實變因）</div>
           ${eqHTML}
           ${renderTimeControlHTML(false)}
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>初始兔子數量 N<sub>0</sub>（測試低密度壓制 vs 突破）</span>
+              <span class="control-badge">${state.s4N0} 隻</span>
+            </div>
+            <input type="range" id="s4N0Slider" min="2" max="60" step="1" value="${state.s4N0}" />
+          </div>
+
           <div class="complexity-meter ${mClass}">
-            <div class="meter-header"><span class="light-dot"></span><span>複雜度儀表板（已啟用 ${activeCount}/4 張卡）</span></div>
+            <div class="meter-header">
+              <span class="light-dot"></span>
+              <span>複雜度儀表板（${activeCount}/5 張卡｜共 ${paramCount} 個模型參數）</span>
+            </div>
             <div style="font-size:0.82rem; font-weight:700;">${mTitle}</div>
           </div>
+
           <div class="trouble-cards">
+            <!-- 1. 狐狸捕食（Holling Type II） -->
             <div class="trouble-card ${state.s4FoxEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🦊 天敵狐狸（捕食率 p = ${Math.round(state.s4FoxRate * 100)}%）</span>
+                <span class="trouble-name">🦊 天敵狐狸（捕食飽食效應 Holling II）</span>
                 <label class="switch"><input type="checkbox" id="chkFox" ${state.s4FoxEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
-              ${state.s4FoxEnabled ? `<input type="range" id="foxRateSlider" min="0" max="30" step="2" value="${Math.round(state.s4FoxRate * 100)}" style="margin-top:6px;" />` : ""}
+              ${state.s4FoxEnabled ? `
+                <div class="mode-pills">
+                  <button class="mode-pill ${state.s4FoxMode === "holling" ? "active" : ""}" id="foxModeHolling">飽食效應 Holling II</button>
+                  <button class="mode-pill ${state.s4FoxMode === "linear" ? "active" : ""}" id="foxModeLinear">線性固定比例</button>
+                </div>
+                <div class="card-sub-controls">
+                  ${state.s4FoxMode === "holling" ? `
+                    <div class="mini-slider-row">
+                      <div class="mini-slider-top"><span>遇敵率 a</span><span>${state.s4FoxA.toFixed(2)}</span></div>
+                      <input type="range" id="foxASlider" min="0.05" max="0.80" step="0.05" value="${state.s4FoxA}" />
+                    </div>
+                    <div class="mini-slider-row">
+                      <div class="mini-slider-top"><span>處理係數 b</span><span>${state.s4FoxB.toFixed(3)}</span></div>
+                      <input type="range" id="foxBSlider" min="0.005" max="0.050" step="0.005" value="${state.s4FoxB}" />
+                    </div>
+                    <div class="live-pill-badge">🦊 每月最大胃口上限 a/b = ${maxAppetite} 隻｜本月捕食 ${cur.foxLoss} 隻</div>
+                    <div class="btn-row">
+                      <button class="btn btn-outline btn-sm" id="btnFoxSuppress">低密度壓制 (N₀=4)</button>
+                      <button class="btn btn-amber btn-sm" id="btnFoxBreakout">⚡ 飽食突破 (N₀=25)</button>
+                    </div>
+                  ` : `
+                    <div class="mini-slider-row">
+                      <div class="mini-slider-top"><span>固定捕食比例 c</span><span>${Math.round(state.s4FoxRate * 100)}%</span></div>
+                      <input type="range" id="foxRateSlider" min="0" max="35" step="1" value="${Math.round(state.s4FoxRate * 100)}" />
+                    </div>
+                  `}
+                </div>
+              ` : `<div class="trouble-desc">模擬狐狸吃飽上限，觀察低密度壓制與獵物突破現象</div>`}
             </div>
+
+            <!-- 2. 島上來了一群羊（種間競爭） -->
+            <div class="trouble-card ${state.s4SheepEnabled ? "active" : ""}">
+              <div class="trouble-top">
+                <span class="trouble-name">🐑 島上來了一群羊（種間競爭）</span>
+                <label class="switch"><input type="checkbox" id="chkSheep" ${state.s4SheepEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
+              </div>
+              ${state.s4SheepEnabled ? `
+                <div class="card-sub-controls">
+                  <div class="mini-slider-row">
+                    <div class="mini-slider-top"><span>綿羊數量 M</span><span>${state.s4SheepM} 隻</span></div>
+                    <input type="range" id="sheepMSlider" min="0" max="40" step="1" value="${state.s4SheepM}" />
+                  </div>
+                  <div class="mini-slider-row">
+                    <div class="mini-slider-top"><span>競爭係數 α（1 隻羊 = α 隻兔食量）</span><span>${state.s4SheepAlpha.toFixed(1)}</span></div>
+                    <input type="range" id="sheepAlphaSlider" min="1.0" max="5.0" step="0.5" value="${state.s4SheepAlpha}" />
+                  </div>
+                  <div class="live-pill-badge ${isCompetitiveExclusion ? "warn" : "violet"}">
+                    ${isCompetitiveExclusion
+                      ? `⚠️ 競爭排斥警報！綿羊佔用 αM=${sheepLoadVal} ≥ K，兔子無草可吃！`
+                      : `🐑 綿羊佔用 αM = ${sheepLoadVal} 隻份｜兔子可用上限剩 ${remainKForRabbit} 隻`}
+                  </div>
+                </div>
+              ` : `<div class="trouble-desc">綿羊與兔子搶草，壓縮兔子的可用環境容納量</div>`}
+            </div>
+
+            <!-- 3. 擁擠才爆發的兔瘟（密度相依疫病） -->
             <div class="trouble-card ${state.s4PlagueEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🦠 第 10 月突發兔瘟（× 0.5）</span>
+                <span class="trouble-name">🦠 兔瘟疫病（擁擠才爆發：密度相依）</span>
                 <label class="switch"><input type="checkbox" id="chkPlague" ${state.s4PlagueEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
+              ${state.s4PlagueEnabled ? `
+                <div class="mode-pills">
+                  <button class="mode-pill ${state.s4PlagueMode === "density" ? "active" : ""}" id="plagueModeDensity">擁擠才爆發 (密度相依)</button>
+                  <button class="mode-pill ${state.s4PlagueMode === "single" ? "active" : ""}" id="plagueModeSingle">第 10 月突發 (單次)</button>
+                </div>
+                <div class="card-sub-controls">
+                  ${state.s4PlagueMode === "density" ? `
+                    <div class="mini-slider-row">
+                      <div class="mini-slider-top"><span>疫病強度 d</span><span>${state.s4PlagueD.toFixed(2)}</span></div>
+                      <input type="range" id="plagueDSlider" min="0.05" max="0.60" step="0.05" value="${state.s4PlagueD}" />
+                    </div>
+                    <div class="live-pill-badge ${Number(crowdingPct) > 5 ? "warn" : ""}">
+                      🦠 本月擁擠死亡率 d(N/K)² = ${crowdingPct}%（死亡 ${cur.plagueLoss} 隻）
+                    </div>
+                  ` : `<div class="trouble-desc">密度非相依對照：第 10 個月單次爆發，族群驟降 50%</div>`}
+                </div>
+              ` : `<div class="trouble-desc">族群越擁擠、接觸越頻繁，疫病死亡率呈平方倍上升</div>`}
             </div>
+
+            <!-- 4. 冬天缺草 -->
             <div class="trouble-card ${state.s4WinterEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">❄️ 寒冬缺草（11,12,1 月 K<sub>t</sub> 減半）</span>
+                <span class="trouble-name">❄️ 寒冬缺草（11, 12, 1 月 K<sub>t</sub> 減半）</span>
                 <label class="switch"><input type="checkbox" id="chkWinter" ${state.s4WinterEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
             </div>
+
+            <!-- 5. 隨機運氣 -->
             <div class="trouble-card ${state.s4RandomEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🎲 隨機運氣繁殖（動態 r<sub>t</sub>）</span>
+                <span class="trouble-name">🎲 隨機性別與運氣（動態 r<sub>t</sub>）</span>
                 <label class="switch"><input type="checkbox" id="chkRandom" ${state.s4RandomEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
               ${state.s4RandomEnabled ? `<button class="btn btn-primary btn-sm" id="btnReroll" style="margin-top:6px; width:100%;">🎲 重新擲骰子（第 ${state.s4RandomSeed} 次）</button>` : ""}
             </div>
           </div>
         `;
+
         bindTimeControlEvents(container);
+        document.getElementById("s4N0Slider").addEventListener("input", e => { state.s4N0 = Number(e.target.value); recomputeAndRender(); });
+
         document.getElementById("chkFox").addEventListener("change", e => { state.s4FoxEnabled = e.target.checked; recomputeAndRender(); });
-        const fS = document.getElementById("foxRateSlider");
-        if (fS) fS.addEventListener("input", e => { state.s4FoxRate = Number(e.target.value) / 100; recomputeAndRender(); });
+        const fmH = document.getElementById("foxModeHolling");
+        if (fmH) fmH.addEventListener("click", () => { state.s4FoxMode = "holling"; recomputeAndRender(); });
+        const fmL = document.getElementById("foxModeLinear");
+        if (fmL) fmL.addEventListener("click", () => { state.s4FoxMode = "linear"; recomputeAndRender(); });
+        const faS = document.getElementById("foxASlider");
+        if (faS) faS.addEventListener("input", e => { state.s4FoxA = Number(e.target.value); recomputeAndRender(); });
+        const fbS = document.getElementById("foxBSlider");
+        if (fbS) fbS.addEventListener("input", e => { state.s4FoxB = Number(e.target.value); recomputeAndRender(); });
+        const frS = document.getElementById("foxRateSlider");
+        if (frS) frS.addEventListener("input", e => { state.s4FoxRate = Number(e.target.value) / 100; recomputeAndRender(); });
+        const bSup = document.getElementById("btnFoxSuppress");
+        if (bSup) bSup.addEventListener("click", () => {
+          state.s4N0 = 4; state.s4FoxA = 0.65; state.s4FoxB = 0.030; recomputeAndRender();
+        });
+        const bBrk = document.getElementById("btnFoxBreakout");
+        if (bBrk) bBrk.addEventListener("click", () => {
+          state.s4N0 = 25; state.s4FoxA = 0.65; state.s4FoxB = 0.030; recomputeAndRender();
+        });
+
+        document.getElementById("chkSheep").addEventListener("change", e => { state.s4SheepEnabled = e.target.checked; recomputeAndRender(); });
+        const smS = document.getElementById("sheepMSlider");
+        if (smS) smS.addEventListener("input", e => { state.s4SheepM = Number(e.target.value); recomputeAndRender(); });
+        const saS = document.getElementById("sheepAlphaSlider");
+        if (saS) saS.addEventListener("input", e => { state.s4SheepAlpha = Number(e.target.value); recomputeAndRender(); });
+
         document.getElementById("chkPlague").addEventListener("change", e => { state.s4PlagueEnabled = e.target.checked; recomputeAndRender(); });
+        const pmD = document.getElementById("plagueModeDensity");
+        if (pmD) pmD.addEventListener("click", () => { state.s4PlagueMode = "density"; recomputeAndRender(); });
+        const pmS = document.getElementById("plagueModeSingle");
+        if (pmS) pmS.addEventListener("click", () => { state.s4PlagueMode = "single"; recomputeAndRender(); });
+        const pdS = document.getElementById("plagueDSlider");
+        if (pdS) pdS.addEventListener("input", e => { state.s4PlagueD = Number(e.target.value); recomputeAndRender(); });
+
         document.getElementById("chkWinter").addEventListener("change", e => { state.s4WinterEnabled = e.target.checked; recomputeAndRender(); });
         document.getElementById("chkRandom").addEventListener("change", e => { state.s4RandomEnabled = e.target.checked; recomputeAndRender(); });
         const bR = document.getElementById("btnReroll");
@@ -2646,6 +2933,7 @@
     const phiCtx = phiCanvas.getContext("2d");
 
     let islandEntities = [];
+    let sheepEntities = [];
     let snowflakes = [];
 
     function resizeSingleCanvas(cv) {
@@ -2685,6 +2973,20 @@
       if (islandEntities.length > visualTotal) islandEntities.length = visualTotal;
       islandEntities.forEach((ent, idx) => { ent.isJuv = idx < visualJuv; });
 
+      // 同步第 4 關綿羊實體數量
+      const targetSheep = (state.stage === 4 && state.s4SheepEnabled) ? Math.min(20, Math.ceil(state.s4SheepM / 2)) : 0;
+      while (sheepEntities.length < targetSheep) {
+        const angle = Math.random() * Math.PI * 2;
+        const rad = Math.sqrt(Math.random()) * 0.72;
+        sheepEntities.push({
+          rx: Math.cos(angle) * rad,
+          ry: Math.sin(angle) * rad,
+          vx: (Math.random() - 0.5) * 0.0022,
+          vy: (Math.random() - 0.5) * 0.0022
+        });
+      }
+      if (sheepEntities.length > targetSheep) sheepEntities.length = targetSheep;
+
       if (!snowflakes.length) {
         for (let i = 0; i < 36; i++) {
           snowflakes.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, speed: 0.003 + Math.random() * 0.005 });
@@ -2700,9 +3002,9 @@
       const pt = getCurrentViewedPoint();
       const grassRatio = pt ? pt.grassRatio : 1;
       const isWinter = pt ? !!pt.isWinter : false;
-      const isPlague = pt ? !!pt.isPlague : false;
+      const plagueAlert = pt ? !!pt.plagueAlert : false;
       const hasFox = state.stage === 4 && state.s4FoxEnabled;
-
+      const hasSheep = state.stage === 4 && state.s4SheepEnabled && state.s4SheepM > 0;
       // 背景與地形依關卡情境切換
       const seaGrad = islandCtx.createLinearGradient(0, 0, 0, h);
       if (state.stage === 5 && state.s5Case === "A") {
@@ -2741,7 +3043,7 @@
       islandCtx.fill();
 
       // 實體符號依情境切換
-      let adultIcon = "🐇", juvIcon = "🐰", legendTxt = "🐇 成兔  🐰 幼兔";
+      let adultIcon = "🐇", juvIcon = "🐰", legendTxt = hasSheep ? "🐇 成兔  🐰 幼兔  🐑 綿羊" : "🐇 成兔  🐰 幼兔";
       if (state.stage === 5 && state.s5Case === "A") { adultIcon = "🦌"; juvIcon = "🦌"; legendTxt = "🦌 馴鹿（地衣隨 K_t 退化變色）"; }
       else if (state.stage === 5 && state.s5Case === "B") { adultIcon = "🐇"; juvIcon = "🐰"; legendTxt = "🐇 澳洲野兔"; }
       else if (state.stage === 5 && state.s5Case === "C") { adultIcon = "🦎"; juvIcon = "🦎"; legendTxt = "🦎 高屏溪綠鬣蜥"; }
@@ -2757,10 +3059,33 @@
         islandCtx.fillText(ent.isJuv ? juvIcon : adultIcon, cx + ent.rx * rx, cy + ent.ry * ry - hop);
       });
 
+      // 繪製吃草綿羊 🐑
+      if (hasSheep) {
+        islandCtx.font = "21px sans-serif";
+        sheepEntities.forEach(sh => {
+          sh.rx += sh.vx; sh.ry += sh.vy;
+          if (sh.rx * sh.rx + sh.ry * sh.ry > 0.7) { sh.vx *= -1; sh.vy *= -1; }
+          islandCtx.fillText("🐑", cx + sh.rx * rx, cy + sh.ry * ry);
+        });
+      }
+
       if (hasFox) {
         const t = Date.now() * 0.0012;
         islandCtx.font = "25px sans-serif";
         islandCtx.fillText("🦊", cx + Math.cos(t) * rx * 0.65, cy + Math.sin(t) * ry * 0.65);
+      }
+
+      if (plagueAlert) {
+        const isDensity = state.stage === 4 && state.s4PlagueMode === "density";
+        const bannerTxt = isDensity
+          ? `🦠 擁擠疫情蔓延！死亡率 ${((pt.crowdingRate || 0) * 100).toFixed(1)}%`
+          : "🦠 兔瘟爆發！族群驟降";
+        islandCtx.fillStyle = "rgba(220, 38, 38, 0.9)";
+        islandCtx.fillRect(12, 12, isDensity ? 228 : 178, 26);
+        islandCtx.fillStyle = "#fff";
+        islandCtx.font = "bold 12px sans-serif";
+        islandCtx.textAlign = "left";
+        islandCtx.fillText(bannerTxt, 20, 25);
       }
 
       if (isPlague) {
