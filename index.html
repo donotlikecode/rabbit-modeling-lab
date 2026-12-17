@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta property="og:title" content="兔子島建模實驗室：從費波那契到真實兔子" />
-  <title>兔子島建模實驗室：從費波那契到真實兔子</title>
+  <meta property="og:title" content="兔子島建模實驗室：從費波那契到真實建模" />
+  <title>兔子島建模實驗室：從費波那契到真實建模</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -56,7 +56,7 @@
     }
 
     /* =========================================
-       頂部導覽列與標題
+       頂部導覽列
        ========================================= */
     header {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, #1b4d4a 100%);
@@ -79,7 +79,7 @@
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -109,13 +109,13 @@
     }
 
     .brand h1 {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
     }
 
@@ -123,9 +123,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -141,17 +141,17 @@
     }
 
     /* =========================================
-       關卡切換 Stepper
+       5 關卡切換 Stepper
        ========================================= */
     .stepper-wrap {
-      max-width: 1320px;
-      margin: 18px auto 0;
+      max-width: 1380px;
+      margin: 16px auto 0;
       padding: 0 20px;
     }
 
     .stepper {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
     }
 
@@ -159,7 +159,7 @@
       background: var(--card-bg);
       border: 2px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 10px 12px;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -183,13 +183,13 @@
     }
 
     .step-num {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--slate-100);
       color: var(--navy-900);
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -202,13 +202,13 @@
     }
 
     .step-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       display: block;
     }
 
     .step-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--slate-500);
       display: block;
     }
@@ -221,11 +221,11 @@
        主內容區：左控制面板 + 右視覺與圖表
        ========================================= */
     .main-grid {
-      max-width: 1320px;
-      margin: 18px auto 32px;
+      max-width: 1380px;
+      margin: 16px auto 32px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: 460px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -235,57 +235,141 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--slate-200);
-      padding: 20px;
+      padding: 18px 20px;
     }
 
     .left-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .right-panel {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 700;
       color: var(--navy-900);
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    /* 公式框 */
-    .formula-box {
+    /* =========================================
+       核心亮點：即時數學方程式與單步代入驗算面板
+       ========================================= */
+    .live-eq-panel {
       background: #0f2942;
-      color: #e2f1ff;
+      color: #f1f5f9;
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 0.92rem;
       border-left: 4px solid var(--teal-500);
-      word-break: break-word;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
 
-    .formula-label {
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.75rem;
+    .eq-layer {
+      padding: 11px 14px;
+    }
+
+    .eq-layer + .eq-layer {
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(9, 24, 40, 0.45);
+    }
+
+    .eq-label {
+      font-size: 0.74rem;
+      font-weight: 700;
       color: #94a3b8;
-      display: block;
-      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* 統一時間步進控制列 */
+    .math-line {
+      font-family: "Cambria Math", "Times New Roman", "Noto Sans TC", serif;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .math-line.sub-calc {
+      font-family: "Consolas", "Noto Sans TC", monospace;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    /* 純 CSS 上下堆疊分式 */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.88em;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 4px 0;
+      text-align: center;
+    }
+
+    .math-paren {
+      font-size: 1.25em;
+      font-weight: 400;
+      color: #cbd5e1;
+      margin: 0 1px;
+    }
+
+    /* 變數專屬色彩 */
+    .v-n { color: #7dd3fc; font-weight: 700; }        /* N_t 族群量 (亮藍) */
+    .v-r { color: #2dd4bf; font-weight: 700; }        /* r 成長率 (青綠) */
+    .v-k { color: #fbbf24; font-weight: 700; }        /* K 容納量 (琥珀) */
+    .v-p { color: #f87171; font-weight: 700; }        /* 捕食/移除/退化 (警戒紅) */
+    .v-res { color: #4ade80; font-weight: 800; }      /* 計算結果 (草地綠) */
+    .v-note {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .eq-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    /* =========================================
+       統一時間步進控制列
+       ========================================= */
     .time-control-box {
       background: #f8fafc;
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -305,58 +389,21 @@
       color: #0f766e;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
-    }
-
-    /* 數據小卡 */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .stat-card {
-      background: var(--slate-100);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      border: 1px solid var(--slate-200);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--slate-500);
-    }
-
-    .stat-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      word-break: break-word;
-    }
-
-    .stat-card.highlight {
-      background: var(--amber-100);
-      border-color: #fcd34d;
-      grid-column: span 2;
-    }
-
-    .stat-card.highlight .stat-value {
-      color: #92400e;
-      font-size: 1.02rem;
+      font-size: 0.75rem;
     }
 
     /* 按鈕群組 */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
 
     .btn {
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       border: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -368,8 +415,8 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.8rem;
+      padding: 5px 9px;
+      font-size: 0.78rem;
     }
 
     .btn-primary {
@@ -389,6 +436,14 @@
       background: var(--navy-900);
     }
 
+    .btn-amber {
+      background: var(--amber-500);
+      color: #fff;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: #b45309;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--slate-700);
@@ -397,6 +452,12 @@
     .btn-outline:hover:not(:disabled) {
       background: var(--slate-100);
       border-color: var(--slate-500);
+    }
+
+    .btn-outline.active-toggle {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
     }
 
     .btn-danger-outline {
@@ -413,26 +474,79 @@
       cursor: not-allowed;
     }
 
+    /* 數據小卡 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stats-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-card {
+      background: var(--slate-100);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      word-break: break-word;
+    }
+
+    .stat-card.highlight {
+      background: var(--amber-100);
+      border-color: #fcd34d;
+      grid-column: span 2;
+    }
+
+    .stat-card.highlight .stat-value {
+      color: #92400e;
+      font-size: 0.96rem;
+    }
+
+    .stat-card.good {
+      background: var(--meadow-100);
+      border-color: #86efac;
+    }
+    .stat-card.good .stat-value { color: #166534; }
+
+    .stat-card.danger {
+      background: var(--red-100);
+      border-color: #fca5a5;
+    }
+    .stat-card.danger .stat-value { color: #991b1b; }
+
     /* POE 預測區 */
     .poe-box {
       background: #f0fdfa;
       border: 2px dashed var(--teal-500);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px 14px;
     }
 
     .poe-choices {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .poe-choice-btn {
       background: #fff;
       border: 1.5px solid #99f6e4;
       color: var(--navy-900);
-      padding: 10px;
+      padding: 8px;
       border-radius: var(--radius-sm);
       font-weight: 700;
       cursor: pointer;
@@ -452,8 +566,8 @@
     }
 
     .poe-feedback {
-      margin-top: 10px;
-      font-size: 0.86rem;
+      margin-top: 8px;
+      font-size: 0.84rem;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       background: #fff;
@@ -464,9 +578,9 @@
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       background: var(--slate-100);
-      padding: 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
     }
 
@@ -474,16 +588,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
     .control-badge {
       background: var(--navy-900);
       color: #fff;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
     input[type="range"] {
@@ -496,21 +610,21 @@
     .slider-ticks {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--slate-500);
     }
 
     /* 剩餘草量進度條 */
     .grass-meter-wrap {
       background: var(--slate-100);
-      padding: 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--slate-200);
     }
 
     .grass-bar-bg {
       width: 100%;
-      height: 16px;
+      height: 14px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -529,8 +643,8 @@
       background: var(--meadow-100);
       border-left: 4px solid var(--meadow-600);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      font-size: 0.85rem;
       color: #1c4532;
     }
 
@@ -548,8 +662,8 @@
 
     .insight-card strong {
       display: block;
-      margin-bottom: 4px;
-      font-size: 0.93rem;
+      margin-bottom: 3px;
+      font-size: 0.9rem;
     }
 
     /* 隱藏假設標籤 */
@@ -562,9 +676,9 @@
     .tag {
       background: #fee2e2;
       color: #991b1b;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid #fecaca;
     }
@@ -573,13 +687,13 @@
     .trouble-cards {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .trouble-card {
       border: 1.5px solid var(--slate-200);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: #fff;
       transition: all 0.2s;
     }
@@ -598,24 +712,24 @@
 
     .trouble-name {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .trouble-desc {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--slate-500);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* 開關 Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 42px;
+      height: 22px;
       flex-shrink: 0;
     }
 
@@ -631,14 +745,14 @@
       inset: 0;
       background-color: #cbd5e1;
       transition: 0.25s;
-      border-radius: 24px;
+      border-radius: 22px;
     }
 
     .slider-round::before {
       position: absolute;
       content: "";
-      height: 18px;
-      width: 18px;
+      height: 16px;
+      width: 16px;
       left: 3px;
       bottom: 3px;
       background-color: white;
@@ -657,41 +771,27 @@
     /* 複雜度儀表板 */
     .complexity-meter {
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 10px 13px;
       border: 2px solid;
       transition: all 0.25s;
     }
 
-    .complexity-meter.green {
-      background: #ecfdf5;
-      border-color: #10b981;
-      color: #065f46;
-    }
-
-    .complexity-meter.yellow {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-
-    .complexity-meter.red {
-      background: #fef2f2;
-      border-color: #ef4444;
-      color: #991b1b;
-    }
+    .complexity-meter.green { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .complexity-meter.yellow { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .complexity-meter.red { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
 
     .meter-header {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
     }
 
     .light-dot {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       display: inline-block;
     }
@@ -705,15 +805,55 @@
       50% { opacity: 0.6; transform: scale(1.15); }
     }
 
+    /* 第 5 關子分頁切換 */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--slate-100);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
     /* =========================================
-       右側畫布容器 (兔子島、折線圖、黃金比例收斂條)
+       右側畫布容器 (生態動畫、折線圖、黃金比例)
        ========================================= */
     .canvas-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -721,7 +861,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .canvas-box {
@@ -736,13 +876,13 @@
     #islandCanvas {
       display: block;
       width: 100%;
-      height: 230px;
+      height: 225px;
     }
 
     #chartCanvas {
       display: block;
       width: 100%;
-      height: 310px;
+      height: 325px;
       cursor: crosshair;
     }
 
@@ -756,12 +896,12 @@
     .month-scrubber {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
       background: var(--slate-100);
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .month-scrubber input[type="range"] {
@@ -783,14 +923,14 @@
       background: #f8fafc;
       border: 1.5px solid var(--slate-200);
       border-radius: 999px;
-      padding: 4px 10px 4px 12px;
-      font-size: 0.8rem;
+      padding: 3px 10px 3px 11px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--slate-700);
     }
 
     .chip-dash {
-      width: 16px;
+      width: 14px;
       height: 0;
       border-top: 3px dashed currentColor;
       display: inline-block;
@@ -813,7 +953,7 @@
     }
 
     .pin-notice {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--amber-500);
       font-weight: 600;
     }
@@ -821,12 +961,12 @@
     .chart-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(15, 41, 66, 0.94);
+      background: rgba(15, 41, 66, 0.95);
       color: #fff;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-size: 0.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
       display: none;
       z-index: 10;
       white-space: nowrap;
@@ -840,18 +980,33 @@
       border-top: 4px solid var(--amber-500);
     }
 
+    .phi-eq-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #78350f;
+    }
+
     .phi-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .phi-metric-box {
       background: var(--slate-100);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
     .phi-metric-box.gold {
@@ -859,45 +1014,28 @@
       border-color: #fcd34d;
     }
 
-    .phi-metric-label {
-      font-size: 0.75rem;
-      color: var(--slate-500);
-    }
-
-    .phi-metric-val {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      font-family: "Consolas", "Noto Sans TC", monospace;
-    }
-
-    .phi-metric-sub {
-      font-size: 0.74rem;
-      color: var(--slate-500);
-      margin-top: 2px;
-      word-break: break-all;
-    }
+    .phi-metric-label { font-size: 0.74rem; color: var(--slate-500); }
+    .phi-metric-val { font-size: 1.1rem; font-weight: 800; color: var(--navy-900); font-family: "Consolas", monospace; }
+    .phi-metric-sub { font-size: 0.72rem; color: var(--slate-500); margin-top: 2px; word-break: break-all; }
 
     .phi-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       margin-top: 3px;
     }
-
     .phi-badge.idle { background: #e2e8f0; color: #475569; }
     .phi-badge.osc { background: #fef3c7; color: #b45309; }
     .phi-badge.locked { background: #dcfce7; color: #15803d; }
 
-    /* 水平收斂條 Gauge */
     .phi-gauge-wrap {
       background: #f8fafc;
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-md);
-      padding: 18px 18px 26px;
-      margin-bottom: 14px;
+      padding: 18px 18px 24px;
+      margin-bottom: 12px;
     }
 
     .phi-gauge-track {
@@ -991,14 +1129,12 @@
       backdrop-filter: blur(3px);
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-content {
       background: #fff;
       border-radius: var(--radius-lg);
-      max-width: 760px;
+      max-width: 780px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -1032,71 +1168,53 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
     .flow-pill {
       background: var(--navy-900);
       color: #fff;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
-    .flow-arrow {
-      color: var(--teal-600);
-      font-weight: 900;
-      font-size: 1.1rem;
-    }
+    .flow-arrow { color: var(--teal-600); font-weight: 900; font-size: 1.05rem; }
 
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .summary-item {
       background: var(--slate-100);
-      padding: 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    .summary-item h4 {
-      color: var(--navy-900);
-      margin-bottom: 4px;
-    }
+    .summary-item h4 { color: var(--navy-900); margin-bottom: 4px; }
 
     /* =========================================
        響應式設計 (平板與手機)
        ========================================= */
-    @media (max-width: 980px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .stepper {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 1080px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @media (max-width: 640px) {
-      .phi-metrics {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 680px) {
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .phi-metrics { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 560px) {
-      .stepper {
-        grid-template-columns: 1fr;
-      }
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-      .brand h1 {
-        font-size: 1.1rem;
-      }
+    @media (max-width: 480px) {
+      .stepper { grid-template-columns: 1fr; }
+      .brand h1 { font-size: 1.08rem; }
     }
   </style>
 </head>
@@ -1108,45 +1226,50 @@
       <div class="brand">
         <div class="brand-icon">🐇</div>
         <div>
-          <h1>兔子島建模實驗室：從費波那契到真實兔子</h1>
-          <p>高中數學 × 生物 跨科探究與實作互動模擬</p>
+          <h1>兔子島建模實驗室：從費波那契到真實建模</h1>
+          <p>高中數學 × 生物 跨科探究｜動態方程式 × 真實資料擬合 × 決策分析</p>
         </div>
       </div>
-      <button class="btn-summary" id="openSummaryBtn">
-        🧭 建模歷程總結
-      </button>
+      <button class="btn-summary" id="openSummaryBtn">🧭 建模歷程總結</button>
     </div>
   </header>
 
-  <!-- 四關卡切換器 -->
+  <!-- 5 關卡切換器 -->
   <nav class="stepper-wrap" aria-label="建模關卡">
     <div class="stepper">
       <button class="step-btn active" data-stage="1">
         <span class="step-num">1</span>
         <span>
           <span class="step-title">荒謬的兔子</span>
-          <span class="step-sub">費波那契理想模型</span>
+          <span class="step-sub">費波那契與黃金比例</span>
         </span>
       </button>
       <button class="step-btn" data-stage="2">
         <span class="step-num">2</span>
         <span>
           <span class="step-title">會死的兔子</span>
-          <span class="step-sub">打破長生不老假設</span>
+          <span class="step-sub">年齡層遞迴與壽命</span>
         </span>
       </button>
       <button class="step-btn" data-stage="3">
         <span class="step-num">3</span>
         <span>
           <span class="step-title">飢餓的兔子</span>
-          <span class="step-sub">羅吉斯成長與容納量 K</span>
+          <span class="step-sub">羅吉斯與容納量 K</span>
         </span>
       </button>
       <button class="step-btn" data-stage="4">
         <span class="step-num">4</span>
         <span>
           <span class="step-title">複雜的兔子</span>
-          <span class="step-sub">太真實的災難與簡化反思</span>
+          <span class="step-sub">麻煩卡與動態方程式</span>
+        </span>
+      </button>
+      <button class="step-btn" data-stage="5">
+        <span class="step-num">5</span>
+        <span>
+          <span class="step-title">真實建模實驗室</span>
+          <span class="step-sub">資料擬合與防治決策</span>
         </span>
       </button>
     </div>
@@ -1154,38 +1277,40 @@
 
   <!-- 主實驗室區域 -->
   <main class="main-grid">
-    <!-- 左側控制與探究面板 -->
-    <section class="panel left-panel" id="leftPanel">
-      <!-- 由 JavaScript 動態渲染各關卡控制項 -->
-    </section>
+    <!-- 左側控制、即時方程式與探究面板 -->
+    <section class="panel left-panel" id="leftPanel"></section>
 
-    <!-- 右側視覺畫布與折線圖 -->
+    <!-- 右側生態動畫、互動折線圖與黃金比例面板 -->
     <section class="right-panel">
-      <!-- 兔子島視覺畫布 -->
+      <!-- 生態視覺化畫布 -->
       <div class="panel">
         <div class="canvas-header">
-          <div class="section-title" style="margin-bottom:0;">🏝️ 兔子島即時生態視覺化</div>
+          <div class="section-title" style="margin-bottom:0;" id="islandTitle">🏝️ 兔子島即時生態視覺化</div>
           <span id="islandStatusBadge" style="font-size:0.84rem; font-weight:700; color:var(--teal-600);">第 1 個月</span>
         </div>
         <div class="canvas-box">
           <canvas id="islandCanvas"></canvas>
         </div>
-        <div class="month-scrubber" id="scrubberWrap">
-          <span>檢視月份：</span>
+        <div class="month-scrubber">
+          <span id="scrubberPrefix">檢視月份：</span>
+          <button class="btn btn-outline btn-sm" id="scrubberMinusBtn" title="檢視上一期">-1</button>
           <input type="range" id="monthScrubber" min="1" max="1" value="1" />
-          <strong id="scrubberLabel" style="min-width:64px; text-align:right;">第 1 月</strong>
-          <button class="btn btn-primary btn-sm" id="scrubberPlusBtn" title="檢視下一個月（若已在末端則自動延長模擬 1 個月）">+1 月</button>
+          <strong id="scrubberLabel" style="min-width:62px; text-align:center;">第 1 月</strong>
+          <button class="btn btn-primary btn-sm" id="scrubberPlusBtn" title="檢視下一期（若在末端則自動延長模擬 1 期）">+1</button>
         </div>
       </div>
 
-      <!-- 互動折線圖（含鎖定參考線） -->
+      <!-- 互動折線圖 -->
       <div class="panel">
         <div class="canvas-header">
           <div class="section-title" style="margin-bottom:0;">📈 族群數量變化曲線圖</div>
           <div class="canvas-actions">
             <span id="pinNotice" class="pin-notice" style="display:none;"></span>
             <button class="btn btn-outline btn-sm" id="pinRefBtn">📌 鎖定參考線</button>
-            <button class="btn btn-danger-outline btn-sm" id="clearPinsBtn" style="display:none;">清除全部</button>
+            <button class="btn btn-danger-outline btn-sm" id="clearPinsBtn" style="display:none;">清除參考</button>
+            <button class="btn btn-outline btn-sm" id="logScaleBtn" title="切換線性與對數座標">📊 對數座標 (Log)</button>
+            <button class="btn btn-outline btn-sm" id="exportPngBtn">📷 下載 PNG</button>
+            <button class="btn btn-outline btn-sm" id="exportCsvBtn">📥 下載 CSV</button>
           </div>
         </div>
         <div class="pinned-chips-row" id="pinnedChipsRow" style="display:none;"></div>
@@ -1198,20 +1323,30 @@
       <!-- 第 1 關專屬：黃金比例 φ 收斂條面板 -->
       <div class="panel phi-panel" id="phiPanel">
         <div class="canvas-header">
-          <div class="section-title" style="margin-bottom:0;">✨ 數學彩蛋：黃金比例 φ 收斂條（相鄰項比值 R(n) = F(n) ÷ F(n-1)）</div>
+          <div class="section-title" style="margin-bottom:0;">✨ 數學彩蛋：黃金比例 φ 收斂條</div>
         </div>
 
-        <!-- 1. 即時數值列 -->
+        <div class="phi-eq-banner">
+          <div>
+            特徵方程式：<strong>φ<sup>2</sup> − φ − 1 = 0</strong>　⇒　
+            <strong>φ =
+              <span class="frac"><span class="num">1 + √5</span><span class="den">2</span></span>
+              ≈ 1.618034
+            </strong>
+          </div>
+          <span style="font-size:0.78rem; color:#92400e;">相鄰項比值 R(n) = F(n) / F(n−1)</span>
+        </div>
+
         <div class="phi-metrics">
           <div class="phi-metric-box">
-            <div class="phi-metric-label">目前比值 R(n) = F(n) ÷ F(n-1)</div>
+            <div class="phi-metric-label">目前比值 R(n)</div>
             <div class="phi-metric-val" id="phiCurrentVal">—</div>
             <div class="phi-metric-sub" id="phiFractionText">請先推進至第 2 個月</div>
           </div>
           <div class="phi-metric-box gold">
-            <div class="phi-metric-label">黃金比例目標 φ = (1 + √5) ÷ 2</div>
+            <div class="phi-metric-label">黃金比例目標 φ</div>
             <div class="phi-metric-val" style="color:#92400e;">1.618034</div>
-            <div class="phi-metric-sub" style="color:#b45309;">無理數常數（每月約 +61.8%）</div>
+            <div class="phi-metric-sub" style="color:#b45309;">長期每月穩定膨脹約 +61.8%</div>
           </div>
           <div class="phi-metric-box">
             <div class="phi-metric-label">目前誤差 |R(n) − φ|</div>
@@ -1220,9 +1355,8 @@
           </div>
         </div>
 
-        <!-- 2. 水平收斂條 Gauge -->
         <div class="phi-gauge-wrap">
-          <div class="phi-gauge-track" id="phiGaugeTrack">
+          <div class="phi-gauge-track">
             <div class="phi-target-label">φ ≈ 1.618</div>
             <div class="phi-target-line"></div>
             <div id="phiTrailLayer"></div>
@@ -1238,7 +1372,6 @@
           </div>
         </div>
 
-        <!-- 3. 迷你收斂軌跡折線圖 -->
         <div class="canvas-box">
           <canvas id="phiCanvas"></canvas>
           <div class="chart-tooltip" id="phiTooltip"></div>
@@ -1251,44 +1384,35 @@
   <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 style="font-size:1.25rem; color:var(--navy-900);">🧭 數學 × 生物 建模歷程總結</h2>
+        <h2 style="font-size:1.22rem; color:var(--navy-900);">🧭 數學 × 生物 真實建模歷程總結</h2>
         <button class="modal-close" id="closeSummaryBtn" aria-label="關閉">&times;</button>
       </div>
-      <p style="font-size:0.92rem; color:var(--slate-700);">
-        費波那契模型並不是「錯了」，而是在特定理想假設下成立的簡化版本。透過四個關卡的拆解與修正，我們走過了科學家建立與評估模型的完整流程：
+      <p style="font-size:0.9rem; color:var(--slate-700);">
+        「所有的模型都是錯的，但其中有一些很有用。」透過五個關卡的方程式拆解、資料擬合與決策推演，我們走過了科學家建立與評估數學模型的完整循環：
       </p>
       <div class="flow-steps">
-        <span class="flow-pill">1. 現象</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-pill">2. 假設</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-pill">3. 數學模型</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-pill">4. 資料觀察</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-pill">5. 模型修正</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-pill">6. 簡化反思</span>
+        <span class="flow-pill">1. 現象</span><span class="flow-arrow">→</span>
+        <span class="flow-pill">2. 假設</span><span class="flow-arrow">→</span>
+        <span class="flow-pill">3. 方程式</span><span class="flow-arrow">→</span>
+        <span class="flow-pill">4. 真實擬合</span><span class="flow-arrow">→</span>
+        <span class="flow-pill">5. 修正簡化</span><span class="flow-arrow">→</span>
+        <span class="flow-pill">6. 決策應用</span>
       </div>
       <div class="summary-grid">
         <div class="summary-item">
-          <h4>第 1 關：基準與隱藏假設</h4>
-          <p>費波那契數列算出 24 個月有 185 噸兔子，且相鄰項比值迅速鎖定黃金比例 φ ≈ 1.618，讓我們看見公式背後隱藏了「長生不老、資源無限」等極端假設。</p>
+          <h4>第 1～2 關：理想基準與量變假設</h4>
+          <p>費波那契數列收斂至黃金比例 φ ≈ 1.618；加入有限壽命 m 雖能減速，但只要死前平均生超過 1 對，仍是指數爆炸。</p>
         </div>
         <div class="summary-item">
-          <h4>第 2 關：量變型假設（壽命）</h4>
-          <p>打破「不會死」後，壽命 3 個月在第 12 月仍有 21 對。只要死前平均生超過 1 對，族群依然指數爆炸。</p>
+          <h4>第 3～4 關：質變煞車與複雜化陷阱</h4>
+          <p>加入環境容納量 K 讓曲線從 J 型轉為 S 型；但若一口氣塞入過多未知參數（狐狸、兔瘟、寒冬、亂數），模型反而淪為難以解釋的黑盒子。</p>
         </div>
-        <div class="summary-item">
-          <h4>第 3 關：質變型假設（容納量 K）</h4>
-          <p>加入食物上限 K 後，曲線從 J 型彎成 S 型平衡；但繁殖率 r 過高（如 2.2）會導致吃爆草皮而劇烈震盪。</p>
-        </div>
-        <div class="summary-item">
-          <h4>第 4 關：為何模型必須簡化？</h4>
-          <p>把狐狸、兔瘟、寒冬、亂數全塞進去，反而變成參數全靠猜的「黑盒子」。好的模型是刪掉雜訊、對準核心問題！</p>
+        <div class="summary-item" style="grid-column: span 2;">
+          <h4>第 5 關：真實資料擬合與生態決策</h4>
+          <p>用 RMSE 與 R² 檢驗模型對真實數據的解釋力（澳洲野兔、聖馬修島馴鹿崩潰的動態 K 退化），並以解析平衡點 N* = K(1 − h/r) 直接算出高屏溪綠鬣蜥的防治臨界捕捉率！</p>
         </div>
       </div>
-      <div style="margin-top:18px; text-align:right;">
+      <div style="margin-top:16px; text-align:right;">
         <button class="btn btn-primary" id="closeSummaryBtn2">我知道了，繼續探索</button>
       </div>
     </div>
@@ -1296,34 +1420,53 @@
 
   <script>
     /* =========================================================================
-       常數與全域狀態管理 (State)
+       常數、真實案例數據與全域狀態 (State)
        ========================================================================= */
-    const MAX_HORIZON = 60;
     const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
-    const PIN_COLORS = ["#7c3aed", "#2563eb", "#e11d48"]; // 紫、藍、玫紅
+    const PIN_COLORS = ["#7c3aed", "#2563eb", "#e11d48"];
+
+    // 案例 A：聖馬修島馴鹿歷史調查數據 (1944-1966，t=0 代表 1944 年)
+    const ST_MATTHEW_DATA = [
+      { t: 0, y: 29, note: "1944 美軍引進" },
+      { t: 13, y: 1350, note: "1957 族群繁盛" },
+      { t: 19, y: 6000, note: "1963 衝破極限" },
+      { t: 22, y: 42, note: "1966 飢荒崩潰" }
+    ];
+
+    // 案例 B：澳洲野兔 18 期田野調查真實感散點 (前期指數衝高、後期受環境限制趨緩)
+    const AU_RABBIT_DATA = [
+      { t: 0, y: 12 }, { t: 1, y: 17 }, { t: 2, y: 26 }, { t: 3, y: 39 },
+      { t: 4, y: 58 }, { t: 5, y: 84 }, { t: 6, y: 121 }, { t: 7, y: 162 },
+      { t: 8, y: 205 }, { t: 9, y: 256 }, { t: 10, y: 292 }, { t: 11, y: 334 },
+      { t: 12, y: 361 }, { t: 13, y: 378 }, { t: 14, y: 395 }, { t: 15, y: 404 },
+      { t: 16, y: 412 }, { t: 17, y: 408 }
+    ];
 
     const state = {
       stage: 1,
+      logScale: false,
+      isPlaying: false,
+      playTimer: null,
 
       // Stage 1: 費波那契 (1..60)
       s1Predicted: false,
       s1Choice: null,
-      s1MaxMonth: 1,
-      s1ViewMonth: 1,
+      s1MaxStep: 1,
+      s1ViewStep: 1,
 
-      // Stage 2: 會死的兔子 (1..60, 預設 12 月)
-      s2LifespanIndex: 1, // 0->2, 1->3, 2->4, 3->6, 4->Infinity
+      // Stage 2: 會死的兔子 (1..60)
+      s2LifespanIndex: 1,
       s2LifespanOptions: [2, 3, 4, 6, Infinity],
-      s2MaxMonth: 12,
-      s2ViewMonth: 12,
+      s2MaxStep: 12,
+      s2ViewStep: 12,
 
-      // Stage 3: 羅吉斯成長模型 (0..60, 預設 24 月)
+      // Stage 3: 羅吉斯 (0..60)
       s3K: 100,
       s3R: 0.5,
-      s3MaxMonth: 24,
-      s3ViewMonth: 24,
+      s3MaxStep: 24,
+      s3ViewStep: 24,
 
-      // Stage 4: 複雜的兔子 (0..60, 預設 24 月)
+      // Stage 4: 複雜的兔子 (0..60)
       s4K: 100,
       s4R: 0.6,
       s4FoxEnabled: false,
@@ -1332,23 +1475,57 @@
       s4WinterEnabled: false,
       s4RandomEnabled: false,
       s4RandomSeed: 1,
-      s4MaxMonth: 24,
-      s4ViewMonth: 24,
+      s4MaxStep: 24,
+      s4ViewStep: 24,
 
-      // 各關卡鎖定參考線 (每關最多 3 條)
-      pinnedRefs: { 1: [], 2: [], 3: [], 4: [] },
+      // Stage 5: 真實建模實驗室
+      s5Case: "A", // "A" | "B" | "C"
+      // 案例 A: 聖馬修島馴鹿 (0..22)
+      s5aR: 0.36,
+      s5aK0: 3500,
+      s5aDecayEnabled: false,
+      s5aDelta: 0.45,
+      s5aShowResiduals: true,
+      s5aMaxStep: 22,
+      s5aViewStep: 22,
+
+      // 案例 B: 澳洲野兔擬合 (0..17)
+      s5bModel: "logistic", // "exp" | "logistic"
+      s5bR: 0.48,
+      s5bK: 420,
+      s5bShowResiduals: true,
+      s5bMaxStep: 17,
+      s5bViewStep: 17,
+
+      // 案例 C: 高屏溪綠鬣蜥防治 (0..30)
+      s5cN0: 500,
+      s5cR: 0.60,
+      s5cK: 2000,
+      s5cH: 0.30,
+      s5cMaxStep: 20,
+      s5cViewStep: 0,
+
+      // 鎖定參考線 (依關卡/案例獨立儲存，最多 3 條)
+      pinnedRefs: { "1": [], "2": [], "3": [], "4": [], "5A": [], "5B": [], "5C": [] },
       pinNoticeTimer: null,
 
-      // 當前模擬數據快取
+      // 當前運算快取
       series: [],
       baselineSeries: [],
+      observedData: [],
+      showResiduals: false,
       unitLabel: "對",
+      timeUnit: "月",
       carryingK: null
     };
 
     /* =========================================================================
-       數值格式化工具（處理至 F(60) = 1.548 兆的超大數值）
+       工具函式：分式排版、數值格式化與時間範圍管理
        ========================================================================= */
+    function fracHTML(num, den) {
+      return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
     function formatAxisNumber(val) {
       if (val >= 1e12) return `${(val / 1e12).toFixed(1)}兆`;
       if (val >= 1e8) return `${(val / 1e8).toFixed(1)}億`;
@@ -1360,118 +1537,137 @@
       if (val >= 1e12) return `${(val / 1e12).toFixed(2)} 兆`;
       if (val >= 1e8) return `${(val / 1e8).toFixed(2)} 億`;
       if (val >= 1e6) return `${(val / 1e4).toFixed(1)} 萬`;
-      return val.toLocaleString();
+      return Number.isInteger(val) ? val.toLocaleString() : Number(val.toFixed(1)).toLocaleString();
     }
 
     function formatWeightDisplay(pairs) {
-      const totalKg = pairs * 4; // 1 對 = 2 隻 = 4 公斤
+      const totalKg = pairs * 4;
       const totalTons = totalKg / 1000;
-      const boeingCount = totalTons / 185; // 1 架波音 747 約 185 公噸
-
-      if (totalTons < 1) {
-        return `${totalKg.toLocaleString()} 公斤`;
-      }
-      let tonStr = "";
-      if (totalTons >= 1e8) {
-        tonStr = `${(totalTons / 1e8).toFixed(2)} 億公噸`;
-      } else if (totalTons >= 1e4) {
-        tonStr = `${(totalTons / 1e4).toFixed(2)} 萬公噸`;
-      } else {
-        tonStr = `${totalTons.toFixed(1)} 公噸`;
-      }
-
-      let boeingStr = "";
-      if (boeingCount >= 1e8) {
-        boeingStr = `${(boeingCount / 1e8).toFixed(2)} 億架`;
-      } else if (boeingCount >= 1e4) {
-        boeingStr = `${(boeingCount / 1e4).toFixed(1)} 萬架`;
-      } else {
-        boeingStr = `${boeingCount.toFixed(2)} 架`;
-      }
+      const boeingCount = totalTons / 185;
+      if (totalTons < 1) return `${totalKg.toLocaleString()} 公斤`;
+      const tonStr = totalTons >= 1e8 ? `${(totalTons / 1e8).toFixed(2)} 億公噸`
+        : (totalTons >= 1e4 ? `${(totalTons / 1e4).toFixed(2)} 萬公噸` : `${totalTons.toFixed(1)} 公噸`);
+      const boeingStr = boeingCount >= 1e8 ? `${(boeingCount / 1e8).toFixed(2)} 億架`
+        : (boeingCount >= 1e4 ? `${(boeingCount / 1e4).toFixed(1)} 萬架` : `${boeingCount.toFixed(2)} 架`);
       return `${tonStr}（約 ${boeingStr}波音 747 客機！）`;
     }
 
-    /* =========================================================================
-       各關卡時間範圍輔助函式
-       ========================================================================= */
-    function getStageMinMonth(stage = state.stage) {
-      return (stage === 1 || stage === 2) ? 1 : 0;
+    function getPinKey() {
+      return state.stage === 5 ? `5${state.s5Case}` : String(state.stage);
     }
 
-    function getStageMaxMonth(stage = state.stage) {
-      if (stage === 1) return state.s1MaxMonth;
-      if (stage === 2) return state.s2MaxMonth;
-      if (stage === 3) return state.s3MaxMonth;
-      return state.s4MaxMonth;
+    function getTimeConfig() {
+      if (state.stage === 1) return { min: 1, limit: 60, unit: "月", jumps: [12, 24, 48, 60] };
+      if (state.stage === 2) return { min: 1, limit: 60, unit: "月", jumps: [12, 24, 48, 60] };
+      if (state.stage === 3) return { min: 0, limit: 60, unit: "月", jumps: [12, 24, 48, 60] };
+      if (state.stage === 4) return { min: 0, limit: 60, unit: "月", jumps: [12, 24, 48, 60] };
+      if (state.s5Case === "A") return { min: 0, limit: 22, unit: "年", jumps: [13, 19, 22] };
+      if (state.s5Case === "B") return { min: 0, limit: 17, unit: "期", jumps: [6, 12, 17] };
+      return { min: 0, limit: 30, unit: "年", jumps: [10, 20, 30] };
     }
 
-    function setStageMaxMonth(val, stage = state.stage) {
-      const clamped = Math.max(getStageMinMonth(stage), Math.min(MAX_HORIZON, val));
-      if (stage === 1) state.s1MaxMonth = clamped;
-      else if (stage === 2) state.s2MaxMonth = clamped;
-      else if (stage === 3) state.s3MaxMonth = clamped;
-      else state.s4MaxMonth = clamped;
+    function getMaxStep() {
+      if (state.stage === 1) return state.s1MaxStep;
+      if (state.stage === 2) return state.s2MaxStep;
+      if (state.stage === 3) return state.s3MaxStep;
+      if (state.stage === 4) return state.s4MaxStep;
+      if (state.s5Case === "A") return state.s5aMaxStep;
+      if (state.s5Case === "B") return state.s5bMaxStep;
+      return state.s5cMaxStep;
     }
 
-    function getStageViewMonth(stage = state.stage) {
-      if (stage === 1) return state.s1ViewMonth;
-      if (stage === 2) return state.s2ViewMonth;
-      if (stage === 3) return state.s3ViewMonth;
-      return state.s4ViewMonth;
+    function setMaxStep(val) {
+      const cfg = getTimeConfig();
+      const c = Math.max(cfg.min, Math.min(cfg.limit, val));
+      if (state.stage === 1) state.s1MaxStep = c;
+      else if (state.stage === 2) state.s2MaxStep = c;
+      else if (state.stage === 3) state.s3MaxStep = c;
+      else if (state.stage === 4) state.s4MaxStep = c;
+      else if (state.s5Case === "A") state.s5aMaxStep = c;
+      else if (state.s5Case === "B") state.s5bMaxStep = c;
+      else state.s5cMaxStep = c;
     }
 
-    function setStageViewMonth(val, stage = state.stage) {
-      const clamped = Math.max(getStageMinMonth(stage), Math.min(getStageMaxMonth(stage), val));
-      if (stage === 1) state.s1ViewMonth = clamped;
-      else if (stage === 2) state.s2ViewMonth = clamped;
-      else if (stage === 3) state.s3ViewMonth = clamped;
-      else state.s4ViewMonth = clamped;
+    function getViewStep() {
+      if (state.stage === 1) return state.s1ViewStep;
+      if (state.stage === 2) return state.s2ViewStep;
+      if (state.stage === 3) return state.s3ViewStep;
+      if (state.stage === 4) return state.s4ViewStep;
+      if (state.s5Case === "A") return state.s5aViewStep;
+      if (state.s5Case === "B") return state.s5bViewStep;
+      return state.s5cViewStep;
     }
 
-    function advanceOneMonth(stage = state.stage) {
-      if (stage === 1 && !state.s1Predicted) return;
-      const curMax = getStageMaxMonth(stage);
-      if (curMax < MAX_HORIZON) {
-        setStageMaxMonth(curMax + 1, stage);
-        setStageViewMonth(curMax + 1, stage);
-        recomputeAndRender();
+    function setViewStep(val) {
+      const cfg = getTimeConfig();
+      const c = Math.max(cfg.min, Math.min(getMaxStep(), val));
+      if (state.stage === 1) state.s1ViewStep = c;
+      else if (state.stage === 2) state.s2ViewStep = c;
+      else if (state.stage === 3) state.s3ViewStep = c;
+      else if (state.stage === 4) state.s4ViewStep = c;
+      else if (state.s5Case === "A") state.s5aViewStep = c;
+      else if (state.s5Case === "B") state.s5bViewStep = c;
+      else state.s5cViewStep = c;
+    }
+
+    function stopAutoPlay() {
+      state.isPlaying = false;
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
       }
     }
 
-    function jumpToMonth(target, stage = state.stage) {
-      if (stage === 1 && !state.s1Predicted) return;
-      setStageMaxMonth(target, stage);
-      setStageViewMonth(target, stage);
-      recomputeAndRender();
+    function toggleAutoPlay() {
+      if (state.stage === 1 && !state.s1Predicted) return;
+      if (state.isPlaying) {
+        stopAutoPlay();
+        renderLeftPanel();
+        return;
+      }
+      const cfg = getTimeConfig();
+      if (getViewStep() >= cfg.limit) {
+        setMaxStep(cfg.min);
+        setViewStep(cfg.min);
+      }
+      state.isPlaying = true;
+      state.playTimer = setInterval(() => {
+        const curMax = getMaxStep();
+        const curView = getViewStep();
+        if (curView < curMax) {
+          setViewStep(curView + 1);
+          recomputeAndRender();
+        } else if (curMax < cfg.limit) {
+          setMaxStep(curMax + 1);
+          setViewStep(curMax + 1);
+          recomputeAndRender();
+        } else {
+          stopAutoPlay();
+          renderLeftPanel();
+        }
+      }, 360);
+      renderLeftPanel();
     }
 
-    function resetStageTime(stage = state.stage) {
-      if (stage === 1 && !state.s1Predicted) return;
-      const minM = getStageMinMonth(stage);
-      setStageMaxMonth(minM, stage);
-      setStageViewMonth(minM, stage);
-      recomputeAndRender();
+    function advanceOneStep() {
+      if (state.stage === 1 && !state.s1Predicted) return;
+      const cfg = getTimeConfig();
+      const curMax = getMaxStep();
+      if (curMax < cfg.limit) {
+        setMaxStep(curMax + 1);
+        setViewStep(curMax + 1);
+        recomputeAndRender();
+      }
     }
 
     /* =========================================================================
        數學模型運算引擎
        ========================================================================= */
-
-    // 1. 費波那契模型 (1..maxMonth)
-    function computeFibonacci(maxMonth) {
+    function computeFibonacci(maxStep) {
       const data = [];
-      let juv = 1;
-      let adult = 0;
-      for (let m = 1; m <= maxMonth; m++) {
-        data.push({
-          month: m,
-          total: juv + adult,
-          juv: juv,
-          adult: adult,
-          grassRatio: 1,
-          isWinter: false,
-          isPlague: false
-        });
+      let juv = 1, adult = 0;
+      for (let t = 1; t <= maxStep; t++) {
+        data.push({ step: t, total: juv + adult, juv, adult, grassRatio: 1 });
         const nextJuv = adult;
         const nextAdult = adult + juv;
         juv = nextJuv;
@@ -1480,53 +1676,37 @@
       return data;
     }
 
-    // 2. 會死的費波那契模型 (年齡層模擬: 1..maxMonth)
-    function computeMortalFibonacci(lifespan, maxMonth) {
-      if (!isFinite(lifespan)) {
-        return computeFibonacci(maxMonth);
-      }
+    function computeMortalFibonacci(lifespan, maxStep) {
+      if (!isFinite(lifespan)) return computeFibonacci(maxStep);
       const data = [];
       let cohorts = new Array(lifespan).fill(0);
       cohorts[0] = 1;
-
-      for (let m = 1; m <= maxMonth; m++) {
+      for (let t = 1; t <= maxStep; t++) {
         const juv = cohorts[0];
         let adult = 0;
         for (let i = 1; i < lifespan; i++) adult += cohorts[i];
+        const dyingNext = cohorts[lifespan - 1];
         data.push({
-          month: m,
-          total: juv + adult,
-          juv: juv,
-          adult: adult,
-          grassRatio: 1,
-          isWinter: false,
-          isPlague: false
+          step: t, total: juv + adult, juv, adult,
+          cohorts: [...cohorts], dyingNext, grassRatio: 1
         });
-
-        const nextCohorts = new Array(lifespan).fill(0);
-        nextCohorts[0] = adult;
-        for (let i = 1; i < lifespan; i++) {
-          nextCohorts[i] = cohorts[i - 1];
-        }
-        cohorts = nextCohorts;
+        const next = new Array(lifespan).fill(0);
+        next[0] = adult;
+        for (let i = 1; i < lifespan; i++) next[i] = cohorts[i - 1];
+        cohorts = next;
       }
       return data;
     }
 
-    // 3. 羅吉斯成長模型 (0..maxMonth，單位：隻)
-    function computeLogistic(r, K, maxMonth) {
+    function computeLogistic(r, K, maxStep, N0 = 2) {
       const data = [];
-      let N = 2;
-      for (let t = 0; t <= maxMonth; t++) {
-        const grassRatio = 1 - N / K;
+      let N = N0;
+      for (let t = 0; t <= maxStep; t++) {
         data.push({
-          month: t,
-          total: Number(N.toFixed(1)),
+          step: t, total: Number(N.toFixed(1)),
           juv: Math.round(N * 0.35),
           adult: Math.max(0, Math.round(N) - Math.round(N * 0.35)),
-          grassRatio: grassRatio,
-          isWinter: false,
-          isPlague: false
+          grassRatio: 1 - N / K, currentK: K
         });
         let nextN = N + r * N * (1 - N / K);
         if (nextN < 0) nextN = 0;
@@ -1535,7 +1715,6 @@
       return data;
     }
 
-    // 簡易可重現亂數產生器 (Mulberry32)
     function mulberry32(seed) {
       return function() {
         let t = (seed += 0x6d2b79f5);
@@ -1545,81 +1724,396 @@
       };
     }
 
-    // 4. 複雜的兔子模型 (Stage 4，0..maxMonth，寒冬每 12 個月週期出現)
-    function computeComplexModel(maxMonth) {
+    function computeComplexModel(maxStep) {
       const data = [];
       let N = 2;
       const baseK = state.s4K;
       const baseR = state.s4R;
       const rand = mulberry32(state.s4RandomSeed * 9973 + 17);
 
-      for (let t = 0; t <= maxMonth; t++) {
+      for (let t = 0; t <= maxStep; t++) {
         const isWinter = state.s4WinterEnabled && t > 0 && (t % 12 === 1 || t % 12 === 11 || t % 12 === 0);
         const currentK = isWinter ? baseK * 0.5 : baseK;
         const isPlague = state.s4PlagueEnabled && t === 10;
-        const grassRatio = 1 - N / currentK;
-
-        data.push({
-          month: t,
-          total: Number(N.toFixed(1)),
-          juv: Math.round(N * 0.35),
-          adult: Math.max(0, Math.round(N) - Math.round(N * 0.35)),
-          grassRatio: grassRatio,
-          isWinter: isWinter,
-          isPlague: isPlague,
-          currentK: currentK
-        });
 
         let effR = baseR;
         if (state.s4RandomEnabled) {
-          const factor = 0.45 + rand() * 1.2;
-          effR = baseR * factor;
+          effR = Number((baseR * (0.45 + rand() * 1.2)).toFixed(2));
         }
 
-        let nextN = N + effR * N * (1 - N / currentK);
-
-        if (state.s4FoxEnabled) {
-          nextN = nextN * (1 - state.s4FoxRate);
-        }
-
-        if (state.s4PlagueEnabled && t === 9) {
-          nextN = nextN * 0.5;
-        }
-
-        if (state.s4RandomEnabled && nextN > 0) {
-          nextN += (rand() - 0.5) * 8;
-        }
-
+        const growthTerm = effR * N * (1 - N / currentK);
+        let nextN = N + growthTerm;
+        const foxLoss = state.s4FoxEnabled ? nextN * state.s4FoxRate : 0;
+        if (state.s4FoxEnabled) nextN -= foxLoss;
+        const plagueNext = state.s4PlagueEnabled && t === 9;
+        if (plagueNext) nextN *= 0.5;
         if (nextN < 0) nextN = 0;
+
+        data.push({
+          step: t, total: Number(N.toFixed(1)),
+          juv: Math.round(N * 0.35),
+          adult: Math.max(0, Math.round(N) - Math.round(N * 0.35)),
+          grassRatio: 1 - N / currentK,
+          isWinter, isPlague, currentK, effR,
+          foxLoss: Number(foxLoss.toFixed(1)),
+          plagueNext, nextVal: Number(nextN.toFixed(1))
+        });
+
         N = nextN;
       }
       return data;
     }
 
-    /* =========================================================================
-       鎖定參考線管理 (Pin Reference Lines)
-       ========================================================================= */
-    function buildPinLabel() {
-      if (state.stage === 1) {
-        return `費波那契 (1~${state.s1MaxMonth}月)`;
+    // 案例 A：聖馬修島馴鹿（含動態 K_t 地衣過度啃食退化）
+    function computeStMatthew(maxStep) {
+      const data = [];
+      let N = 29;
+      let K = state.s5aK0;
+      const r = state.s5aR;
+      const delta = state.s5aDelta;
+      const decayOn = state.s5aDecayEnabled;
+
+      for (let t = 0; t <= maxStep; t++) {
+        const grassRatio = K > 0 ? Math.min(1, K / state.s5aK0) : 0;
+        const nextNRaw = N + r * N * (1 - N / K);
+        const nextN = Math.max(0, nextNRaw);
+        // 超過 75% 容納量即觸發地衣過度啃食，使 K 逐步崩解並導致 N > K 飢荒暴跌
+        const overgraze = decayOn ? Math.max(0, N - 0.75 * K) : 0;
+        const nextK = decayOn ? Math.max(10, K - delta * overgraze) : K;
+
+        data.push({
+          step: t, total: Number(N.toFixed(1)),
+          currentK: Number(K.toFixed(1)),
+          nextK: Number(nextK.toFixed(1)),
+          overgraze: Number(overgraze.toFixed(1)),
+          grassRatio, juv: Math.round(N * 0.3), adult: Math.round(N * 0.7)
+        });
+        N = nextN;
+        K = nextK;
       }
+      return data;
+    }
+
+    // 案例 B：澳洲野兔擴張（指數 vs 羅吉斯）
+    function computeAuRabbit(maxStep) {
+      const data = [];
+      let N = 12;
+      const r = state.s5bR;
+      const K = state.s5bK;
+      for (let t = 0; t <= maxStep; t++) {
+        const grassRatio = state.s5bModel === "logistic" ? (1 - N / K) : 1;
+        data.push({
+          step: t, total: Number(N.toFixed(1)),
+          currentK: K, grassRatio,
+          juv: Math.round(N * 0.35), adult: Math.round(N * 0.65)
+        });
+        if (state.s5bModel === "exp") {
+          N = N * (1 + r);
+        } else {
+          N = Math.max(0, N + r * N * (1 - N / K));
+        }
+      }
+      return data;
+    }
+
+    // 案例 C：高屏溪綠鬣蜥防治決策
+    function computeIguana(maxStep) {
+      const data = [];
+      let N = state.s5cN0;
+      const r = state.s5cR;
+      const K = state.s5cK;
+      const h = state.s5cH;
+      for (let t = 0; t <= maxStep; t++) {
+        const naturalAdd = r * N * (1 - N / K);
+        const harvestLoss = h * N;
+        const nextN = Math.max(0, N + naturalAdd - harvestLoss);
+        data.push({
+          step: t, total: Number(N.toFixed(1)),
+          naturalAdd: Number(naturalAdd.toFixed(1)),
+          harvestLoss: Number(harvestLoss.toFixed(1)),
+          currentK: K, grassRatio: 1 - N / K,
+          juv: Math.round(N * 0.3), adult: Math.round(N * 0.7)
+        });
+        N = nextN;
+      }
+      return data;
+    }
+
+    // 計算擬合誤差指標 (RMSE, MAE, R²)
+    function computeFitMetrics(series, observed) {
+      const pairs = [];
+      observed.forEach(obs => {
+        const pt = series.find(d => d.step === obs.t);
+        if (pt) pairs.push({ y: obs.y, yHat: pt.total });
+      });
+      if (!pairs.length) return { rmse: 0, mae: 0, r2: 0 };
+
+      let sse = 0, sae = 0;
+      const meanY = pairs.reduce((s, p) => s + p.y, 0) / pairs.length;
+      let sst = 0;
+      pairs.forEach(p => {
+        const err = p.y - p.yHat;
+        sse += err * err;
+        sae += Math.abs(err);
+        sst += (p.y - meanY) * (p.y - meanY);
+      });
+      const rmse = Math.sqrt(sse / pairs.length);
+      const mae = sae / pairs.length;
+      const r2 = sst > 0 ? 1 - sse / sst : 0;
+      return { rmse, mae, r2 };
+    }
+
+    /* =========================================================================
+       核心亮點：生成各關卡「即時動態方程式與單步代入驗算」HTML
+       ========================================================================= */
+    function buildLiveEquationHTML() {
+      const cur = getCurrentViewedPoint();
+      const t = cur.step;
+      const nextPt = state.series.find(d => d.step === t + 1);
+
+      if (state.stage === 1) {
+        const prevPt = state.series.find(d => d.step === t - 1);
+        const subHTML = (t >= 2 && prevPt && nextPt)
+          ? `<span class="v-n">F<sub>${t+1}</sub></span> = <span class="v-n">${formatCompactCount(cur.total)}</span> + <span class="v-n">${formatCompactCount(prevPt.total)}</span> = <span class="v-res">${formatCompactCount(nextPt.total)} 對</span>`
+          : `<span style="color:#cbd5e1;">初始條件：F<sub>1</sub> = 1 對，F<sub>2</sub> = 1 對（請推進至第 2 個月以上查看遞迴代入）</span>`;
+
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 即時模型方程式（二階線性遞迴）</span></div>
+              <div class="math-line">
+                <span class="v-n">F<sub>t+1</sub></span> = <span class="v-n">F<sub>t</sub></span> + <span class="v-n">F<sub>t−1</sub></span>
+                <span class="v-note">F<sub>1</sub>=1, F<sub>2</sub>=1</span>
+              </div>
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步數值代入（第 ${t} 月 → 第 ${t+1} 月）</span></div>
+              <div class="math-line sub-calc">${subHTML}</div>
+            </div>
+          </div>
+        `;
+      }
+
       if (state.stage === 2) {
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
-        const mLabel = isFinite(m) ? `${m}個月` : "無限";
-        return `壽命 ${mLabel} (${state.s2MaxMonth}月)`;
+        if (!isFinite(m)) {
+          return `
+            <div class="live-eq-panel">
+              <div class="eq-layer">
+                <div class="eq-label"><span>📐 即時模型方程式（無限壽命 = 原版費波那契）</span></div>
+                <div class="math-line">
+                  <span class="v-n">F<sub>t+1</sub></span> = <span class="v-n">F<sub>t</sub></span> + <span class="v-n">F<sub>t−1</sub></span>
+                  <span class="v-note">死亡數 D<sub>t</sub> = 0</span>
+                </div>
+              </div>
+              <div class="eq-layer">
+                <div class="eq-label"><span>🔢 第 ${t} 月狀態</span></div>
+                <div class="math-line sub-calc">
+                  本月幼兔 <span class="v-n">${formatCompactCount(cur.juv)}</span> + 成兔 <span class="v-n">${formatCompactCount(cur.adult)}</span> = <span class="v-res">${formatCompactCount(cur.total)} 對</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        const dying = cur.dyingNext || 0;
+        const nextTotal = cur.total + cur.adult - dying;
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 年齡層遞迴方程式（壽命 m = ${m} 個月）</span></div>
+              <div class="math-line">
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + <span class="v-r">新生幼兔</span> − <span class="v-p">滿 ${m} 月老死</span>
+              </div>
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步數值代入（第 ${t} 月 → 第 ${t+1} 月）</span></div>
+              <div class="math-line sub-calc">
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${formatCompactCount(cur.total)}</span> + <span class="v-r">${formatCompactCount(cur.adult)}</span> − <span class="v-p">${formatCompactCount(dying)}</span> = <span class="v-res">${formatCompactCount(nextTotal)} 對</span>
+              </div>
+            </div>
+          </div>
+        `;
       }
+
       if (state.stage === 3) {
-        return `r=${state.s3R.toFixed(1)}, K=${state.s3K}`;
+        const r = state.s3R, K = state.s3K, N = cur.total;
+        const brake = 1 - N / K;
+        const add = r * N * brake;
+        const nextVal = Math.max(0, N + add);
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 離散羅吉斯遞迴方程式</span></div>
+              <div class="math-line">
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + <span class="v-r">r</span> · <span class="v-n">N<sub>t</sub></span>
+                <span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', '<span class="v-k">K</span>')}<span class="math-paren">)</span>
+              </div>
+              <div class="eq-legend">
+                <span><span class="v-r">● r</span> 繁殖油門</span>
+                <span><span class="v-k">● K</span> 環境容納量</span>
+                <span><span class="v-n">● N<sub>t</sub></span> 本期數量</span>
+              </div>
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步數值代入（第 ${t} 月 → 第 ${t+1} 月）</span></div>
+              <div class="math-line sub-calc">
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${r.toFixed(1)}</span>×<span class="v-n">${N}</span>×<span class="math-paren">(</span>1 − ${fracHTML(`<span class="v-n">${N}</span>`, `<span class="v-k">${K}</span>`)}<span class="math-paren">)</span> = <span class="v-res">${nextVal.toFixed(1)} 隻</span>
+              </div>
+            </div>
+          </div>
+        `;
       }
-      // Stage 4
-      const parts = [];
-      if (state.s4FoxEnabled) parts.push(`狐狸${Math.round(state.s4FoxRate * 100)}%`);
-      if (state.s4PlagueEnabled) parts.push("兔瘟");
-      if (state.s4WinterEnabled) parts.push("寒冬");
-      if (state.s4RandomEnabled) parts.push(`運氣#${state.s4RandomSeed}`);
-      if (parts.length === 0) return `基準(0卡)`;
-      if (parts.length === 4) return `4卡全開 #${state.s4RandomSeed}`;
-      return parts.join("+");
+
+      if (state.stage === 4) {
+        const rSym = state.s4RandomEnabled ? `<span class="v-r">r<sub>t</sub></span>` : `<span class="v-r">r</span>`;
+        const kSym = state.s4WinterEnabled ? `<span class="v-k">K<sub>t</sub></span>` : `<span class="v-k">K</span>`;
+        const foxTerm = state.s4FoxEnabled ? ` − <span class="v-p">p</span>·<span class="v-n">N'</span>` : "";
+        const plagueNote = state.s4PlagueEnabled ? `<span class="v-note" style="color:#fca5a5;">t=10 時 ×0.5 (兔瘟)</span>` : "";
+
+        const N = cur.total;
+        const rVal = cur.effR ?? state.s4R;
+        const kVal = cur.currentK ?? state.s4K;
+        const foxSub = state.s4FoxEnabled ? ` − <span class="v-p">${cur.foxLoss}</span>` : "";
+        const plagueSub = cur.plagueNext ? ` <span class="v-p">× 0.5</span>` : "";
+
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 動態組合方程式（隨麻煩卡即時增減）</span></div>
+              <div class="math-line">
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + ${rSym}·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', kSym)}<span class="math-paren">)</span>${foxTerm}${plagueNote}
+              </div>
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步數值代入（第 ${t} 月 → 第 ${t+1} 月）</span></div>
+              <div class="math-line sub-calc">
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${rVal}</span>×<span class="v-n">${N}</span>×(1 − ${fracHTML(`<span class="v-n">${N}</span>`, `<span class="v-k">${kVal}</span>`)})${foxSub}${plagueSub} = <span class="v-res">${cur.nextVal} 隻</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Stage 5: 真實建模實驗室
+      if (state.s5Case === "A") {
+        const N = cur.total, K = cur.currentK, r = state.s5aR, d = state.s5aDelta;
+        const nextN = Math.max(0, N + r * N * (1 - N / K));
+        const decayEq = state.s5aDecayEnabled
+          ? `<div class="math-line" style="margin-top:4px; font-size:0.92rem;">
+               <span class="v-k">K<sub>t+1</sub></span> = max(10, <span class="v-k">K<sub>t</sub></span> − <span class="v-p">δ</span>·max(0, <span class="v-n">N<sub>t</sub></span> − 0.75<span class="v-k">K<sub>t</sub></span>))
+             </div>`
+          : `<div class="math-line" style="margin-top:2px; font-size:0.82rem; color:#94a3b8;">（標準羅吉斯：K<sub>t</sub> 固定等於 ${state.s5aK0}）</div>`;
+
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 聖馬修島聯立方程式</span></div>
+              <div class="math-line">
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + <span class="v-r">r</span>·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', '<span class="v-k">K<sub>t</sub></span>')}<span class="math-paren">)</span>
+              </div>
+              ${decayEq}
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步代入（第 ${t} 年 → 第 ${t+1} 年）</span></div>
+              <div class="math-line sub-calc">
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${r.toFixed(2)}</span>×<span class="v-n">${N}</span>×(1 − ${fracHTML(`<span class="v-n">${N}</span>`, `<span class="v-k">${K}</span>`)}) = <span class="v-res">${nextN.toFixed(1)} 隻</span>
+                ${state.s5aDecayEnabled ? `<br/><span class="v-k">K<sub>${t+1}</sub></span> = ${K} − <span class="v-p">${d.toFixed(2)}</span>×${cur.overgraze} = <span class="v-k">${cur.nextK}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.s5Case === "B") {
+        const N = cur.total, r = state.s5bR, K = state.s5bK;
+        if (state.s5bModel === "exp") {
+          const nextN = N * (1 + r);
+          return `
+            <div class="live-eq-panel">
+              <div class="eq-layer">
+                <div class="eq-label"><span>📐 指數成長模型方程式</span></div>
+                <div class="math-line">
+                  <span class="v-n">N<sub>t+1</sub></span> = (1 + <span class="v-r">r</span>) · <span class="v-n">N<sub>t</sub></span>
+                </div>
+              </div>
+              <div class="eq-layer">
+                <div class="eq-label"><span>🔢 單步代入（第 ${t} 期 → 第 ${t+1} 期）</span></div>
+                <div class="math-line sub-calc">
+                  <span class="v-n">N<sub>${t+1}</sub></span> = (1 + <span class="v-r">${r.toFixed(2)}</span>) × <span class="v-n">${N}</span> = <span class="v-res">${nextN.toFixed(1)} 隻</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        const nextN = Math.max(0, N + r * N * (1 - N / K));
+        return `
+          <div class="live-eq-panel">
+            <div class="eq-layer">
+              <div class="eq-label"><span>📐 羅吉斯擬合方程式</span></div>
+              <div class="math-line">
+                <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + <span class="v-r">r</span>·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', '<span class="v-k">K</span>')}<span class="math-paren">)</span>
+              </div>
+            </div>
+            <div class="eq-layer">
+              <div class="eq-label"><span>🔢 單步代入（第 ${t} 期 → 第 ${t+1} 期）</span></div>
+              <div class="math-line sub-calc">
+                <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${r.toFixed(2)}</span>×<span class="v-n">${N}</span>×(1 − ${fracHTML(`<span class="v-n">${N}</span>`, `<span class="v-k">${K}</span>`)}) = <span class="v-res">${nextN.toFixed(1)} 隻</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 案例 C：高屏溪綠鬣蜥
+      const N = cur.total, r = state.s5cR, K = state.s5cK, h = state.s5cH;
+      const eqStar = h < r ? K * (1 - h / r) : 0;
+      const nextN = Math.max(0, N + cur.naturalAdd - cur.harvestLoss);
+      return `
+        <div class="live-eq-panel">
+          <div class="eq-layer">
+            <div class="eq-label"><span>📐 綠鬣蜥防治遞迴式 & 理論平衡解 N*</span></div>
+            <div class="math-line">
+              <span class="v-n">N<sub>t+1</sub></span> = <span class="v-n">N<sub>t</sub></span> + <span class="v-r">r</span>·<span class="v-n">N<sub>t</sub></span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-n">N<sub>t</sub></span>', '<span class="v-k">K</span>')}<span class="math-paren">)</span> − <span class="v-p">h</span>·<span class="v-n">N<sub>t</sub></span>
+            </div>
+            <div class="math-line" style="margin-top:4px; font-size:0.9rem;">
+              平衡點 <span class="v-res">N*</span> = ${
+                h < r
+                  ? `<span class="v-k">K</span><span class="math-paren">(</span>1 − ${fracHTML('<span class="v-p">h</span>', '<span class="v-r">r</span>')}<span class="math-paren">)</span> = <span class="v-k">${K}</span>(1 − ${fracHTML(`<span class="v-p">${h.toFixed(2)}</span>`, `<span class="v-r">${r.toFixed(2)}</span>`)}) = <span class="v-res">${Math.round(eqStar)} 隻</span>`
+                  : `<span class="v-res">0 隻（因 h ≥ r，走向清零滅絕！）</span>`
+              }
+            </div>
+          </div>
+          <div class="eq-layer">
+            <div class="eq-label"><span>🔢 單步代入（第 ${t} 年 → 第 ${t+1} 年）</span></div>
+            <div class="math-line sub-calc">
+              <span class="v-n">N<sub>${t+1}</sub></span> = <span class="v-n">${N}</span> + <span class="v-r">${cur.naturalAdd}</span>(自然增) − <span class="v-p">${cur.harvestLoss}</span>(捕捉) = <span class="v-res">${nextN.toFixed(1)} 隻</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       鎖定參考線管理
+       ========================================================================= */
+    function buildPinLabel() {
+      if (state.stage === 1) return `費波那契 (${state.s1MaxStep}月)`;
+      if (state.stage === 2) {
+        const m = state.s2LifespanOptions[state.s2LifespanIndex];
+        return `壽命 ${isFinite(m) ? m + "月" : "無限"}`;
+      }
+      if (state.stage === 3) return `r=${state.s3R.toFixed(1)}, K=${state.s3K}`;
+      if (state.stage === 4) {
+        const p = [];
+        if (state.s4FoxEnabled) p.push(`狐狸${Math.round(state.s4FoxRate * 100)}%`);
+        if (state.s4PlagueEnabled) p.push("兔瘟");
+        if (state.s4WinterEnabled) p.push("寒冬");
+        if (state.s4RandomEnabled) p.push(`運氣#${state.s4RandomSeed}`);
+        return p.length ? p.join("+") : "基準(0卡)";
+      }
+      if (state.s5Case === "A") return `r=${state.s5aR.toFixed(2)}, K0=${state.s5aK0}${state.s5aDecayEnabled ? ", δ=" + state.s5aDelta.toFixed(2) : ""}`;
+      if (state.s5Case === "B") return `${state.s5bModel === "exp" ? "指數" : "羅吉斯"} r=${state.s5bR.toFixed(2)}`;
+      return `捕捉 h=${Math.round(state.s5cH * 100)}%`;
     }
 
     function showPinNotice(msg) {
@@ -1627,129 +2121,133 @@
       el.textContent = msg;
       el.style.display = "inline";
       clearTimeout(state.pinNoticeTimer);
-      state.pinNoticeTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2600);
+      state.pinNoticeTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
     function pinCurrentCurve() {
-      const list = state.pinnedRefs[state.stage];
-      const label = buildPinLabel();
-      const snapshot = state.series.map(d => ({ month: d.month, total: d.total }));
-
+      const key = getPinKey();
+      const list = state.pinnedRefs[key];
+      const snapshot = state.series.map(d => ({ step: d.step, total: d.total }));
       if (list.length >= 3) {
-        list.shift(); // 移除最舊的一條，維持最多 3 條
+        list.shift();
         showPinNotice("已達 3 條上限，自動替換最舊參考線");
       }
-
-      // 挑一個目前未被使用的顏色
-      const usedColors = new Set(list.map(r => r.color));
-      const color = PIN_COLORS.find(c => !usedColors.has(c)) || PIN_COLORS[list.length % PIN_COLORS.length];
-
-      list.push({
-        id: Date.now() + Math.random(),
-        label,
-        color,
-        data: snapshot
-      });
-
-      renderPinnedChips();
-      drawChart();
-    }
-
-    function removePinnedRef(id) {
-      state.pinnedRefs[state.stage] = state.pinnedRefs[state.stage].filter(r => r.id !== id);
-      renderPinnedChips();
-      drawChart();
-    }
-
-    function clearAllPinnedRefs() {
-      state.pinnedRefs[state.stage] = [];
+      const used = new Set(list.map(r => r.color));
+      const color = PIN_COLORS.find(c => !used.has(c)) || PIN_COLORS[list.length % PIN_COLORS.length];
+      list.push({ id: Date.now() + Math.random(), label: buildPinLabel(), color, data: snapshot });
       renderPinnedChips();
       drawChart();
     }
 
     function renderPinnedChips() {
-      const list = state.pinnedRefs[state.stage];
+      const key = getPinKey();
+      const list = state.pinnedRefs[key] || [];
       const row = document.getElementById("pinnedChipsRow");
       const clearBtn = document.getElementById("clearPinsBtn");
-
-      if (list.length === 0) {
+      if (!list.length) {
         row.style.display = "none";
         row.innerHTML = "";
         clearBtn.style.display = "none";
         return;
       }
-
       clearBtn.style.display = "inline-flex";
       row.style.display = "flex";
       row.innerHTML = list.map(ref => `
         <span class="pinned-chip" style="border-color:${ref.color}40;">
           <span class="chip-dash" style="color:${ref.color};"></span>
           <span>${ref.label}</span>
-          <button class="chip-remove" data-pin-id="${ref.id}" aria-label="移除參考線">&times;</button>
+          <button class="chip-remove" data-pin-id="${ref.id}" aria-label="移除">&times;</button>
         </span>
       `).join("");
-
       row.querySelectorAll("[data-pin-id]").forEach(btn => {
-        btn.addEventListener("click", () => removePinnedRef(Number(btn.dataset.pinId)));
+        btn.addEventListener("click", () => {
+          state.pinnedRefs[key] = state.pinnedRefs[key].filter(r => r.id !== Number(btn.dataset.pinId));
+          renderPinnedChips();
+          drawChart();
+        });
       });
     }
 
     /* =========================================================================
-       核心更新與畫面渲染
+       核心更新與總渲染
        ========================================================================= */
     function recomputeAndRender() {
-      const scrubber = document.getElementById("monthScrubber");
-      const scrubberLabel = document.getElementById("scrubberLabel");
-      const scrubberPlusBtn = document.getElementById("scrubberPlusBtn");
+      const cfg = getTimeConfig();
+      state.timeUnit = cfg.unit;
+      state.observedData = [];
+      state.showResiduals = false;
+      state.baselineSeries = [];
+      state.carryingK = null;
+
       const phiPanel = document.getElementById("phiPanel");
+      const islandTitle = document.getElementById("islandTitle");
+      const scrubberPrefix = document.getElementById("scrubberPrefix");
 
       if (state.stage === 1) {
-        state.series = computeFibonacci(state.s1MaxMonth);
-        state.baselineSeries = [];
+        state.series = computeFibonacci(state.s1MaxStep);
         state.unitLabel = "對";
-        state.carryingK = null;
         phiPanel.style.display = "block";
+        islandTitle.textContent = "🏝️ 兔子島即時生態視覺化";
       } else if (state.stage === 2) {
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
-        state.series = computeMortalFibonacci(m, state.s2MaxMonth);
-        state.baselineSeries = computeFibonacci(state.s2MaxMonth);
+        state.series = computeMortalFibonacci(m, state.s2MaxStep);
+        state.baselineSeries = computeFibonacci(state.s2MaxStep);
         state.unitLabel = "對";
-        state.carryingK = null;
         phiPanel.style.display = "none";
+        islandTitle.textContent = "🏝️ 兔子島即時生態視覺化";
       } else if (state.stage === 3) {
-        state.series = computeLogistic(state.s3R, state.s3K, state.s3MaxMonth);
-        state.baselineSeries = [];
+        state.series = computeLogistic(state.s3R, state.s3K, state.s3MaxStep);
         state.unitLabel = "隻";
         state.carryingK = state.s3K;
         phiPanel.style.display = "none";
+        islandTitle.textContent = "🏝️ 兔子島即時生態視覺化";
       } else if (state.stage === 4) {
-        state.series = computeComplexModel(state.s4MaxMonth);
-        state.baselineSeries = [];
+        state.series = computeComplexModel(state.s4MaxStep);
         state.unitLabel = "隻";
         state.carryingK = state.s4K;
         phiPanel.style.display = "none";
+        islandTitle.textContent = "🏝️ 兔子島即時生態視覺化";
+      } else {
+        phiPanel.style.display = "none";
+        state.unitLabel = "隻";
+        if (state.s5Case === "A") {
+          state.series = computeStMatthew(state.s5aMaxStep);
+          state.observedData = ST_MATTHEW_DATA;
+          state.showResiduals = state.s5aShowResiduals;
+          state.carryingK = state.s5aDecayEnabled ? null : state.s5aK0;
+          islandTitle.textContent = "🏔️ 聖馬修島苔原與馴鹿 🦌";
+        } else if (state.s5Case === "B") {
+          state.series = computeAuRabbit(state.s5bMaxStep);
+          state.observedData = AU_RABBIT_DATA;
+          state.showResiduals = state.s5bShowResiduals;
+          state.carryingK = state.s5bModel === "logistic" ? state.s5bK : null;
+          islandTitle.textContent = "🌾 澳洲草原與野兔擴張 🐇";
+        } else {
+          state.series = computeIguana(state.s5cMaxStep);
+          state.carryingK = state.s5cK;
+          islandTitle.textContent = "🌿 高屏溪河岸濕地與綠鬣蜥 🦎";
+        }
       }
 
-      const minM = getStageMinMonth();
-      const maxM = getStageMaxMonth();
-      const viewM = Math.min(getStageViewMonth(), maxM);
-      setStageViewMonth(viewM);
+      const maxS = getMaxStep();
+      const viewS = Math.min(getViewStep(), maxS);
+      setViewStep(viewS);
 
-      scrubber.min = minM;
-      scrubber.max = maxM;
-      scrubber.value = viewM;
-      scrubberLabel.textContent = `第 ${viewM} 月`;
+      const scrubber = document.getElementById("monthScrubber");
+      scrubber.min = cfg.min;
+      scrubber.max = maxS;
+      scrubber.value = viewS;
+      scrubberPrefix.textContent = `檢視${cfg.unit}數：`;
+      document.getElementById("scrubberLabel").textContent = `第 ${viewS} ${cfg.unit}`;
 
-      const stage1Locked = state.stage === 1 && !state.s1Predicted;
-      scrubberPlusBtn.disabled = stage1Locked || (viewM >= MAX_HORIZON && maxM >= MAX_HORIZON);
+      const locked1 = state.stage === 1 && !state.s1Predicted;
+      document.getElementById("scrubberMinusBtn").disabled = locked1 || viewS <= cfg.min;
+      document.getElementById("scrubberPlusBtn").disabled = locked1 || (viewS >= cfg.limit && maxS >= cfg.limit);
 
       renderLeftPanel();
       renderPinnedChips();
       drawChart();
       updateIslandTarget();
-
       if (state.stage === 1) {
         resizeSingleCanvas(phiCanvas);
         updateGoldenRatioPanel();
@@ -1757,44 +2255,57 @@
     }
 
     function getCurrentViewedPoint() {
-      const targetM = getStageViewMonth();
-      return state.series.find(d => d.month === targetM) || state.series[state.series.length - 1];
+      const target = getViewStep();
+      return state.series.find(d => d.step === target) || state.series[state.series.length - 1];
     }
 
     /* =========================================================================
-       統一時間步進控制列 HTML 生成與事件綁定
+       統一時間步進控制列
        ========================================================================= */
     function renderTimeControlHTML(disabled = false) {
-      const curMax = getStageMaxMonth();
-      const atLimit = curMax >= MAX_HORIZON;
+      const cfg = getTimeConfig();
+      const curMax = getMaxStep();
+      const atLimit = curMax >= cfg.limit;
       return `
         <div class="time-control-box">
           <div class="time-control-header">
-            <span>⏱️ 模擬時間推進（上限 ${MAX_HORIZON} 個月）</span>
-            <span class="time-horizon-badge">目前模擬至第 ${curMax} 月</span>
+            <span>⏱️ 時間推進控制（上限 ${cfg.limit} ${cfg.unit}）</span>
+            <span class="time-horizon-badge">目前模擬至第 ${curMax} ${cfg.unit}</span>
           </div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnStepPlus1" ${disabled || atLimit ? 'disabled' : ''}>推進 1 個月 (+1)</button>
-            <button class="btn btn-secondary btn-sm" data-jump="12" ${disabled ? 'disabled' : ''}>12 月</button>
-            <button class="btn btn-secondary btn-sm" data-jump="24" ${disabled ? 'disabled' : ''}>24 月</button>
-            <button class="btn btn-secondary btn-sm" data-jump="48" ${disabled ? 'disabled' : ''}>48 月</button>
-            <button class="btn btn-secondary btn-sm" data-jump="60" ${disabled ? 'disabled' : ''}>60 月</button>
-            <button class="btn btn-outline btn-sm" id="btnStepReset" ${disabled ? 'disabled' : ''}>重置</button>
+            <button class="btn btn-primary btn-sm" id="btnStepPlus1" ${disabled || atLimit ? "disabled" : ""}>+1 ${cfg.unit}</button>
+            <button class="btn ${state.isPlaying ? "btn-amber" : "btn-secondary"} btn-sm" id="btnAutoPlay" ${disabled ? "disabled" : ""}>
+              ${state.isPlaying ? "⏸ 暫停" : "▶ 自動播放"}
+            </button>
+            ${cfg.jumps.map(j => `<button class="btn btn-outline btn-sm" data-jump="${j}" ${disabled ? "disabled" : ""}>${j}${cfg.unit}</button>`).join("")}
+            <button class="btn btn-outline btn-sm" id="btnStepReset" ${disabled ? "disabled" : ""}>重置</button>
           </div>
         </div>
       `;
     }
 
     function bindTimeControlEvents(container) {
-      const btnPlus = container.querySelector("#btnStepPlus1");
-      if (btnPlus) btnPlus.addEventListener("click", () => advanceOneMonth());
-
+      const bPlus = container.querySelector("#btnStepPlus1");
+      if (bPlus) bPlus.addEventListener("click", advanceOneStep);
+      const bPlay = container.querySelector("#btnAutoPlay");
+      if (bPlay) bPlay.addEventListener("click", toggleAutoPlay);
       container.querySelectorAll("[data-jump]").forEach(btn => {
-        btn.addEventListener("click", () => jumpToMonth(Number(btn.dataset.jump)));
+        btn.addEventListener("click", () => {
+          stopAutoPlay();
+          const t = Number(btn.dataset.jump);
+          setMaxStep(t);
+          setViewStep(t);
+          recomputeAndRender();
+        });
       });
-
-      const btnReset = container.querySelector("#btnStepReset");
-      if (btnReset) btnReset.addEventListener("click", () => resetStageTime());
+      const bReset = container.querySelector("#btnStepReset");
+      if (bReset) bReset.addEventListener("click", () => {
+        stopAutoPlay();
+        const cfg = getTimeConfig();
+        setMaxStep(cfg.min);
+        setViewStep(cfg.min);
+        recomputeAndRender();
+      });
     }
 
     /* =========================================================================
@@ -1802,91 +2313,42 @@
        ========================================================================= */
     function renderLeftPanel() {
       const container = document.getElementById("leftPanel");
+      const eqHTML = buildLiveEquationHTML();
 
       if (state.stage === 1) {
         const cur = getCurrentViewedPoint();
-        const weightText = formatWeightDisplay(cur.total);
-
         const poeChoices = [
-          { val: 12, label: "12 對" },
-          { val: 48, label: "48 對" },
-          { val: 144, label: "144 對" },
-          { val: 500, label: "500 對" }
+          { val: 12, label: "12 對" }, { val: 48, label: "48 對" },
+          { val: 144, label: "144 對" }, { val: 500, label: "500 對" }
         ];
-
         container.innerHTML = `
-          <div>
-            <div class="section-title">🐇 第 1 關：荒謬的兔子（費波那契模型）</div>
-            <div class="formula-box">
-              <span class="formula-label">數學遞迴模型</span>
-              F(n) = F(n-1) + F(n-2)，初始 F(1)=1, F(2)=1
-            </div>
-          </div>
-
+          <div class="section-title" style="margin-bottom:0;">🐇 第 1 關：荒謬的兔子（費波那契模型）</div>
+          ${eqHTML}
           <div class="poe-box">
-            <div style="font-weight:700; font-size:0.92rem; color:var(--navy-900);">
-              🔮 POE 第一步：不計算先猜猜！
-            </div>
-            <div style="font-size:0.84rem; color:var(--slate-700); margin-top:4px;">
-              1 對幼兔滿 1 個月成熟，之後每月生 1 對幼兔。經過 <strong>12 個月</strong>後，島上會有幾對兔子？
+            <div style="font-weight:700; font-size:0.9rem; color:var(--navy-900);">🔮 POE 預測：不計算先猜猜！</div>
+            <div style="font-size:0.82rem; color:var(--slate-700); margin-top:3px;">
+              1 對幼兔滿 1 個月成熟，每月生 1 對。經過 <strong>12 個月</strong>後會有幾對？
             </div>
             <div class="poe-choices">
-              ${poeChoices.map(c => `
-                <button class="poe-choice-btn ${state.s1Choice === c.val ? 'selected' : ''}" data-poe="${c.val}">
-                  ${c.label}
-                </button>
-              `).join("")}
+              ${poeChoices.map(c => `<button class="poe-choice-btn ${state.s1Choice === c.val ? "selected" : ""}" data-poe="${c.val}">${c.label}</button>`).join("")}
             </div>
-            ${state.s1Predicted ? `
-              <div class="poe-feedback">
-                你預測了 <strong>${state.s1Choice} 對</strong>！下方模擬控制已解鎖，快點按「推進 1 個月 (+1)」觀察黃金比例收斂，或直接跳至 12 / 24 / 60 月！
-              </div>
-            ` : `
-              <div style="font-size:0.78rem; color:var(--teal-600); margin-top:8px;">
-                👆 請先點選一個預測選項以解鎖模擬按鈕
-              </div>
-            `}
+            ${state.s1Predicted ? `<div class="poe-feedback">你預測了 <strong>${state.s1Choice} 對</strong>！模擬已解鎖，快點按 <strong>+1 月</strong> 或 <strong>▶ 自動播放</strong> 驗證！</div>` : `<div style="font-size:0.76rem; color:var(--teal-600); margin-top:6px;">👆 請先點選一個預測選項以解鎖模擬</div>`}
           </div>
-
           ${renderTimeControlHTML(!state.s1Predicted)}
-
           <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-label">檢視月份</div>
-              <div class="stat-value">第 ${cur.month} 個月</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">兔子總對數</div>
-              <div class="stat-value">${formatCompactCount(cur.total)} 對</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">幼兔對數</div>
-              <div class="stat-value">${formatCompactCount(cur.juv)} 對</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">成兔對數</div>
-              <div class="stat-value">${formatCompactCount(cur.adult)} 對</div>
-            </div>
-            <div class="stat-card highlight">
-              <div class="stat-label">估計總重量（每隻 2 公斤，1 對 = 4 公斤）</div>
-              <div class="stat-value">⚖️ ${weightText}</div>
-            </div>
+            <div class="stat-card"><div class="stat-label">檢視月份</div><div class="stat-value">第 ${cur.step} 個月</div></div>
+            <div class="stat-card"><div class="stat-label">兔子總對數</div><div class="stat-value">${formatCompactCount(cur.total)} 對</div></div>
+            <div class="stat-card"><div class="stat-label">幼兔 / 成兔</div><div class="stat-value">${formatCompactCount(cur.juv)} / ${formatCompactCount(cur.adult)}</div></div>
+            <div class="stat-card"><div class="stat-label">相鄰項比值</div><div class="stat-value">${cur.step >= 2 ? (cur.total / state.series[cur.step - 2].total).toFixed(4) : "—"}</div></div>
+            <div class="stat-card highlight"><div class="stat-label">估計總重量（1 對 = 4 公斤）</div><div class="stat-value">⚖️ ${formatWeightDisplay(cur.total)}</div></div>
           </div>
-
           <div>
-            <div style="font-size:0.84rem; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
-              🔍 抓出公式裡的 5 個「隱藏假設」：
-            </div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--slate-700); margin-bottom:5px;">🔍 5 個隱藏假設：</div>
             <div class="assumption-tags">
-              <span class="tag">長生不老</span>
-              <span class="tag">食物無限</span>
-              <span class="tag">1個月成熟</span>
-              <span class="tag">無天敵疾病</span>
-              <span class="tag">性別 1:1</span>
+              <span class="tag">長生不老</span><span class="tag">食物無限</span><span class="tag">1個月成熟</span><span class="tag">無天敵疾病</span><span class="tag">性別 1:1</span>
             </div>
           </div>
         `;
-
         container.querySelectorAll("[data-poe]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.s1Choice = Number(btn.dataset.poe);
@@ -1901,77 +2363,31 @@
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
         const mLabel = isFinite(m) ? `${m} 個月` : "無限 (原版)";
         const lastPt = state.series[state.series.length - 1];
-        const baseLastPt = state.baselineSeries[state.baselineSeries.length - 1];
+        const baseLast = state.baselineSeries[state.baselineSeries.length - 1];
         const cur = getCurrentViewedPoint();
-
-        let insightClass = "insight-card";
-        let insightTitle = "";
-        let insightBody = "";
-        if (m === 2) {
-          insightTitle = "⚖️ 壽命 2 個月：剛好一換一（恆定）";
-          insightBody = "每對兔子第 1 個月當幼兔，第 2 個月只生 1 對就老死，因此族群永遠維持在 1 對，形成一條水平線。";
-        } else if (m === 3) {
-          insightClass = "insight-card warn";
-          insightTitle = "⚡ 震撼發現：會死竟然擋不住爆炸！";
-          insightBody = `即使每對兔子活滿 3 個月就死，第 ${lastPt.month} 個月依然達到 ${formatCompactCount(lastPt.total)} 對！只要每對兔子死前平均生超過 1 對後代，族群照樣指數成長。`;
-        } else if (isFinite(m)) {
-          insightClass = "insight-card warn";
-          insightTitle = `📈 壽命 ${m} 個月：第 ${lastPt.month} 月達 ${formatCompactCount(lastPt.total)} 對`;
-          insightBody = "打破「長生不老」只會讓成長變慢（量變），並不會改變族群無限暴衝的曲線結構。";
-        } else {
-          insightTitle = "🐇 無限壽命：回到原版費波那契基準";
-          insightBody = `實線與灰色虛線完全重合，第 ${lastPt.month} 個月達到 ${formatCompactCount(lastPt.total)} 對。試著向左拉動滑桿，看看兔子會老死後發生什麼事！`;
-        }
+        const cohortText = cur.cohorts ? cur.cohorts.map((v, i) => `${i + 1}月齡:${formatCompactCount(v)}`).join("｜") : "無限壽命無老化移出";
 
         container.innerHTML = `
-          <div>
-            <div class="section-title">⏳ 第 2 關：會死的兔子（打破長生不老）</div>
-            <div class="formula-box">
-              <span class="formula-label">年齡層遞迴規則（壽命 m = ${mLabel}）</span>
-              本月幼兔 = 上月所有成兔(2..m歲)總和；滿 m 個月後自然死亡
-            </div>
-          </div>
-
+          <div class="section-title" style="margin-bottom:0;">⏳ 第 2 關：會死的兔子（年齡層遞迴）</div>
+          ${eqHTML}
           ${renderTimeControlHTML(false)}
-
           <div class="control-group">
-            <div class="control-header">
-              <span>調整兔子壽命 (m)</span>
-              <span class="control-badge">${mLabel}</span>
-            </div>
+            <div class="control-header"><span>調整兔子壽命 (m)</span><span class="control-badge">${mLabel}</span></div>
             <input type="range" id="s2LifespanSlider" min="0" max="4" step="1" value="${state.s2LifespanIndex}" />
-            <div class="slider-ticks">
-              <span>2個月</span><span>3個月</span><span>4個月</span><span>6個月</span><span>無限</span>
-            </div>
+            <div class="slider-ticks"><span>2月</span><span>3月</span><span>4月</span><span>6月</span><span>無限</span></div>
           </div>
-
           <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-label">第 ${lastPt.month} 月總對數 (本模型)</div>
-              <div class="stat-value" style="color:var(--teal-600);">${formatCompactCount(lastPt.total)} 對</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">第 ${baseLastPt.month} 月基準 (原版費波那契)</div>
-              <div class="stat-value" style="color:var(--slate-500);">${formatCompactCount(baseLastPt.total)} 對</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">檢視第 ${cur.month} 月幼兔</div>
-              <div class="stat-value">${formatCompactCount(cur.juv)} 對</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">檢視第 ${cur.month} 月成兔</div>
-              <div class="stat-value">${formatCompactCount(cur.adult)} 對</div>
-            </div>
+            <div class="stat-card"><div class="stat-label">第 ${lastPt.step} 月本模型</div><div class="stat-value" style="color:var(--teal-600);">${formatCompactCount(lastPt.total)} 對</div></div>
+            <div class="stat-card"><div class="stat-label">第 ${baseLast.step} 月原版基準</div><div class="stat-value" style="color:var(--slate-500);">${formatCompactCount(baseLast.total)} 對</div></div>
+            <div class="stat-card" style="grid-column:span 2;"><div class="stat-label">第 ${cur.step} 月各年齡層分布</div><div style="font-size:0.82rem; font-weight:700; color:var(--navy-900); margin-top:2px;">${cohortText}</div></div>
           </div>
-
-          <div class="${insightClass}">
-            <strong>${insightTitle}</strong>
-            ${insightBody}
+          <div class="insight-card ${m === 2 ? "" : "warn"}">
+            <strong>${m === 2 ? "⚖️ 壽命 2 個月：剛好一換一" : "⚡ 量變型假設：會死仍擋不住指數爆炸"}</strong>
+            ${m === 2 ? "死前只生 1 對，族群永遠維持 1 對水平線。" : "只要每對兔子死前平均生超過 1 對，族群依然持續暴增，只是斜率變緩（切換「對數座標」看得更清楚！）。"}
           </div>
         `;
-
         bindTimeControlEvents(container);
-        document.getElementById("s2LifespanSlider").addEventListener("input", (e) => {
+        document.getElementById("s2LifespanSlider").addEventListener("input", e => {
           state.s2LifespanIndex = Number(e.target.value);
           recomputeAndRender();
         });
@@ -1979,225 +2395,248 @@
 
       else if (state.stage === 3) {
         const cur = getCurrentViewedPoint();
-        const rawGrassPct = Math.round(cur.grassRatio * 100);
-        const clampedWidth = Math.max(0, Math.min(100, rawGrassPct));
-        let barColor = "#38a169";
-        if (rawGrassPct <= 0) barColor = "#dc2626";
-        else if (rawGrassPct < 35) barColor = "#d97706";
-
-        let insightClass = "insight-card";
-        let insightTitle = "🌿 漂亮的 S 型動態平衡";
-        let insightBody = "當兔子數量接近環境容納量 K，剩餘草量比例 (1 - N/K) 趨近於 0，煞車力道增強，族群平穩停在 K 附近。";
-
-        if (state.s3R >= 1.8) {
-          insightClass = "insight-card danger";
-          insightTitle = "🎢 過度增長與劇烈震盪！";
-          insightBody = `當繁殖油門 r = ${state.s3R} 過高時，兔子會一次生太多而「衝破 K」，把草皮吃垮（剩餘草量變負數），導致下個月大量餓死，形成暴起暴落！`;
-        } else if (state.s3K <= 60) {
-          insightClass = "insight-card warn";
-          insightTitle = "📉 資源天花板降低";
-          insightBody = `島嶼容納量 K 降為 ${state.s3K} 隻，代表食物與空間減半，族群會更快撞到天花板並停在較低的平衡點。`;
-        }
+        const rawPct = Math.round(cur.grassRatio * 100);
+        const barW = Math.max(0, Math.min(100, rawPct));
+        const barCol = rawPct <= 0 ? "#dc2626" : (rawPct < 35 ? "#d97706" : "#38a169");
 
         container.innerHTML = `
-          <div>
-            <div class="section-title">🌿 第 3 關：飢餓的兔子（羅吉斯成長模型）</div>
-            <div class="formula-box">
-              <span class="formula-label">離散羅吉斯遞迴式（初始 N(0)=2 隻）</span>
-              N(t+1) = N(t) + r × N(t) × (1 - N(t) ÷ K)
-            </div>
-          </div>
-
+          <div class="section-title" style="margin-bottom:0;">🌿 第 3 關：飢餓的兔子（羅吉斯模型）</div>
+          ${eqHTML}
           ${renderTimeControlHTML(false)}
-
           <div class="btn-row">
-            <button class="btn btn-outline btn-sm" id="presetS">平穩 S 型 (r=0.5, K=100)</button>
-            <button class="btn btn-outline btn-sm" id="presetOsc">劇烈震盪 (r=2.2, K=100)</button>
-            <button class="btn btn-outline btn-sm" id="presetHalf">資源減半 (r=0.5, K=50)</button>
+            <button class="btn btn-outline btn-sm" id="presetS">平穩 S 型</button>
+            <button class="btn btn-outline btn-sm" id="presetOsc">劇烈震盪 (r=2.2)</button>
+            <button class="btn btn-outline btn-sm" id="presetHalf">資源減半 (K=50)</button>
           </div>
-
           <div class="control-group">
-            <div class="control-header">
-              <span>環境容納量 K（食物上限）</span>
-              <span class="control-badge">${state.s3K} 隻</span>
-            </div>
+            <div class="control-header"><span>環境容納量 K（食物上限）</span><span class="control-badge">${state.s3K} 隻</span></div>
             <input type="range" id="s3KSlider" min="50" max="300" step="10" value="${state.s3K}" />
-            <div class="slider-ticks"><span>50</span><span>150</span><span>300</span></div>
           </div>
-
           <div class="control-group">
-            <div class="control-header">
-              <span>內在增長率 r（繁殖油門）</span>
-              <span class="control-badge">${state.s3R.toFixed(1)}</span>
-            </div>
+            <div class="control-header"><span>內在增長率 r（繁殖油門）</span><span class="control-badge">${state.s3R.toFixed(1)}</span></div>
             <input type="range" id="s3RSlider" min="0.2" max="2.5" step="0.1" value="${state.s3R}" />
-            <div class="slider-ticks"><span>0.2 (慢)</span><span>1.0</span><span>1.8 (震盪)</span><span>2.5 (狂暴)</span></div>
           </div>
-
           <div class="grass-meter-wrap">
-            <div class="control-header" style="font-size:0.84rem;">
-              <span>第 ${cur.month} 月剩餘草量比例 (1 - N/K)</span>
-              <strong style="color:${barColor};">${rawGrassPct}% ${rawGrassPct < 0 ? '(資源透支！)' : ''}</strong>
+            <div class="control-header" style="font-size:0.82rem;">
+              <span>第 ${cur.step} 月剩餘草量比例 (1 − N/K)</span>
+              <strong style="color:${barCol};">${rawPct}% ${rawPct < 0 ? "(資源透支！)" : ""}</strong>
             </div>
-            <div class="grass-bar-bg">
-              <div class="grass-bar-fill" style="width:${clampedWidth}%; background:${barColor};"></div>
-            </div>
-            <div style="font-size:0.78rem; color:var(--slate-500);">
-              目前兔子數：<strong>${cur.total} 隻</strong> / 上限 ${state.s3K} 隻
-            </div>
+            <div class="grass-bar-bg"><div class="grass-bar-fill" style="width:${barW}%; background:${barCol};"></div></div>
           </div>
-
-          <div class="${insightClass}">
-            <strong>${insightTitle}</strong>
-            ${insightBody}
+          <div class="insight-card ${state.s3R >= 1.8 ? "danger" : ""}">
+            <strong>${state.s3R >= 1.8 ? "🎢 油門踩太猛：衝破 K 引發震盪！" : "🌿 質變型假設：S 型動態平衡"}</strong>
+            ${state.s3R >= 1.8 ? "繁殖過快導致衝破容納量、草量變負數，引發暴起暴落。" : "隨著 N 逼近 K，煞車項 (1 − N/K) 趨近 0，曲線優雅彎平。"}
           </div>
         `;
-
         bindTimeControlEvents(container);
-        document.getElementById("s3KSlider").addEventListener("input", (e) => {
-          state.s3K = Number(e.target.value);
-          recomputeAndRender();
-        });
-        document.getElementById("s3RSlider").addEventListener("input", (e) => {
-          state.s3R = Number(e.target.value);
-          recomputeAndRender();
-        });
-        document.getElementById("presetS").addEventListener("click", () => {
-          state.s3R = 0.5; state.s3K = 100; recomputeAndRender();
-        });
-        document.getElementById("presetOsc").addEventListener("click", () => {
-          state.s3R = 2.2; state.s3K = 100; recomputeAndRender();
-        });
-        document.getElementById("presetHalf").addEventListener("click", () => {
-          state.s3R = 0.5; state.s3K = 50; recomputeAndRender();
-        });
+        document.getElementById("s3KSlider").addEventListener("input", e => { state.s3K = Number(e.target.value); recomputeAndRender(); });
+        document.getElementById("s3RSlider").addEventListener("input", e => { state.s3R = Number(e.target.value); recomputeAndRender(); });
+        document.getElementById("presetS").addEventListener("click", () => { state.s3R = 0.5; state.s3K = 100; recomputeAndRender(); });
+        document.getElementById("presetOsc").addEventListener("click", () => { state.s3R = 2.2; state.s3K = 100; recomputeAndRender(); });
+        document.getElementById("presetHalf").addEventListener("click", () => { state.s3R = 0.5; state.s3K = 50; recomputeAndRender(); });
       }
 
       else if (state.stage === 4) {
-        const activeCount = [
-          state.s4FoxEnabled,
-          state.s4PlagueEnabled,
-          state.s4WinterEnabled,
-          state.s4RandomEnabled
-        ].filter(Boolean).length;
-
-        let meterClass = "green";
-        let meterTitle = "🟢 簡潔清楚：容易看出單一變因的因果關係";
-        let meterDesc = "只開啟 0～1 張麻煩卡時，你能精準指出曲線為何下降或波動，模型具備高度可解釋性。";
-        if (activeCount >= 2 && activeCount <= 3) {
-          meterClass = "yellow";
-          meterTitle = "🟡 中等複雜：開始需要猜測多組參數";
-          meterDesc = "多個因素交織在一起，開始需要估計捕食率與季節影響，單看曲線已較難分辨主因。";
-        } else if (activeCount === 4) {
-          meterClass = "red";
-          meterTitle = "🔴 過度複雜（黑盒子警報）！";
-          meterDesc = "參數全靠猜、曲線亂跳、難以歸因！這就是為什麼科學模型必須適度簡化，而不是把現實全部塞進去。";
-        }
+        const activeCount = [state.s4FoxEnabled, state.s4PlagueEnabled, state.s4WinterEnabled, state.s4RandomEnabled].filter(Boolean).length;
+        const mClass = activeCount <= 1 ? "green" : (activeCount <= 3 ? "yellow" : "red");
+        const mTitle = activeCount <= 1 ? "🟢 簡潔清楚：單一因果好解釋" : (activeCount <= 3 ? "🟡 中等複雜：多因素交織" : "🔴 過度複雜：黑盒子警報！");
 
         container.innerHTML = `
-          <div>
-            <div class="section-title">🌪️ 第 4 關：複雜的兔子（太真實的災難）</div>
-            <div style="font-size:0.83rem; color:var(--slate-500); margin-bottom:4px;">
-              以第 3 關模型 (K=100, r=0.6) 為底，試著先開 1 張卡，再把 4 張「真實世界麻煩卡」全打開！
-            </div>
-          </div>
-
+          <div class="section-title" style="margin-bottom:0;">🌪️ 第 4 關：複雜的兔子（動態方程式）</div>
+          ${eqHTML}
           ${renderTimeControlHTML(false)}
-
-          <div class="complexity-meter ${meterClass}">
-            <div class="meter-header">
-              <span class="light-dot"></span>
-              <span>模型複雜度儀表板（已啟用 ${activeCount}/4 張卡）</span>
-            </div>
-            <div style="font-weight:700; font-size:0.86rem; margin-bottom:3px;">${meterTitle}</div>
-            <div style="font-size:0.8rem;">${meterDesc}</div>
+          <div class="complexity-meter ${mClass}">
+            <div class="meter-header"><span class="light-dot"></span><span>複雜度儀表板（已啟用 ${activeCount}/4 張卡）</span></div>
+            <div style="font-size:0.82rem; font-weight:700;">${mTitle}</div>
           </div>
-
           <div class="trouble-cards">
-            <!-- 卡 1: 狐狸 -->
-            <div class="trouble-card ${state.s4FoxEnabled ? 'active' : ''}">
+            <div class="trouble-card ${state.s4FoxEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🦊 天敵狐狸</span>
-                <label class="switch">
-                  <input type="checkbox" id="chkFox" ${state.s4FoxEnabled ? 'checked' : ''} />
-                  <span class="slider-round"></span>
-                </label>
+                <span class="trouble-name">🦊 天敵狐狸（捕食率 p = ${Math.round(state.s4FoxRate * 100)}%）</span>
+                <label class="switch"><input type="checkbox" id="chkFox" ${state.s4FoxEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
-              <div class="trouble-desc">每月捕食固定比例的兔子（目前：${Math.round(state.s4FoxRate * 100)}%）</div>
-              ${state.s4FoxEnabled ? `
-                <input type="range" id="foxRateSlider" min="0" max="30" step="2" value="${Math.round(state.s4FoxRate * 100)}" style="margin-top:6px;" />
-              ` : ''}
+              ${state.s4FoxEnabled ? `<input type="range" id="foxRateSlider" min="0" max="30" step="2" value="${Math.round(state.s4FoxRate * 100)}" style="margin-top:6px;" />` : ""}
             </div>
-
-            <!-- 卡 2: 兔瘟 -->
-            <div class="trouble-card ${state.s4PlagueEnabled ? 'active' : ''}">
+            <div class="trouble-card ${state.s4PlagueEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🦠 第 10 個月突發兔瘟</span>
-                <label class="switch">
-                  <input type="checkbox" id="chkPlague" ${state.s4PlagueEnabled ? 'checked' : ''} />
-                  <span class="slider-round"></span>
-                </label>
+                <span class="trouble-name">🦠 第 10 月突發兔瘟（× 0.5）</span>
+                <label class="switch"><input type="checkbox" id="chkPlague" ${state.s4PlagueEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
-              <div class="trouble-desc">第 10 個月爆發傳染病，族群瞬間驟降 50%</div>
             </div>
-
-            <!-- 卡 3: 冬天 -->
-            <div class="trouble-card ${state.s4WinterEnabled ? 'active' : ''}">
+            <div class="trouble-card ${state.s4WinterEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">❄️ 冬天缺草</span>
-                <label class="switch">
-                  <input type="checkbox" id="chkWinter" ${state.s4WinterEnabled ? 'checked' : ''} />
-                  <span class="slider-round"></span>
-                </label>
+                <span class="trouble-name">❄️ 寒冬缺草（11,12,1 月 K<sub>t</sub> 減半）</span>
+                <label class="switch"><input type="checkbox" id="chkWinter" ${state.s4WinterEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
-              <div class="trouble-desc">每年第 1, 11, 12 月寒冬，環境容納量 K 減半 (100 → 50)</div>
             </div>
-
-            <!-- 卡 4: 隨機 -->
-            <div class="trouble-card ${state.s4RandomEnabled ? 'active' : ''}">
+            <div class="trouble-card ${state.s4RandomEnabled ? "active" : ""}">
               <div class="trouble-top">
-                <span class="trouble-name">🎲 隨機性別與運氣</span>
-                <label class="switch">
-                  <input type="checkbox" id="chkRandom" ${state.s4RandomEnabled ? 'checked' : ''} />
-                  <span class="slider-round"></span>
-                </label>
+                <span class="trouble-name">🎲 隨機運氣繁殖（動態 r<sub>t</sub>）</span>
+                <label class="switch"><input type="checkbox" id="chkRandom" ${state.s4RandomEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
               </div>
-              <div class="trouble-desc">每月繁殖與環境加入隨機波動，每次模擬結果都不同</div>
-              ${state.s4RandomEnabled ? `
-                <button class="btn btn-primary" id="btnReroll" style="margin-top:8px; width:100%; padding:6px;">
-                  🎲 重新擲骰子模擬（第 ${state.s4RandomSeed} 次）
-                </button>
-              ` : ''}
+              ${state.s4RandomEnabled ? `<button class="btn btn-primary btn-sm" id="btnReroll" style="margin-top:6px; width:100%;">🎲 重新擲骰子（第 ${state.s4RandomSeed} 次）</button>` : ""}
             </div>
           </div>
         `;
-
         bindTimeControlEvents(container);
-        document.getElementById("chkFox").addEventListener("change", (e) => {
-          state.s4FoxEnabled = e.target.checked; recomputeAndRender();
-        });
-        const foxSlider = document.getElementById("foxRateSlider");
-        if (foxSlider) foxSlider.addEventListener("input", (e) => {
-          state.s4FoxRate = Number(e.target.value) / 100; recomputeAndRender();
-        });
-        document.getElementById("chkPlague").addEventListener("change", (e) => {
-          state.s4PlagueEnabled = e.target.checked; recomputeAndRender();
-        });
-        document.getElementById("chkWinter").addEventListener("change", (e) => {
-          state.s4WinterEnabled = e.target.checked; recomputeAndRender();
-        });
-        document.getElementById("chkRandom").addEventListener("change", (e) => {
-          state.s4RandomEnabled = e.target.checked; recomputeAndRender();
-        });
-        const btnReroll = document.getElementById("btnReroll");
-        if (btnReroll) btnReroll.addEventListener("click", () => {
-          state.s4RandomSeed++; recomputeAndRender();
+        document.getElementById("chkFox").addEventListener("change", e => { state.s4FoxEnabled = e.target.checked; recomputeAndRender(); });
+        const fS = document.getElementById("foxRateSlider");
+        if (fS) fS.addEventListener("input", e => { state.s4FoxRate = Number(e.target.value) / 100; recomputeAndRender(); });
+        document.getElementById("chkPlague").addEventListener("change", e => { state.s4PlagueEnabled = e.target.checked; recomputeAndRender(); });
+        document.getElementById("chkWinter").addEventListener("change", e => { state.s4WinterEnabled = e.target.checked; recomputeAndRender(); });
+        document.getElementById("chkRandom").addEventListener("change", e => { state.s4RandomEnabled = e.target.checked; recomputeAndRender(); });
+        const bR = document.getElementById("btnReroll");
+        if (bR) bR.addEventListener("click", () => { state.s4RandomSeed++; recomputeAndRender(); });
+      }
+
+      else if (state.stage === 5) {
+        const subTabsHTML = `
+          <div class="sub-tabs">
+            <button class="sub-tab-btn ${state.s5Case === "A" ? "active" : ""}" data-case="A">🦌 聖馬修島馴鹿</button>
+            <button class="sub-tab-btn ${state.s5Case === "B" ? "active" : ""}" data-case="B">🐇 澳洲野兔擬合</button>
+            <button class="sub-tab-btn ${state.s5Case === "C" ? "active" : ""}" data-case="C">🦎 高屏溪綠鬣蜥</button>
+          </div>
+        `;
+
+        if (state.s5Case === "A") {
+          const metrics = computeFitMetrics(state.series, ST_MATTHEW_DATA);
+          container.innerHTML = `
+            <div class="section-title" style="margin-bottom:0;">🔬 第 5 關：真實建模實驗室</div>
+            ${subTabsHTML}
+            ${eqHTML}
+            ${renderTimeControlHTML(false)}
+            <div class="stats-grid">
+              <div class="stat-card ${metrics.rmse < 650 ? "good" : "danger"}">
+                <div class="stat-label">RMSE（均方根誤差，越低越準）</div>
+                <div class="stat-value">${metrics.rmse.toFixed(1)} 隻</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">MAE（平均絕對誤差）</div>
+                <div class="stat-value">${metrics.mae.toFixed(1)} 隻</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-amber btn-sm" id="btnFitA">✨ 套用參考擬合參數</button>
+              <button class="btn btn-outline btn-sm ${state.s5aShowResiduals ? "active-toggle" : ""}" id="btnResA">顯示紅色殘差線</button>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>內在增長率 r</span><span class="control-badge">${state.s5aR.toFixed(2)}</span></div>
+              <input type="range" id="s5aR" min="0.10" max="0.70" step="0.01" value="${state.s5aR}" />
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>初始環境容納量 K<sub>0</sub></span><span class="control-badge">${state.s5aK0} 隻</span></div>
+              <input type="range" id="s5aK0" min="1000" max="6000" step="100" value="${state.s5aK0}" />
+            </div>
+            <div class="toggle-row">
+              <span>🍂 啟用地衣過度啃食退化（動態 K<sub>t</sub>）</span>
+              <label class="switch"><input type="checkbox" id="s5aDecay" ${state.s5aDecayEnabled ? "checked" : ""} /><span class="slider-round"></span></label>
+            </div>
+            ${state.s5aDecayEnabled ? `
+              <div class="control-group">
+                <div class="control-header"><span>退化係數 δ</span><span class="control-badge">${state.s5aDelta.toFixed(2)}</span></div>
+                <input type="range" id="s5aDelta" min="0.00" max="0.80" step="0.02" value="${state.s5aDelta}" />
+              </div>
+            ` : ""}
+          `;
+          bindTimeControlEvents(container);
+          document.getElementById("s5aR").addEventListener("input", e => { state.s5aR = Number(e.target.value); recomputeAndRender(); });
+          document.getElementById("s5aK0").addEventListener("input", e => { state.s5aK0 = Number(e.target.value); recomputeAndRender(); });
+          document.getElementById("s5aDecay").addEventListener("change", e => { state.s5aDecayEnabled = e.target.checked; recomputeAndRender(); });
+          const dS = document.getElementById("s5aDelta");
+          if (dS) dS.addEventListener("input", e => { state.s5aDelta = Number(e.target.value); recomputeAndRender(); });
+          document.getElementById("btnResA").addEventListener("click", () => { state.s5aShowResiduals = !state.s5aShowResiduals; recomputeAndRender(); });
+          document.getElementById("btnFitA").addEventListener("click", () => {
+            state.s5aR = 0.43; state.s5aK0 = 6000; state.s5aDecayEnabled = true; state.s5aDelta = 0.58; state.s5aMaxStep = 22; state.s5aViewStep = 22;
+            recomputeAndRender();
+          });
+        }
+
+        else if (state.s5Case === "B") {
+          const metrics = computeFitMetrics(state.series, AU_RABBIT_DATA);
+          container.innerHTML = `
+            <div class="section-title" style="margin-bottom:0;">🔬 第 5 關：真實建模實驗室</div>
+            ${subTabsHTML}
+            ${eqHTML}
+            ${renderTimeControlHTML(false)}
+            <div class="btn-row">
+              <button class="btn btn-sm ${state.s5bModel === "exp" ? "btn-secondary" : "btn-outline"}" id="btnModExp">指數成長模型</button>
+              <button class="btn btn-sm ${state.s5bModel === "logistic" ? "btn-secondary" : "btn-outline"}" id="btnModLog">羅吉斯模型</button>
+              <button class="btn btn-outline btn-sm ${state.s5bShowResiduals ? "active-toggle" : ""}" id="btnResB">紅色殘差線</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card ${metrics.rmse < 25 ? "good" : "danger"}">
+                <div class="stat-label">RMSE（均方根誤差）</div>
+                <div class="stat-value">${metrics.rmse.toFixed(1)} 隻</div>
+              </div>
+              <div class="stat-card ${metrics.r2 > 0.95 ? "good" : "danger"}">
+                <div class="stat-label">R²（決定係數，越近 1 越佳）</div>
+                <div class="stat-value">${metrics.r2.toFixed(3)}</div>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>成長率 r</span><span class="control-badge">${state.s5bR.toFixed(2)}</span></div>
+              <input type="range" id="s5bR" min="0.10" max="0.80" step="0.01" value="${state.s5bR}" />
+            </div>
+            ${state.s5bModel === "logistic" ? `
+              <div class="control-group">
+                <div class="control-header"><span>環境容納量 K</span><span class="control-badge">${state.s5bK} 隻</span></div>
+                <input type="range" id="s5bK" min="200" max="600" step="10" value="${state.s5bK}" />
+              </div>
+            ` : ""}
+            <div class="insight-card ${state.s5bModel === "exp" ? "warn" : ""}">
+              <strong>${state.s5bModel === "exp" ? "📈 指數模型：後期嚴重高估！" : "✅ 羅吉斯模型：精準捕捉飽和趨勢"}</strong>
+              ${state.s5bModel === "exp" ? "前期看似貼合，但第 10 期後殘差急遽拉大，R² 崩跌。" : "加入容納量 K 後大幅壓低 RMSE，證明環境限制是關鍵結構。"}
+            </div>
+          `;
+          bindTimeControlEvents(container);
+          document.getElementById("btnModExp").addEventListener("click", () => { state.s5bModel = "exp"; recomputeAndRender(); });
+          document.getElementById("btnModLog").addEventListener("click", () => { state.s5bModel = "logistic"; recomputeAndRender(); });
+          document.getElementById("btnResB").addEventListener("click", () => { state.s5bShowResiduals = !state.s5bShowResiduals; recomputeAndRender(); });
+          document.getElementById("s5bR").addEventListener("input", e => { state.s5bR = Number(e.target.value); recomputeAndRender(); });
+          const kS = document.getElementById("s5bK");
+          if (kS) kS.addEventListener("input", e => { state.s5bK = Number(e.target.value); recomputeAndRender(); });
+        }
+
+        else {
+          const cur = getCurrentViewedPoint();
+          const eqStar = state.s5cH < state.s5cR ? Math.round(state.s5cK * (1 - state.s5cH / state.s5cR)) : 0;
+          container.innerHTML = `
+            <div class="section-title" style="margin-bottom:0;">🔬 第 5 關：真實建模實驗室</div>
+            ${subTabsHTML}
+            ${eqHTML}
+            ${renderTimeControlHTML(false)}
+            <div class="control-group" style="border:1.5px solid #fca5a5; background:#fef2f2;">
+              <div class="control-header"><span>🎯 每年捕捉移除比例 h</span><span class="control-badge" style="background:var(--red-600);">${Math.round(state.s5cH * 100)}%</span></div>
+              <input type="range" id="s5cH" min="0" max="80" step="5" value="${Math.round(state.s5cH * 100)}" />
+              <div class="slider-ticks"><span>0%</span><span>30% (穩在1000)</span><span>60% (臨界)</span><span>80%</span></div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card good"><div class="stat-label">第 ${cur.step} 年自然新增</div><div class="stat-value">+${cur.naturalAdd} 隻</div></div>
+              <div class="stat-card danger"><div class="stat-label">第 ${cur.step} 年捕捉移除</div><div class="stat-value">−${cur.harvestLoss} 隻</div></div>
+              <div class="stat-card highlight"><div class="stat-label">理論長期平衡點 N*</div><div class="stat-value">${eqStar > 0 ? `穩定在 ${eqStar} 隻（自然增＝捕捉）` : "🎉 清零滅絕！（移除率 h ≥ 增長率 r）"}</div></div>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>內在增長率 r / 容納量 K</span><span class="control-badge">r=${state.s5cR.toFixed(2)}｜K=${state.s5cK}</span></div>
+              <input type="range" id="s5cR" min="0.20" max="1.00" step="0.05" value="${state.s5cR}" />
+            </div>
+          `;
+          bindTimeControlEvents(container);
+          document.getElementById("s5cH").addEventListener("input", e => { state.s5cH = Number(e.target.value) / 100; recomputeAndRender(); });
+          document.getElementById("s5cR").addEventListener("input", e => { state.s5cR = Number(e.target.value); recomputeAndRender(); });
+        }
+
+        container.querySelectorAll("[data-case]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopAutoPlay();
+            state.s5Case = btn.dataset.case;
+            recomputeAndRender();
+          });
         });
       }
     }
 
     /* =========================================================================
-       右側 1：兔子島 HTML5 Canvas 動畫系統
+       右側 1：生態視覺化 Canvas 動畫 (兔子島 / 苔原馴鹿 / 澳洲草原 / 高屏溪綠鬣蜥)
        ========================================================================= */
     const islandCanvas = document.getElementById("islandCanvas");
     const islandCtx = islandCanvas.getContext("2d");
@@ -2208,7 +2647,6 @@
 
     let islandEntities = [];
     let snowflakes = [];
-    let islandAnimFrame = null;
 
     function resizeSingleCanvas(cv) {
       const dpr = window.devicePixelRatio || 1;
@@ -2229,130 +2667,111 @@
     function updateIslandTarget() {
       const pt = getCurrentViewedPoint();
       if (!pt) return;
+      document.getElementById("islandStatusBadge").textContent =
+        `第 ${pt.step} ${state.timeUnit}｜總計 ${formatCompactCount(pt.total)} ${state.unitLabel}`;
 
-      const badge = document.getElementById("islandStatusBadge");
-      badge.textContent = `第 ${pt.month} 個月｜總計 ${formatCompactCount(pt.total)} ${state.unitLabel}`;
-
-      const visualTotal = Math.min(70, Math.max(0, Math.round(pt.total)));
-      const visualJuv = pt.total > 0 ? Math.round((pt.juv / pt.total) * visualTotal) : 0;
+      const visualTotal = Math.min(65, Math.max(0, Math.round(pt.total > 200 ? Math.min(65, 20 + Math.log10(pt.total) * 12) : pt.total)));
+      const visualJuv = pt.total > 0 ? Math.round(((pt.juv || 0) / Math.max(1, pt.total)) * visualTotal) : 0;
 
       while (islandEntities.length < visualTotal) {
         const angle = Math.random() * Math.PI * 2;
         const rad = Math.sqrt(Math.random()) * 0.78;
         islandEntities.push({
-          rx: Math.cos(angle) * rad,
-          ry: Math.sin(angle) * rad,
-          vx: (Math.random() - 0.5) * 0.004,
-          vy: (Math.random() - 0.5) * 0.004,
-          hopPhase: Math.random() * Math.PI * 2,
-          isJuv: islandEntities.length < visualJuv
+          rx: Math.cos(angle) * rad, ry: Math.sin(angle) * rad,
+          vx: (Math.random() - 0.5) * 0.004, vy: (Math.random() - 0.5) * 0.004,
+          hopPhase: Math.random() * Math.PI * 2, isJuv: false
         });
       }
-      if (islandEntities.length > visualTotal) {
-        islandEntities.length = visualTotal;
-      }
-      islandEntities.forEach((ent, idx) => {
-        ent.isJuv = idx < visualJuv;
-      });
+      if (islandEntities.length > visualTotal) islandEntities.length = visualTotal;
+      islandEntities.forEach((ent, idx) => { ent.isJuv = idx < visualJuv; });
 
-      if (snowflakes.length === 0) {
+      if (!snowflakes.length) {
         for (let i = 0; i < 36; i++) {
-          snowflakes.push({
-            x: Math.random(),
-            y: Math.random(),
-            r: 1.5 + Math.random() * 2.5,
-            speed: 0.003 + Math.random() * 0.005
-          });
+          snowflakes.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, speed: 0.003 + Math.random() * 0.005 });
         }
       }
     }
 
     function animateIsland() {
       const rect = islandCanvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-      if (w === 0 || h === 0) {
-        islandAnimFrame = requestAnimationFrame(animateIsland);
-        return;
-      }
+      const w = rect.width, h = rect.height;
+      if (w === 0 || h === 0) { requestAnimationFrame(animateIsland); return; }
 
       const pt = getCurrentViewedPoint();
       const grassRatio = pt ? pt.grassRatio : 1;
-      const isWinter = pt ? pt.isWinter : false;
-      const isPlague = pt ? pt.isPlague : false;
+      const isWinter = pt ? !!pt.isWinter : false;
+      const isPlague = pt ? !!pt.isPlague : false;
       const hasFox = state.stage === 4 && state.s4FoxEnabled;
 
-      // 1. 海洋背景
+      // 背景與地形依關卡情境切換
       const seaGrad = islandCtx.createLinearGradient(0, 0, 0, h);
-      seaGrad.addColorStop(0, isWinter ? "#cbd5e1" : "#bae6fd");
-      seaGrad.addColorStop(1, isWinter ? "#94a3b8" : "#38bdf8");
+      if (state.stage === 5 && state.s5Case === "A") {
+        seaGrad.addColorStop(0, "#cbd5e1"); seaGrad.addColorStop(1, "#64748b");
+      } else if (state.stage === 5 && state.s5Case === "B") {
+        seaGrad.addColorStop(0, "#fef3c7"); seaGrad.addColorStop(1, "#fcd34d");
+      } else if (state.stage === 5 && state.s5Case === "C") {
+        seaGrad.addColorStop(0, "#a7f3d0"); seaGrad.addColorStop(1, "#38bdf8");
+      } else {
+        seaGrad.addColorStop(0, isWinter ? "#cbd5e1" : "#bae6fd");
+        seaGrad.addColorStop(1, isWinter ? "#94a3b8" : "#38bdf8");
+      }
       islandCtx.fillStyle = seaGrad;
       islandCtx.fillRect(0, 0, w, h);
 
-      // 2. 島嶼橢圓
-      const cx = w / 2;
-      const cy = h / 2 + 8;
-      const rx = Math.min(w * 0.43, 280);
-      const ry = Math.min(h * 0.38, 84);
+      const cx = w / 2, cy = h / 2 + 8;
+      const rx = Math.min(w * 0.43, 280), ry = Math.min(h * 0.38, 82);
 
+      // 外圈沙灘/岸邊
       islandCtx.beginPath();
       islandCtx.ellipse(cx, cy + 4, rx + 10, ry + 8, 0, 0, Math.PI * 2);
-      islandCtx.fillStyle = "#fde68a";
+      islandCtx.fillStyle = (state.stage === 5 && state.s5Case === "A") ? "#94a3b8" : "#fde68a";
       islandCtx.fill();
 
-      let meadowColor = "#4ade80";
-      if (isWinter) meadowColor = "#e2e8f0";
-      else if (grassRatio <= 0.05) meadowColor = "#b45309";
-      else if (grassRatio < 0.4) meadowColor = "#ca8a04";
-      else if (grassRatio < 0.75) meadowColor = "#84cc16";
+      // 草地/地衣顏色
+      let landCol = "#4ade80";
+      if (isWinter) landCol = "#e2e8f0";
+      else if (grassRatio <= 0.12) landCol = "#92400e";
+      else if (grassRatio < 0.45) landCol = "#ca8a04";
+      else if (grassRatio < 0.75) landCol = "#84cc16";
+      else if (state.stage === 5 && state.s5Case === "A") landCol = "#86efac";
 
       islandCtx.beginPath();
       islandCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      islandCtx.fillStyle = meadowColor;
+      islandCtx.fillStyle = landCol;
       islandCtx.fill();
-      islandCtx.lineWidth = 2;
-      islandCtx.strokeStyle = "rgba(15,41,66,0.12)";
-      islandCtx.stroke();
 
-      // 3. 兔子跳動動畫
+      // 實體符號依情境切換
+      let adultIcon = "🐇", juvIcon = "🐰", legendTxt = "🐇 成兔  🐰 幼兔";
+      if (state.stage === 5 && state.s5Case === "A") { adultIcon = "🦌"; juvIcon = "🦌"; legendTxt = "🦌 馴鹿（地衣隨 K_t 退化變色）"; }
+      else if (state.stage === 5 && state.s5Case === "B") { adultIcon = "🐇"; juvIcon = "🐰"; legendTxt = "🐇 澳洲野兔"; }
+      else if (state.stage === 5 && state.s5Case === "C") { adultIcon = "🦎"; juvIcon = "🦎"; legendTxt = "🦎 高屏溪綠鬣蜥"; }
+
       islandCtx.textAlign = "center";
       islandCtx.textBaseline = "middle";
       islandEntities.forEach(ent => {
-        ent.rx += ent.vx;
-        ent.ry += ent.vy;
-        if (ent.rx * ent.rx + ent.ry * ent.ry > 0.72) {
-          ent.vx *= -1;
-          ent.vy *= -1;
-        }
+        ent.rx += ent.vx; ent.ry += ent.vy;
+        if (ent.rx * ent.rx + ent.ry * ent.ry > 0.72) { ent.vx *= -1; ent.vy *= -1; }
         ent.hopPhase += 0.09;
-        const hop = Math.abs(Math.sin(ent.hopPhase)) * 4;
-        const px = cx + ent.rx * rx;
-        const py = cy + ent.ry * ry - hop;
-
-        islandCtx.font = ent.isJuv ? "14px sans-serif" : "20px sans-serif";
-        islandCtx.fillText(ent.isJuv ? "🐰" : "🐇", px, py);
+        const hop = Math.abs(Math.sin(ent.hopPhase)) * 3.5;
+        islandCtx.font = ent.isJuv ? "14px sans-serif" : "19px sans-serif";
+        islandCtx.fillText(ent.isJuv ? juvIcon : adultIcon, cx + ent.rx * rx, cy + ent.ry * ry - hop);
       });
 
-      // 4. 狐狸巡邏
       if (hasFox) {
         const t = Date.now() * 0.0012;
-        const fx = cx + Math.cos(t) * (rx * 0.65);
-        const fy = cy + Math.sin(t) * (ry * 0.65);
-        islandCtx.font = "26px sans-serif";
-        islandCtx.fillText("🦊", fx, fy);
+        islandCtx.font = "25px sans-serif";
+        islandCtx.fillText("🦊", cx + Math.cos(t) * rx * 0.65, cy + Math.sin(t) * ry * 0.65);
       }
 
-      // 5. 兔瘟警示
       if (isPlague) {
         islandCtx.fillStyle = "rgba(220, 38, 38, 0.88)";
-        islandCtx.fillRect(12, 12, 178, 28);
+        islandCtx.fillRect(12, 12, 178, 26);
         islandCtx.fillStyle = "#fff";
-        islandCtx.font = "bold 13px sans-serif";
+        islandCtx.font = "bold 12px sans-serif";
         islandCtx.textAlign = "left";
-        islandCtx.fillText("🦠 兔瘟爆發！族群驟降", 20, 26);
+        islandCtx.fillText("🦠 兔瘟爆發！族群驟降", 20, 25);
       }
 
-      // 6. 冬天飄雪
       if (isWinter) {
         islandCtx.fillStyle = "rgba(255,255,255,0.9)";
         snowflakes.forEach(s => {
@@ -2364,26 +2783,24 @@
         });
       }
 
-      // 7. 左下角圖例提示
       islandCtx.textAlign = "left";
       islandCtx.font = "12px sans-serif";
       islandCtx.fillStyle = "rgba(15, 41, 66, 0.85)";
-      const overflowNote = pt && pt.total > 70 ? `（畫面僅顯示 70 隻代表，實際 ${formatCompactCount(pt.total)} ${state.unitLabel}）` : "";
-      islandCtx.fillText(`🐇 成兔  🐰 幼兔 ${overflowNote}`, 12, h - 12);
+      const note = pt && pt.total > 65 ? `（示意呈現，實際 ${formatCompactCount(pt.total)} ${state.unitLabel}）` : "";
+      islandCtx.fillText(`${legendTxt} ${note}`, 12, h - 12);
 
-      islandAnimFrame = requestAnimationFrame(animateIsland);
+      requestAnimationFrame(animateIsland);
     }
 
     /* =========================================================================
-       右側 2：原生 HTML5 Canvas 互動折線圖（支援鎖定參考線疊圖）
+       右側 2：互動折線圖（支援對數座標 Log、真實散點、紅色殘差線、參考線）
        ========================================================================= */
     const chartTooltip = document.getElementById("chartTooltip");
-    let chartMeta = { padL: 64, padR: 22, padT: 28, padB: 38, points: [] };
+    let chartMeta = { padL: 64, padR: 24, padT: 30, padB: 38, points: [] };
 
-    function drawChart(hoverMonth = null) {
+    function drawChart(hoverStep = null) {
       const rect = chartCanvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      const w = rect.width, h = rect.height;
       if (w === 0 || h === 0) return;
 
       chartCtx.clearRect(0, 0, w, h);
@@ -2396,31 +2813,31 @@
 
       const data = state.series;
       const base = state.baselineSeries;
-      const pins = state.pinnedRefs[state.stage] || [];
+      const obs = state.observedData;
+      const pins = state.pinnedRefs[getPinKey()] || [];
       if (!data.length) return;
 
-      // 自動縮放 X 與 Y 軸（含主曲線、基準線、K、以及所有鎖定參考線）
       let maxY = 10;
-      let minX = data[0].month;
-      let maxX = data[data.length - 1].month;
+      let minX = data[0].step;
+      let maxX = data[data.length - 1].step;
 
       data.forEach(d => { if (d.total > maxY) maxY = d.total; });
       base.forEach(d => { if (d.total > maxY) maxY = d.total; });
-      pins.forEach(ref => {
-        ref.data.forEach(d => {
-          if (d.total > maxY) maxY = d.total;
-          if (d.month < minX) minX = d.month;
-          if (d.month > maxX) maxX = d.month;
-        });
+      obs.forEach(d => {
+        if (d.y > maxY) maxY = d.y;
+        if (d.t > maxX) maxX = d.t;
       });
+      pins.forEach(ref => ref.data.forEach(d => {
+        if (d.total > maxY) maxY = d.total;
+        if (d.step > maxX) maxX = d.step;
+      }));
       if (state.carryingK && state.carryingK > maxY) maxY = state.carryingK;
-      maxY = maxY * 1.12;
+
       maxX = Math.max(maxX, minX + 1);
+      const toX = s => padL + ((s - minX) / (maxX - minX)) * plotW;
 
-      const toX = (m) => padL + ((m - minX) / (maxX - minX)) * plotW;
-      const toY = (v) => padT + plotH - (v / maxY) * plotH;
-
-      // 水平格線與 Y 軸刻度
+      // 線性 vs 對數座標轉換 (安全處理 0 值)
+      let toY;
       chartCtx.strokeStyle = "#e2e8f0";
       chartCtx.lineWidth = 1;
       chartCtx.fillStyle = "#64748b";
@@ -2428,15 +2845,34 @@
       chartCtx.textAlign = "right";
       chartCtx.textBaseline = "middle";
 
-      const ySteps = 5;
-      for (let i = 0; i <= ySteps; i++) {
-        const val = (maxY / ySteps) * i;
-        const y = toY(val);
-        chartCtx.beginPath();
-        chartCtx.moveTo(padL, y);
-        chartCtx.lineTo(w - padR, y);
-        chartCtx.stroke();
-        chartCtx.fillText(formatAxisNumber(val), padL - 8, y);
+      if (state.logScale) {
+        const maxExp = Math.max(1, Math.ceil(Math.log10(Math.max(10, maxY))));
+        toY = v => {
+          const safe = Math.max(1, v);
+          const frac = Math.log10(safe) / maxExp;
+          return padT + plotH - frac * plotH;
+        };
+        for (let e = 0; e <= maxExp; e++) {
+          const val = Math.pow(10, e);
+          const y = toY(val);
+          chartCtx.beginPath();
+          chartCtx.moveTo(padL, y);
+          chartCtx.lineTo(w - padR, y);
+          chartCtx.stroke();
+          chartCtx.fillText(e === 0 ? "1" : `10^${e}`, padL - 8, y);
+        }
+      } else {
+        const yCap = maxY * 1.12;
+        toY = v => padT + plotH - (Math.max(0, v) / yCap) * plotH;
+        for (let i = 0; i <= 5; i++) {
+          const val = (yCap / 5) * i;
+          const y = toY(val);
+          chartCtx.beginPath();
+          chartCtx.moveTo(padL, y);
+          chartCtx.lineTo(w - padR, y);
+          chartCtx.stroke();
+          chartCtx.fillText(formatAxisNumber(val), padL - 8, y);
+        }
       }
 
       // X 軸刻度
@@ -2444,9 +2880,8 @@
       chartCtx.textBaseline = "top";
       const spanX = maxX - minX;
       const xStep = spanX > 40 ? 10 : (spanX > 24 ? 6 : (spanX > 14 ? 4 : (spanX > 8 ? 2 : 1)));
-      for (let m = minX; m <= maxX; m += xStep) {
-        const x = toX(m);
-        chartCtx.fillText(`${m}月`, x, h - padB + 8);
+      for (let s = minX; s <= maxX; s += xStep) {
+        chartCtx.fillText(`${s}${state.timeUnit}`, toX(s), h - padB + 8);
       }
 
       // 座標軸
@@ -2463,100 +2898,120 @@
         chartCtx.save();
         chartCtx.setLineDash([6, 4]);
         chartCtx.strokeStyle = "#d97706";
-        chartCtx.lineWidth = 1.8;
+        chartCtx.lineWidth = 1.6;
         chartCtx.beginPath();
         chartCtx.moveTo(padL, ky);
         chartCtx.lineTo(w - padR, ky);
         chartCtx.stroke();
         chartCtx.restore();
-
         chartCtx.fillStyle = "#b45309";
         chartCtx.textAlign = "right";
         chartCtx.textBaseline = "bottom";
         chartCtx.font = "bold 11px sans-serif";
-        chartCtx.fillText(`環境容納量 K = ${state.carryingK}`, w - padR - 4, ky - 4);
+        chartCtx.fillText(`容納量 K = ${state.carryingK}`, w - padR - 4, ky - 3);
       }
 
-      // Stage 2 原版費波那契基準虛線
-      if (base.length > 0) {
+      // 案例 A 動態 K_t 虛線
+      if (state.stage === 5 && state.s5Case === "A" && state.s5aDecayEnabled) {
         chartCtx.save();
-        chartCtx.setLineDash([5, 5]);
-        chartCtx.strokeStyle = "#94a3b8";
-        chartCtx.lineWidth = 2;
+        chartCtx.setLineDash([5, 4]);
+        chartCtx.strokeStyle = "#d97706";
+        chartCtx.lineWidth = 1.8;
         chartCtx.beginPath();
-        base.forEach((d, idx) => {
-          const x = toX(d.month);
-          const y = toY(d.total);
-          if (idx === 0) chartCtx.moveTo(x, y);
-          else chartCtx.lineTo(x, y);
+        data.forEach((d, i) => {
+          const x = toX(d.step), y = toY(d.currentK);
+          if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
         });
         chartCtx.stroke();
         chartCtx.restore();
       }
 
-      // 繪製所有鎖定參考線（虛線 + 空心圓點）
-      const showPointDots = spanX <= 32;
+      // Stage 2 原版基準線
+      if (base.length) {
+        chartCtx.save();
+        chartCtx.setLineDash([5, 5]);
+        chartCtx.strokeStyle = "#94a3b8";
+        chartCtx.lineWidth = 2;
+        chartCtx.beginPath();
+        base.forEach((d, i) => {
+          const x = toX(d.step), y = toY(d.total);
+          if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
+        });
+        chartCtx.stroke();
+        chartCtx.restore();
+      }
+
+      // 鎖定參考線
       pins.forEach(ref => {
         chartCtx.save();
         chartCtx.setLineDash([6, 4]);
         chartCtx.strokeStyle = ref.color;
         chartCtx.lineWidth = 2.2;
         chartCtx.beginPath();
-        ref.data.forEach((d, idx) => {
-          const x = toX(d.month);
-          const y = toY(d.total);
-          if (idx === 0) chartCtx.moveTo(x, y);
-          else chartCtx.lineTo(x, y);
+        ref.data.forEach((d, i) => {
+          const x = toX(d.step), y = toY(d.total);
+          if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
         });
         chartCtx.stroke();
         chartCtx.restore();
-
-        // 空心圓點
-        ref.data.forEach(d => {
-          const isHov = hoverMonth !== null && d.month === hoverMonth;
-          if (!showPointDots && !isHov) return;
-          const x = toX(d.month);
-          const y = toY(d.total);
-          chartCtx.beginPath();
-          chartCtx.arc(x, y, isHov ? 5 : 3, 0, Math.PI * 2);
-          chartCtx.fillStyle = "#ffffff";
-          chartCtx.fill();
-          chartCtx.strokeStyle = ref.color;
-          chartCtx.lineWidth = 2;
-          chartCtx.stroke();
-        });
       });
 
-      // 繪製主曲線
+      // 紅色垂直殘差線 (Stage 5A / 5B)
+      if (obs.length && state.showResiduals) {
+        chartCtx.save();
+        chartCtx.strokeStyle = "rgba(220, 38, 38, 0.72)";
+        chartCtx.lineWidth = 2;
+        chartCtx.setLineDash([3, 2]);
+        obs.forEach(o => {
+          const pt = data.find(d => d.step === o.t);
+          if (pt) {
+            const x = toX(o.t);
+            chartCtx.beginPath();
+            chartCtx.moveTo(x, toY(o.y));
+            chartCtx.lineTo(x, toY(pt.total));
+            chartCtx.stroke();
+          }
+        });
+        chartCtx.restore();
+      }
+
+      // 主曲線
       const mainColor = state.stage === 2 ? "#ea580c" : "#0d9488";
       chartCtx.strokeStyle = mainColor;
       chartCtx.lineWidth = 3;
       chartCtx.beginPath();
       chartMeta.points = [];
       data.forEach((d, idx) => {
-        const x = toX(d.month);
-        const y = toY(d.total);
+        const x = toX(d.step), y = toY(d.total);
         chartMeta.points.push({ x, y, data: d, baseData: base[idx] || null });
-        if (idx === 0) chartCtx.moveTo(x, y);
-        else chartCtx.lineTo(x, y);
+        if (idx === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
       });
       chartCtx.stroke();
 
       // 主曲線資料點
-      const viewMonth = getStageViewMonth();
-      chartMeta.points.forEach((pt) => {
-        const isHovered = hoverMonth !== null && pt.data.month === hoverMonth;
-        const isViewed = pt.data.month === viewMonth;
-        if (!showPointDots && !isHovered && !isViewed) return;
+      const showAllDots = spanX <= 32;
+      const viewStep = getViewStep();
+      chartMeta.points.forEach(pt => {
+        const isHov = hoverStep !== null && pt.data.step === hoverStep;
+        const isView = pt.data.step === viewStep;
+        if (!showAllDots && !isHov && !isView) return;
         chartCtx.beginPath();
-        chartCtx.arc(pt.x, pt.y, isHovered ? 6 : (isViewed ? 5 : 3.2), 0, Math.PI * 2);
-        chartCtx.fillStyle = isHovered ? "#0f2942" : mainColor;
+        chartCtx.arc(pt.x, pt.y, isHov ? 6 : (isView ? 5 : 3), 0, Math.PI * 2);
+        chartCtx.fillStyle = isHov ? "#0f2942" : mainColor;
         chartCtx.fill();
-        if (isHovered || isViewed) {
-          chartCtx.strokeStyle = "#fff";
-          chartCtx.lineWidth = 2;
-          chartCtx.stroke();
-        }
+        if (isHov || isView) { chartCtx.strokeStyle = "#fff"; chartCtx.lineWidth = 2; chartCtx.stroke(); }
+      });
+
+      // 真實觀測散點 (深藍實心菱形/圓點)
+      obs.forEach(o => {
+        const x = toX(o.t), y = toY(o.y);
+        chartCtx.beginPath();
+        chartCtx.arc(x, y, 5.5, 0, Math.PI * 2);
+        chartCtx.fillStyle = "#0f2942";
+        chartCtx.fill();
+        chartCtx.strokeStyle = "#fbbf24";
+        chartCtx.lineWidth = 2;
+        chartCtx.stroke();
       });
 
       // 圖例
@@ -2564,91 +3019,82 @@
       chartCtx.textBaseline = "middle";
       chartCtx.font = "bold 12px sans-serif";
       chartCtx.fillStyle = mainColor;
-      chartCtx.fillText(`● 當前模型 (${state.unitLabel})`, padL + 8, 14);
-
-      if (base.length > 0) {
+      chartCtx.fillText(`● 數學模型 (${state.unitLabel})`, padL + 8, 15);
+      if (obs.length) {
+        chartCtx.fillStyle = "#0f2942";
+        chartCtx.fillText("● 真實觀測數據", padL + 138, 15);
+      } else if (base.length) {
         chartCtx.fillStyle = "#64748b";
-        chartCtx.fillText("--- 原版費波那契基準", padL + 140, 14);
+        chartCtx.fillText("--- 原版費波那契基準", padL + 138, 15);
+      }
+      if (state.logScale) {
+        chartCtx.fillStyle = "#7c3aed";
+        chartCtx.textAlign = "right";
+        chartCtx.fillText("Y 軸：對數座標 (Log10)", w - padR, 15);
       }
     }
 
     function handleChartPointer(clientX, clientY, isClick = false) {
       const rect = chartCanvas.getBoundingClientRect();
-      const mx = clientX - rect.left;
-      const my = clientY - rect.top;
-
-      let closestPt = null;
-      let minDist = 30;
-      chartMeta.points.forEach((pt) => {
-        const dist = Math.hypot(pt.x - mx, pt.y - my);
-        if (dist < minDist) {
-          minDist = dist;
-          closestPt = pt;
-        }
+      const mx = clientX - rect.left, my = clientY - rect.top;
+      let closest = null, minDist = 30;
+      chartMeta.points.forEach(pt => {
+        const d = Math.hypot(pt.x - mx, pt.y - my);
+        if (d < minDist) { minDist = d; closest = pt; }
       });
 
-      if (closestPt) {
-        const m = closestPt.data.month;
-        drawChart(m);
+      if (closest) {
+        const s = closest.data.step;
+        drawChart(s);
+        let html = `<strong>第 ${s} ${state.timeUnit}</strong><br/>模型預測：${formatCompactCount(closest.data.total)} ${state.unitLabel}`;
+        if (closest.baseData) html += `<br/>原版基準：${formatCompactCount(closest.baseData.total)} 對`;
 
-        let html = `<strong>第 ${m} 個月</strong><br/>當前模型：${formatCompactCount(closestPt.data.total)} ${state.unitLabel}`;
-        if (closestPt.baseData) {
-          html += `<br/>原版基準：${formatCompactCount(closestPt.baseData.total)} 對`;
+        const obsPt = state.observedData.find(o => o.t === s);
+        if (obsPt) {
+          const res = obsPt.y - closest.data.total;
+          html += `<br/><span style="color:#fde68a;">真實觀測：${obsPt.y.toLocaleString()} 隻</span>`;
+          html += `<br/><span style="color:#fca5a5;">殘差 (觀測−模型)：${res >= 0 ? "+" : ""}${res.toFixed(1)}</span>`;
         }
 
-        const pins = state.pinnedRefs[state.stage] || [];
+        const pins = state.pinnedRefs[getPinKey()] || [];
         pins.forEach(ref => {
-          const found = ref.data.find(d => d.month === m);
-          if (found) {
-            html += `<br/><span style="color:#e2e8f0;">● ${ref.label}：${formatCompactCount(found.total)} ${state.unitLabel}</span>`;
-          }
+          const f = ref.data.find(d => d.step === s);
+          if (f) html += `<br/><span style="color:#cbd5e1;">● ${ref.label}：${formatCompactCount(f.total)}</span>`;
         });
-
-        if (closestPt.data.isWinter) html += `<br/>❄️ 寒冬 (K 減半)`;
-        if (closestPt.data.isPlague) html += `<br/>🦠 兔瘟爆發！`;
 
         chartTooltip.innerHTML = html;
         chartTooltip.style.display = "block";
-        const tipX = Math.min(rect.width - 185, Math.max(10, closestPt.x + 12));
-        const tipY = Math.max(10, closestPt.y - 60);
-        chartTooltip.style.left = `${tipX}px`;
-        chartTooltip.style.top = `${tipY}px`;
+        chartTooltip.style.left = `${Math.min(rect.width - 190, Math.max(10, closest.x + 12))}px`;
+        chartTooltip.style.top = `${Math.max(10, closest.y - 62)}px`;
 
-        if (isClick) {
-          setStageViewMonth(m);
-          recomputeAndRender();
-        }
+        if (isClick) { setViewStep(s); recomputeAndRender(); }
       } else {
         chartTooltip.style.display = "none";
         drawChart(null);
       }
     }
 
-    chartCanvas.addEventListener("mousemove", (e) => handleChartPointer(e.clientX, e.clientY, false));
-    chartCanvas.addEventListener("click", (e) => handleChartPointer(e.clientX, e.clientY, true));
-    chartCanvas.addEventListener("mouseleave", () => {
-      chartTooltip.style.display = "none";
-      drawChart(null);
-    });
+    chartCanvas.addEventListener("mousemove", e => handleChartPointer(e.clientX, e.clientY, false));
+    chartCanvas.addEventListener("click", e => handleChartPointer(e.clientX, e.clientY, true));
+    chartCanvas.addEventListener("mouseleave", () => { chartTooltip.style.display = "none"; drawChart(null); });
 
     /* =========================================================================
-       右側 3：第 1 關專屬 — 黃金比例 φ 收斂條與迷你軌跡圖
+       右側 3：黃金比例 φ 收斂條與迷你軌跡圖
        ========================================================================= */
     const phiTooltip = document.getElementById("phiTooltip");
     let phiChartPoints = [];
 
     function updateGoldenRatioPanel() {
-      const viewM = state.s1ViewMonth;
+      const viewS = state.s1ViewStep;
       const valEl = document.getElementById("phiCurrentVal");
       const fracEl = document.getElementById("phiFractionText");
       const errEl = document.getElementById("phiErrorVal");
       const badgeEl = document.getElementById("phiStatusBadge");
       const markerEl = document.getElementById("phiCurrentMarker");
       const trailLayer = document.getElementById("phiTrailLayer");
-
       trailLayer.innerHTML = "";
 
-      if (viewM < 2 || state.series.length < 2) {
+      if (viewS < 2 || state.series.length < 2) {
         valEl.textContent = "—";
         fracEl.textContent = "第 1 個月尚無前項，請推進至第 2 個月";
         errEl.textContent = "—";
@@ -2659,201 +3105,149 @@
         return;
       }
 
-      const cur = state.series[viewM - 1];
-      const prev = state.series[viewM - 2];
+      const cur = state.series[viewS - 1], prev = state.series[viewS - 2];
       const ratio = cur.total / prev.total;
       const err = Math.abs(ratio - GOLDEN_RATIO);
 
       valEl.textContent = ratio.toFixed(6);
       fracEl.textContent = `${formatCompactCount(cur.total)} ÷ ${formatCompactCount(prev.total)}`;
       errEl.textContent = err < 0.000001 ? "< 0.000001" : err.toFixed(6);
+      badgeEl.className = err < 0.0005 ? "phi-badge locked" : "phi-badge osc";
+      badgeEl.textContent = err < 0.0005 ? "🎯 已精準鎖定 1.6180！" : "震盪收斂中";
 
-      if (err < 0.0005) {
-        badgeEl.className = "phi-badge locked";
-        badgeEl.textContent = "🎯 已精準鎖定 1.6180！";
-      } else {
-        badgeEl.className = "phi-badge osc";
-        badgeEl.textContent = "震盪收斂中";
-      }
-
-      // 水平收斂條位置 (範圍 1.00 ~ 2.00)
-      const ratioToPct = (r) => Math.max(0, Math.min(100, (r - 1.0) * 100));
+      const toPct = r => Math.max(0, Math.min(100, (r - 1.0) * 100));
       markerEl.style.display = "block";
-      markerEl.style.left = `${ratioToPct(ratio)}%`;
+      markerEl.style.left = `${toPct(ratio)}%`;
 
-      // 繪製最近 3 個月的淡色殘影點 (n-3, n-2, n-1)
-      for (let offset = 3; offset >= 1; offset--) {
-        const m = viewM - offset;
+      for (let off = 3; off >= 1; off--) {
+        const m = viewS - off;
         if (m >= 2) {
           const rPrev = state.series[m - 1].total / state.series[m - 2].total;
           const dot = document.createElement("div");
           dot.className = "phi-trail-dot";
-          dot.style.left = `${ratioToPct(rPrev)}%`;
-          dot.style.opacity = String(0.25 + (3 - offset) * 0.18);
+          dot.style.left = `${toPct(rPrev)}%`;
+          dot.style.opacity = String(0.25 + (3 - off) * 0.18);
           trailLayer.appendChild(dot);
         }
       }
-
       drawPhiChart();
     }
 
     function drawPhiChart(hoverIdx = -1) {
       const rect = phiCanvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      const w = rect.width, h = rect.height;
       if (w === 0 || h === 0) return;
 
       phiCtx.clearRect(0, 0, w, h);
       phiCtx.fillStyle = "#ffffff";
       phiCtx.fillRect(0, 0, w, h);
 
-      const padL = 46, padR = 18, padT = 16, padB = 26;
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
-      const minY = 0.95, maxY = 2.05;
+      const padL = 44, padR = 16, padT = 16, padB = 24;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toY = v => padT + plotH - ((v - 0.95) / 1.1) * plotH;
 
-      const toY = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
-
-      // Y 軸刻度 (1.0, 1.5, 2.0)
       phiCtx.strokeStyle = "#e2e8f0";
       phiCtx.fillStyle = "#64748b";
       phiCtx.font = "10px sans-serif";
       phiCtx.textAlign = "right";
       phiCtx.textBaseline = "middle";
-
       [1.0, 1.5, 2.0].forEach(val => {
         const y = toY(val);
-        phiCtx.beginPath();
-        phiCtx.moveTo(padL, y);
-        phiCtx.lineTo(w - padR, y);
-        phiCtx.stroke();
+        phiCtx.beginPath(); phiCtx.moveTo(padL, y); phiCtx.lineTo(w - padR, y); phiCtx.stroke();
         phiCtx.fillText(val.toFixed(1), padL - 6, y);
       });
 
-      // 黃金比例水平虛線 y = 1.618034
       const phiY = toY(GOLDEN_RATIO);
       phiCtx.save();
       phiCtx.setLineDash([5, 4]);
       phiCtx.strokeStyle = "#d97706";
       phiCtx.lineWidth = 1.6;
-      phiCtx.beginPath();
-      phiCtx.moveTo(padL, phiY);
-      phiCtx.lineTo(w - padR, phiY);
-      phiCtx.stroke();
+      phiCtx.beginPath(); phiCtx.moveTo(padL, phiY); phiCtx.lineTo(w - padR, phiY); phiCtx.stroke();
       phiCtx.restore();
 
-      phiCtx.fillStyle = "#b45309";
-      phiCtx.textAlign = "right";
-      phiCtx.textBaseline = "bottom";
-      phiCtx.font = "bold 10px sans-serif";
-      phiCtx.fillText("φ = 1.618034", w - padR - 2, phiY - 2);
-
-      // 座標軸
-      phiCtx.strokeStyle = "#94a3b8";
-      phiCtx.beginPath();
-      phiCtx.moveTo(padL, padT);
-      phiCtx.lineTo(padL, h - padB);
-      phiCtx.lineTo(w - padR, h - padB);
-      phiCtx.stroke();
-
       phiChartPoints = [];
-      const viewM = state.s1ViewMonth;
-      if (viewM < 2 || state.series.length < 2) {
-        phiCtx.fillStyle = "#94a3b8";
-        phiCtx.textAlign = "center";
-        phiCtx.textBaseline = "middle";
-        phiCtx.font = "12px sans-serif";
-        phiCtx.fillText("推進至第 2 個月以上即可觀察 R(n) 收斂軌跡", padL + plotW / 2, padT + plotH / 2);
-        return;
-      }
+      const viewS = state.s1ViewStep;
+      if (viewS < 2) return;
 
-      const maxX = Math.max(viewM, 3);
-      const toX = (m) => padL + ((m - 2) / (maxX - 2)) * plotW;
+      const maxX = Math.max(viewS, 3);
+      const toX = m => padL + ((m - 2) / (maxX - 2)) * plotW;
 
-      // 繪製 R(2)..R(viewM)
       phiCtx.strokeStyle = "#0d9488";
       phiCtx.lineWidth = 2.2;
       phiCtx.beginPath();
-      for (let m = 2; m <= viewM; m++) {
-        const fCur = state.series[m - 1].total;
-        const fPrev = state.series[m - 2].total;
-        const r = fCur / fPrev;
-        const x = toX(m);
-        const y = toY(r);
+      for (let m = 2; m <= viewS; m++) {
+        const fCur = state.series[m - 1].total, fPrev = state.series[m - 2].total;
+        const r = fCur / fPrev, x = toX(m), y = toY(r);
         phiChartPoints.push({ month: m, fCur, fPrev, ratio: r, err: Math.abs(r - GOLDEN_RATIO), x, y });
-        if (m === 2) phiCtx.moveTo(x, y);
-        else phiCtx.lineTo(x, y);
+        if (m === 2) phiCtx.moveTo(x, y); else phiCtx.lineTo(x, y);
       }
       phiCtx.stroke();
 
-      // X 軸刻度
-      phiCtx.fillStyle = "#64748b";
-      phiCtx.textAlign = "center";
-      phiCtx.textBaseline = "top";
-      phiCtx.font = "10px sans-serif";
-      const xStep = viewM > 36 ? 10 : (viewM > 16 ? 4 : (viewM > 8 ? 2 : 1));
-      for (let m = 2; m <= viewM; m += xStep) {
-        phiCtx.fillText(`${m}月`, toX(m), h - padB + 5);
-      }
-
-      // 資料點
-      const showAllDots = viewM <= 28;
       phiChartPoints.forEach((pt, idx) => {
-        const isHov = idx === hoverIdx;
-        const isLast = idx === phiChartPoints.length - 1;
-        if (!showAllDots && !isHov && !isLast) return;
+        const isHov = idx === hoverIdx, isLast = idx === phiChartPoints.length - 1;
+        if (viewS > 28 && !isHov && !isLast) return;
         phiCtx.beginPath();
         phiCtx.arc(pt.x, pt.y, isHov ? 5 : (isLast ? 4.5 : 2.8), 0, Math.PI * 2);
         phiCtx.fillStyle = isHov ? "#0f2942" : (isLast ? "#d97706" : "#0d9488");
         phiCtx.fill();
-        if (isHov || isLast) {
-          phiCtx.strokeStyle = "#fff";
-          phiCtx.lineWidth = 1.5;
-          phiCtx.stroke();
-        }
       });
     }
 
-    phiCanvas.addEventListener("mousemove", (e) => {
+    phiCanvas.addEventListener("mousemove", e => {
       const rect = phiCanvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-
-      let closestIdx = -1;
-      let minDist = 24;
-      phiChartPoints.forEach((pt, idx) => {
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let idx = -1, minD = 24;
+      phiChartPoints.forEach((pt, i) => {
         const d = Math.hypot(pt.x - mx, pt.y - my);
-        if (d < minDist) {
-          minDist = d;
-          closestIdx = idx;
-        }
+        if (d < minD) { minD = d; idx = i; }
       });
-
-      if (closestIdx !== -1) {
-        const pt = phiChartPoints[closestIdx];
-        drawPhiChart(closestIdx);
-        phiTooltip.innerHTML = `<strong>第 ${pt.month} 月</strong>：${formatCompactCount(pt.fCur)} ÷ ${formatCompactCount(pt.fPrev)} = <strong>${pt.ratio.toFixed(6)}</strong><br/>誤差：${pt.err.toFixed(6)}`;
+      if (idx !== -1) {
+        const pt = phiChartPoints[idx];
+        drawPhiChart(idx);
+        phiTooltip.innerHTML = `<strong>第 ${pt.month} 月</strong>：${pt.ratio.toFixed(6)}（誤差 ${pt.err.toFixed(6)}）`;
         phiTooltip.style.display = "block";
-        const tipX = Math.min(rect.width - 210, Math.max(8, pt.x + 10));
-        const tipY = Math.max(6, pt.y - 46);
-        phiTooltip.style.left = `${tipX}px`;
-        phiTooltip.style.top = `${tipY}px`;
+        phiTooltip.style.left = `${Math.min(rect.width - 190, Math.max(8, pt.x + 10))}px`;
+        phiTooltip.style.top = `${Math.max(6, pt.y - 36)}px`;
       } else {
         phiTooltip.style.display = "none";
         drawPhiChart(-1);
       }
     });
+    phiCanvas.addEventListener("mouseleave", () => { phiTooltip.style.display = "none"; drawPhiChart(-1); });
 
-    phiCanvas.addEventListener("mouseleave", () => {
-      phiTooltip.style.display = "none";
-      drawPhiChart(-1);
+    /* =========================================================================
+       匯出功能：PNG 圖表 與 UTF-8 CSV 數據
+       ========================================================================= */
+    document.getElementById("exportPngBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `rabbit_lab_stage${getPinKey()}.png`;
+      link.href = chartCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const hasObs = state.observedData.length > 0;
+      let csv = `\uFEFF期數(${state.timeUnit}),模型預測(${state.unitLabel})${hasObs ? ",真實觀測,殘差" : ""}\n`;
+      state.series.forEach(d => {
+        const obs = state.observedData.find(o => o.t === d.step);
+        const obsCol = hasObs ? `,${obs ? obs.y : ""},${obs ? (obs.y - d.total).toFixed(2) : ""}` : "";
+        csv += `${d.step},${d.total}${obsCol}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `rabbit_lab_stage${getPinKey()}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
     });
 
     /* =========================================================================
-       全域事件綁定 (關卡切換、月份滑桿、+1 月按鈕、參考線、Modal)
+       全域事件綁定
        ========================================================================= */
     document.querySelectorAll(".step-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        stopAutoPlay();
         document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.stage = Number(btn.dataset.stage);
@@ -2861,36 +3255,46 @@
       });
     });
 
-    document.getElementById("monthScrubber").addEventListener("input", (e) => {
-      setStageViewMonth(Number(e.target.value));
+    document.getElementById("monthScrubber").addEventListener("input", e => {
+      stopAutoPlay();
+      setViewStep(Number(e.target.value));
       recomputeAndRender();
     });
 
+    document.getElementById("scrubberMinusBtn").addEventListener("click", () => {
+      stopAutoPlay();
+      const cfg = getTimeConfig();
+      const v = getViewStep();
+      if (v > cfg.min) { setViewStep(v - 1); recomputeAndRender(); }
+    });
+
     document.getElementById("scrubberPlusBtn").addEventListener("click", () => {
+      stopAutoPlay();
       if (state.stage === 1 && !state.s1Predicted) return;
-      const viewM = getStageViewMonth();
-      const maxM = getStageMaxMonth();
-      if (viewM < maxM) {
-        setStageViewMonth(viewM + 1);
-        recomputeAndRender();
-      } else if (maxM < MAX_HORIZON) {
-        advanceOneMonth();
-      }
+      const v = getViewStep(), m = getMaxStep(), cfg = getTimeConfig();
+      if (v < m) { setViewStep(v + 1); recomputeAndRender(); }
+      else if (m < cfg.limit) advanceOneStep();
     });
 
     document.getElementById("pinRefBtn").addEventListener("click", pinCurrentCurve);
-    document.getElementById("clearPinsBtn").addEventListener("click", clearAllPinnedRefs);
+    document.getElementById("clearPinsBtn").addEventListener("click", () => {
+      state.pinnedRefs[getPinKey()] = [];
+      renderPinnedChips();
+      drawChart();
+    });
 
-    // Modal 開關
+    document.getElementById("logScaleBtn").addEventListener("click", e => {
+      state.logScale = !state.logScale;
+      e.currentTarget.classList.toggle("active-toggle", state.logScale);
+      drawChart();
+    });
+
     const modal = document.getElementById("summaryModal");
     document.getElementById("openSummaryBtn").addEventListener("click", () => modal.classList.add("open"));
     document.getElementById("closeSummaryBtn").addEventListener("click", () => modal.classList.remove("open"));
     document.getElementById("closeSummaryBtn2").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
-    // 視窗載入與縮放啟動
     window.addEventListener("resize", resizeCanvases);
     window.onload = function() {
       resizeCanvases();
