@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta property="og:title" content="兔子島建模實驗室：從費布那契到真實建模" />
-  <title>兔子島建模實驗室：從費布那契到真實建模</title>
+  <meta property="og:title" content="兔子島建模實驗室：從費波那契到真實建模" />
+  <title>兔子島建模實驗室：從費波那契到真實建模</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -1301,7 +1301,7 @@
       <div class="brand">
         <div class="brand-icon">🐇</div>
         <div>
-          <h1>兔子島建模實驗室：從費布那契到真實建模</h1>
+          <h1>兔子島建模實驗室：從費波那契到真實建模</h1>
           <p>高中數學 × 生物 跨科探究｜動態方程式 × 真實資料擬合 × 決策分析</p>
         </div>
       </div>
@@ -1316,7 +1316,7 @@
         <span class="step-num">1</span>
         <span>
           <span class="step-title">荒謬的兔子</span>
-          <span class="step-sub">費布那契與黃金比例</span>
+          <span class="step-sub">費波那契與黃金比例</span>
         </span>
       </button>
       <button class="step-btn" data-stage="2">
@@ -1476,7 +1476,7 @@
       <div class="summary-grid">
         <div class="summary-item">
           <h4>第 1～2 關：理想基準與量變假設</h4>
-          <p>費布那契數列收斂至黃金比例 φ ≈ 1.618；加入有限壽命 m 雖能減速，但只要死前平均生超過 1 對，仍是指數爆炸。</p>
+          <p>費波那契數列收斂至黃金比例 φ ≈ 1.618；加入有限壽命 m 雖能減速，但只要死前平均生超過 1 對，仍是指數爆炸。</p>
         </div>
         <div class="summary-item">
           <h4>第 3～4 關：質變煞車與複雜化陷阱</h4>
@@ -1523,7 +1523,7 @@
       isPlaying: false,
       playTimer: null,
 
-      // Stage 1: 費布那契 (1..60)
+      // Stage 1: 費波那契 (1..60)
       s1Predicted: false,
       s1Choice: null,
       s1MaxStep: 1,
@@ -1532,6 +1532,15 @@
       // Stage 2: 會死的兔子 (1..60)
       s2LifespanIndex: 1,
       s2LifespanOptions: [2, 3, 4, 6, Infinity],
+      s2MaxStep: 12,
+      s2ViewStep: 12,
+
+      // Stage 3: 羅吉斯成長模型 (0..60)
+      s3K: 100,
+      s3R: 0.5,
+      s3MaxStep: 24,
+      s3ViewStep: 24,
+
       // Stage 4: 複雜的兔子 (麻煩卡)
       s4N0: 2,
       s4K: 100,
@@ -2015,7 +2024,7 @@
           return `
             <div class="live-eq-panel">
               <div class="eq-layer">
-                <div class="eq-label"><span>📐 即時模型方程式（無限壽命 = 原版費布那契）</span></div>
+                <div class="eq-label"><span>📐 即時模型方程式（無限壽命 = 原版費波那契）</span></div>
                 <div class="math-line">
                   <span class="v-n">F<sub>t+1</sub></span> = <span class="v-n">F<sub>t</sub></span> + <span class="v-n">F<sub>t−1</sub></span>
                   <span class="v-note">死亡數 D<sub>t</sub> = 0</span>
@@ -2237,7 +2246,7 @@
        鎖定參考線管理
        ========================================================================= */
     function buildPinLabel() {
-      if (state.stage === 1) return `費布那契 (${state.s1MaxStep}月)`;
+      if (state.stage === 1) return `費波那契 (${state.s1MaxStep}月)`;
       if (state.stage === 2) {
         const m = state.s2LifespanOptions[state.s2LifespanIndex];
         return `壽命 ${isFinite(m) ? m + "月" : "無限"}`;
@@ -2463,7 +2472,7 @@
           { val: 144, label: "144 對" }, { val: 500, label: "500 對" }
         ];
         container.innerHTML = `
-          <div class="section-title" style="margin-bottom:0;">🐇 第 1 關：荒謬的兔子（費布那契模型）</div>
+          <div class="section-title" style="margin-bottom:0;">🐇 第 1 關：荒謬的兔子（費波那契模型）</div>
           ${eqHTML}
           <div class="poe-box">
             <div style="font-weight:700; font-size:0.9rem; color:var(--navy-900);">🔮 POE 預測：不計算先猜猜！</div>
@@ -3088,15 +3097,6 @@
         islandCtx.fillText(bannerTxt, 20, 25);
       }
 
-      if (isPlague) {
-        islandCtx.fillStyle = "rgba(220, 38, 38, 0.88)";
-        islandCtx.fillRect(12, 12, 178, 26);
-        islandCtx.fillStyle = "#fff";
-        islandCtx.font = "bold 12px sans-serif";
-        islandCtx.textAlign = "left";
-        islandCtx.fillText("🦠 兔瘟爆發！族群驟降", 20, 25);
-      }
-
       if (isWinter) {
         islandCtx.fillStyle = "rgba(255,255,255,0.9)";
         snowflakes.forEach(s => {
@@ -3350,7 +3350,7 @@
         chartCtx.fillText("● 真實觀測數據", padL + 138, 15);
       } else if (base.length) {
         chartCtx.fillStyle = "#64748b";
-        chartCtx.fillText("--- 原版費布那契基準", padL + 138, 15);
+        chartCtx.fillText("--- 原版費波那契基準", padL + 138, 15);
       }
       if (state.logScale) {
         chartCtx.fillStyle = "#7c3aed";
